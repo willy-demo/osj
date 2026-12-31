@@ -139,3 +139,7 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Hero wrapper, direct module wrapper and image now share the same height constraints: `max(66vh,420px)` desktop, `max(58vh,360px)` at <=700px, and `max(52vh,300px)` at <=480px.
 - Hero image is block-level with centered object positioning.
 - Validator assertions cover all three ranges. Await CI before marking batch44 complete.
+## batch45 continuation — header behavior regression coverage
+- Added `tests/test_behavior.js` to execute production header behavior against a simulated DOM/window.
+- Coverage includes topbar geometry and ResizeObserver changes, missing/hidden topbar, overlay scroll state, back-to-top keyboard visibility, and reduced-motion behavior.
+- `tests/validate.py` now runs this test. Await CI and artifact read-back. The simulated DOM test does not replace live browser/Joomla testing.
