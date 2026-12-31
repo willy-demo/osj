@@ -28,7 +28,7 @@ foreach ($sections as $section) :
                 <?php if ($article['category_title'] !== '') : ?><p class="os-home-card__eyebrow"><?php echo htmlspecialchars($article['category_title'], ENT_QUOTES, 'UTF-8'); ?></p><?php endif; ?>
                 <h3><a href="<?php echo htmlspecialchars($article['url'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($article['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3>
                 <?php if ($article['introtext'] !== '') : ?><p><?php echo htmlspecialchars($article['introtext'], ENT_QUOTES, 'UTF-8'); ?></p><?php endif; ?>
-                <?php if ($article['published'] !== '') : ?><time datetime="<?php echo htmlspecialchars($article['published'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(Joomla\CMS\HTML\HTMLHelper::_('date', $article['created'], Joomla\CMS\Language\Text::_('DATE_FORMAT_LC3')), ENT_QUOTES, 'UTF-8'); ?></time><?php endif; ?>
+                <?php if ($article['published'] !== '') : ?><time datetime="<?php echo htmlspecialchars($article['published'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(Joomla\CMS\HTML\HTMLHelper::_('date', $article['published'], Joomla\CMS\Language\Text::_('DATE_FORMAT_LC3')), ENT_QUOTES, 'UTF-8'); ?></time><?php endif; ?>
               </div>
             </article>
           <?php endforeach; ?>
