@@ -774,3 +774,8 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Corrected `templateDetails.xml` and `joomla.asset.json` from `0.2.5` to `0.2.6`. This resolves the mismatch between the package/release label (`0.2.6`) and the internal template/asset registry metadata (`0.2.5`).
 - Updated the CI workflow to use the committed cumulative source, skip legacy patch replay, remove stale `.orig` and Python bytecode artifacts, and trigger on source changes.
 - Verification is pending until the current GitHub Actions run completes and its generated files/checksums are read back.
+
+## 2026-12-31 — batch33: date-boundary regression expansion
+- Expanded `tests/test_datetime.php` with 12 edge-case assertions covering invalid value types, invalid calendar/time fields, non-SQL timestamp formats, explicit driver null-date sentinels, and clock normalization/fallback.
+- No production date behavior was changed in this batch; the change is test coverage around the existing Joomla Date/database boundary.
+- CI verification is pending.
