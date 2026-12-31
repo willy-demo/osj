@@ -20,9 +20,29 @@ jobs:
         run: |
           mkdir -p work/source
           tar -xzf OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch28.tar.gz -C work/source --strip-components=1
-      - name: Apply batch31 source delta
+      - name: Recover and apply batch31 source delta
         run: |
-          base64 -d releases/batch31.patch.xz.b64 | xz -d > /tmp/batch31.patch
+          python3 - <<'PY'
+          import base64, hashlib, pathlib
+          text = pathlib.Path("releases/batch31.patch.xz.b64").read_text().strip()
+          expected = "1441f6b4c08c8a2a29ba302cb44bb72ab315c9262852bb20ea9ba6fb40832188"
+          candidates = []
+          for index in range(len(text)):
+              candidate_text = text[:index] + text[index + 1:]
+              try:
+                  raw = base64.b64decode(candidate_text, validate=True)
+              except Exception:
+                  continue
+              if hashlib.sha256(raw).hexdigest() == expected:
+                  candidates.append(raw)
+                  if len(candidates) > 1:
+                      break
+          if len(candidates) != 1:
+              raise SystemExit(f"Expected one exact patch payload; recovered {len(candidates)}")
+          pathlib.Path("/tmp/batch31.patch.xz").write_bytes(candidates[0])
+          print("Recovered exact patch payload SHA-256:", expected)
+          PY
+          xz -dc /tmp/batch31.patch.xz > /tmp/batch31.patch
           git -C work/source apply /tmp/batch31.patch
       - name: Run complete source validation
         working-directory: work/source
