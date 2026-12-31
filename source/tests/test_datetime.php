@@ -20,6 +20,8 @@ $assert(!OurSpaceDateTime::isValidSqlDateTime('2026-12-27 25:00:00'), 'Out-of-ra
 $assert(!OurSpaceDateTime::isValidSqlDateTime('1900-01-01 00:00:00'), 'Database driver null-date sentinel is rejected');
 $assert(OurSpaceDateTime::displaySqlDateTime('2026-12-27 09:30:00') === '2026-12-27 09:30:00', 'Valid native SQL date remains unchanged for metadata');
 $assert(OurSpaceDateTime::displaySqlDateTime('0000-00-00 00:00:00') === '', 'Zero date is omitted from presentation');
+$assert(OurSpaceDateTime::displayIso8601Utc('2026-12-27 09:30:00') === '2026-12-27T09:30:00Z', 'Valid UTC SQL datetime is rendered as ISO-8601 UTC for structured metadata');
+$assert(OurSpaceDateTime::displayIso8601Utc('0000-00-00 00:00:00') === '', 'Invalid SQL datetime is omitted from ISO-8601 metadata');
 $assert(!OurSpaceDateTime::isValidSqlDateTime(null), 'Null database value is rejected');
 $assert(!OurSpaceDateTime::isValidSqlDateTime(false), 'Boolean database value is rejected');
 $assert(!OurSpaceDateTime::isValidSqlDateTime([]), 'Array database value is rejected');
