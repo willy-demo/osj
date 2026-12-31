@@ -25,6 +25,9 @@ $assert(strpos($layout, "'hreflang' => \$languageTag") !== false, 'Validated alt
 $assert(strpos($layout, 'OurSpaceArticlePresentation::buildTableOfContents') !== false, 'Article layout applies stable heading anchors and TOC');
 $assert(substr_count($layout, 'OurSpaceArticlePresentation::safeDateTime') >= 4, 'All article metadata and visible date fields use strict datetime validation');
 $assert(strpos($layout, 'OurSpaceArticlePresentation::readingTime') !== false, 'Article layout calculates reading time');
+$assert(strpos($layout, 'use Joomla\\CMS\\HTML\\HTMLHelper;') !== false, 'Article visible dates use Joomla HTMLHelper');
+$assert(substr_count($layout, "HTMLHelper::_('date', ") === 2, 'Created and modified visible dates both use Joomla date formatting');
+$assert(strpos($layout, 'Factory::getDate($createdDate)') === false && strpos($layout, 'Factory::getDate($modifiedDate)') === false, 'Article visible dates do not use a separate direct formatter');
 $assert(strpos($layout, 'article:published_time') !== false && strpos($layout, 'article:modified_time') !== false, 'Published and modified metadata are emitted');
 $assert(strpos($layout, 'og:title') !== false && strpos($layout, 'twitter:card') !== false, 'Open Graph and Twitter metadata are emitted');
 $assert(strpos($layout, 'application/ld+json') !== false && strpos($layout, 'JSON_HEX_TAG') !== false, 'Article JSON-LD uses HTML-safe JSON encoding');
