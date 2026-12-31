@@ -768,3 +768,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Package-builder test passed with 29 payload files and SHA-256 `80b71a96d8cf82bfc7ea17ba16ea8d8cc6351254ac9b358fc309cbb10152638c`.
 - Full suite and source inventory verification are run after final documentation/inventory refresh.
 - No live Joomla 6.1.2 installation or production browser validation is claimed.
+
+## 2026-12-31 — batch32: cumulative baseline and release metadata correction
+- Promoted the validated `source/` tree to the ongoing development baseline so subsequent work can modify the actual committed source rather than replaying an old patch against batch28.
+- Corrected `templateDetails.xml` and `joomla.asset.json` from `0.2.5` to `0.2.6`. This resolves the mismatch between the package/release label (`0.2.6`) and the internal template/asset registry metadata (`0.2.5`).
+- Updated the CI workflow to use the committed cumulative source, skip legacy patch replay, remove stale `.orig` and Python bytecode artifacts, and trigger on source changes.
+- Verification is pending until the current GitHub Actions run completes and its generated files/checksums are read back.
