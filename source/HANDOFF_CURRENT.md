@@ -1,4 +1,4 @@
-# Our Space — current handoff (batch36)
+# Our Space — current handoff (batch38; CI pending)
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
@@ -87,3 +87,10 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - The homepage `<time>` attribute and localized visible date both use `$article['published']` now.
 - A regression test reads the real layout source and asserts the `published` field is present and the stale `created` field is absent.
 - Do not treat the prior batch36 renderer fix as fully complete; batch37 closes the remaining stale binding. Await CI/artifact verification; no live runtime test claimed.
+
+
+## batch38 continuation — Joomla-native date rendering
+- Homepage and article-detail visible dates use Joomla `HTMLHelper::_('date', ...)` with Joomla's `DATE_FORMAT_LC3` language key.
+- Article Open Graph/JSON-LD timestamps continue to use validated UTC ISO-8601 values through Joomla Date; validation does not replace Joomla's display formatter.
+- Article contract tests assert both created/modified visible date outputs use HTMLHelper and do not call a parallel direct formatter.
+- Await the final CI run and artifact/checksum read-back. Do not claim live Joomla 6.1.2/browser validation.
