@@ -91,3 +91,9 @@
 - The section heading and View All link can wrap within the secondary rail.
 - Added a validator assertion for the single-column contract.
 - CI and artifact/checksum read-back pending; no live Joomla 6.1.2/browser visual test is claimed.
+
+
+## batch40 — article toolbar touch targets
+- Article share links and toolbar buttons now have a consistent 40px minimum hit area and explicit padding/border treatment.
+- Added a source contract assertion for the touch-target rule.
+- CI and artifact/checksum read-back pending; no real mobile-device/browser validation is claimed.
