@@ -132,3 +132,6 @@
 - Unified desktop, mobile, and small-phone hero wrapper/image minimum heights to prevent image overflow being cropped by the hero container at short viewport heights.
 - Added static assertions for each responsive breakpoint.
 - CI pending; do not mark batch44 verified until the workflow completes.
+## batch45 — executable header behavior tests
+- Added a Node-based simulated DOM test that executes the actual `behavior.js` and checks overlay topbar offset lifecycle, ResizeObserver updates, hidden/missing topbar, scroll state, back-to-top accessibility state, smooth scrolling, and reduced-motion behavior.
+- Added the test to the aggregate validator. CI and release artifact refresh are pending; no real-browser/Joomla rendering is claimed.
