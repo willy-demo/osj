@@ -35,12 +35,14 @@
 ## Next development focus
 - Continue checking Joomla 6 native menu behavior, nested-level settings, language module placement and cross-page navigation.
 - Then complete installation-package integrity and compatibility review.
-- Preserve Joomla-native routing and do not guess `Itemid` values.\n## batch31 — secure reproducible Joomla package builder
+- Preserve Joomla-native routing and do not guess `Itemid` values.
+## batch31 — secure reproducible Joomla package builder
 - Added `tools/build_template_package.py` to build the template ZIP from the Joomla manifest-controlled payload.
 - Added `tests/test_package_builder.py` covering package contents, path traversal rejection, symlink rejection, case-collision rejection, and deterministic output.
 - The package builder emits a reproducible ZIP with normalized timestamps and permissions.
 - GitHub Actions validates the complete PHP/JavaScript suites, aggregate validator, package-builder tests, then builds and publishes the installer and source archive.
-- Verification is source/CI-level only; no live Joomla 6.1.2 installation, production database, browser, or deployment test is claimed.\n
+- Verification is source/CI-level only; no live Joomla 6.1.2 installation, production database, browser, or deployment test is claimed.
+
 
 ## batch32 — cumulative source baseline and version parity (2026-12-31)
 - Promoted the committed `source/` directory to the authoritative cumulative development baseline. CI now restores from this tree instead of repeatedly rebuilding from batch28 plus the batch31 patch.
@@ -51,4 +53,4 @@
 ## batch33 — date-boundary regression expansion
 - Added 12 edge-case assertions for invalid input types, invalid month/time fields, ISO-8601 input rejection at the SQL boundary, explicit null-date sentinel handling, and clock normalization/fallback.
 - Production code was not changed; this batch strengthens regression coverage for the existing Joomla Date and database null-date integration.
-- CI verification is pending.
+- GitHub Actions run 52994951832 completed successfully: all source tests, aggregate validation, package-builder tests, and installer construction passed.
