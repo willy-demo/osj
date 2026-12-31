@@ -132,10 +132,15 @@ jobs:
           sha256sum releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz > releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz.sha256
           cp work/tpl_ourspace_0.2.6_batch31.zip releases/
           sha256sum releases/tpl_ourspace_0.2.6_batch31.zip > releases/tpl_ourspace_0.2.6_batch31.zip.sha256
+      - name: Expose validated source tree for continued development
+        run: |
+          rm -rf source
+          mkdir -p source
+          cp -a work/source/. source/
       - name: Commit verified source and installer
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz.sha256 releases/tpl_ourspace_0.2.6_batch31.zip releases/tpl_ourspace_0.2.6_batch31.zip.sha256
+          git add source releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz.sha256 releases/tpl_ourspace_0.2.6_batch31.zip releases/tpl_ourspace_0.2.6_batch31.zip.sha256
           git commit -m "Publish verified Our Space batch31 source and installer"
           git push
