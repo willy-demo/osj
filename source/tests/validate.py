@@ -336,6 +336,10 @@ layout = (ROOT / 'media/css/layout.css').read_text()
 if '.os-home-section{max-width:none;width:100%' not in layout:
     errors.append('home-03 through home-07 must remain independent full-width sections')
 
+homepage_css = (ROOT / 'media/css/homepage-content.css').read_text()
+if '.os-home-feature__secondary .os-home-cards{grid-template-columns:minmax(0,1fr)}' not in homepage_css:
+    errors.append('home-02 secondary column must use a single card column to avoid narrow three-column cards')
+
 # Language keys: exact parity, no duplicate declarations, and every template Text key exists.
 lang_files = {}
 for locale in ('en-GB','zh-CN'):
