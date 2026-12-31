@@ -91,3 +91,7 @@
 ## batch52 — repair document-wide TOC ID reservation scan
 - batch51 CI run 53009147769 failed in the article-presentation TOC collision test; no installer/source archive was generated from that change.
 - batch52 corrects the regex and adds single-quoted/unquoted ID collision tests. Publication remains pending successful CI.
+
+## batch53 — close TOC reservation guard block
+- batch52 CI run 53009436224 failed at PHP parsing; no installer/source archive was produced.
+- batch53 is the brace correction. Publication pending CI.

@@ -1002,3 +1002,7 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - batch51 CI failed at the TOC collision regression: the double-quoted PHP regex was over-escaped, so it matched a literal backslash sequence rather than HTML id attributes. The failure was isolated to the ID-reservation scan; PHP parsing and earlier suites passed.
 - Corrected the regex escaping and expanded the scan to quoted and unquoted HTML id attributes. Added regression coverage for unquoted body IDs and single-quoted IDs colliding with heading IDs.
 - Await full CI, package rebuild and artifact read-back. No live Joomla/browser test is claimed.
+
+## batch53 — close TOC reservation guard block
+- batch52 CI run 53009436224 caught a missing opening brace after the new preg_match_all() condition. This was a PHP parse error; no package was built.
+- Added the missing block delimiter. The quoted/unquoted ID matcher and its expanded regression tests remain in place. Await full CI and package publication; no live Joomla/browser test claimed.

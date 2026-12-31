@@ -188,3 +188,6 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 ## batch52 — repair document-wide TOC ID reservation scan
 - Current branch includes the batch51 TOC scan attempt, but that attempt failed its collision test and must not be treated as a release.
 - batch52 corrects the PHP regex escaping and extends coverage to single-quoted and unquoted body IDs. Run the full suite and inspect generated installer/source artifacts before handoff. No live Joomla/browser verification claimed.
+
+## batch53 — close TOC reservation guard block
+- batch52 remains unverified because its CI run failed at PHP parsing. batch53 adds the missing opening brace in the TOC ID reservation guard. Do not treat either batch as released until CI passes and artifacts are read back.

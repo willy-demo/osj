@@ -193,3 +193,7 @@
 ## batch52 — repair document-wide TOC ID reservation scan
 - batch51 was not verified: CI run 53009147769 failed in test_article_presentation.php because the over-escaped regex did not reserve existing non-heading IDs.
 - batch52 corrects the PCRE word-boundary/whitespace escapes and scans double-quoted, single-quoted and unquoted id attributes. Two targeted regression assertions were added. CI pending.
+
+## batch53 — close TOC reservation guard block
+- batch52 did not pass: CI run 53009436224 stopped at a PHP parse error caused by a missing opening brace after the ID-scan condition.
+- batch53 adds the missing brace only; full suite and package build remain pending.
