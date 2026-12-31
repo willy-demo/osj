@@ -1,4 +1,4 @@
-# Our Space — audited development status (2027-01-01, batch36)
+# Our Space — audited development status (2027-01-01, batch38; CI pending)
 
 ## Authoritative source
 - Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
@@ -77,3 +77,10 @@
 - Added renderer-level regression checks against the actual PHP layout, specifically guarding against stale `created` references.
 - The batch36 patch had only changed the first occurrence; this follow-up corrects the second and adds a test to prevent recurrence.
 - CI pending; live Joomla 6.1.2 runtime remains unverified.
+
+
+## batch38 — Joomla-native visible date formatting
+- Article detail created/modified visible dates now use Joomla `HTMLHelper::_('date', ...)`, matching homepage cards.
+- Strict timestamp validation remains at the database boundary; Joomla Date remains responsible for parsing/UTC metadata conversion. No separate display formatter is added.
+- Added template-contract assertions for both visible article date expressions.
+- CI and artifact read-back pending; no live Joomla 6.1.2 runtime/browser test is claimed.
