@@ -90,9 +90,9 @@ namespace {
     $assert($valid['image_alt'] === 'Market chart', 'image alternative text is retained');
     $assert($valid['category_id'] === 4, 'category id is available to category link renderer');
     $publishedDateArticle = OurSpaceHomepageContent::normaliseArticle(['id'=>32,'catid'=>4,'title'=>'Published date','alias'=>'published-date','created'=>'2026-12-20 08:00:00','publish_up'=>'2026-12-27 10:00:00']);
-    $assert($publishedDateArticle['created'] === '2026-12-27 10:00:00', 'Homepage card date prefers the actual publication timestamp over row creation time');
+    $assert($publishedDateArticle['published'] === '2026-12-27 10:00:00', 'Homepage card date prefers the actual publication timestamp over row creation time');
     $nullPublishDateArticle = OurSpaceHomepageContent::normaliseArticle(['id'=>33,'catid'=>4,'title'=>'Fallback date','alias'=>'fallback-date','created'=>'2026-12-20 08:00:00','publish_up'=>'1900-01-01 00:00:00']);
-    $assert($nullPublishDateArticle['created'] === '2026-12-20 08:00:00', 'Homepage card date falls back to creation time when publish_up is Joomla null date');
+    $assert($nullPublishDateArticle['published'] === '2026-12-20 08:00:00', 'Homepage card date falls back to creation time when publish_up is Joomla null date');
 
     foreach (['https://evil.example/tracker.jpg', 'javascript:alert(1)', '../private/file.jpg'] as $unsafePath) {
         $unsafe = OurSpaceHomepageContent::normaliseArticle([
@@ -175,7 +175,7 @@ namespace {
     $assert(OurSpaceHomepageContent::safeDateTime('1900-01-01 00:00:00') === '', 'Homepage hides the configured database null-date sentinel');
     $assert(OurSpaceHomepageContent::safeDateTime('2026-02-30 12:00:00') === '', 'Homepage rejects impossible dates');
     $zeroDateArticle = OurSpaceHomepageContent::normaliseArticle(['id'=>31,'catid'=>4,'title'=>'No date','alias'=>'no-date','created'=>'0000-00-00 00:00:00']);
-    $assert($zeroDateArticle['created'] === '', 'Homepage article normalisation removes invalid visible date values');
+    $assert($zeroDateArticle['published'] === '', 'Homepage article normalisation removes invalid visible date values');
 
     $assert(OurSpaceHomepageContent::safeMediaPath('images/market.jpg') === 'images/market.jpg', 'Homepage media path accepts ordinary local paths');
     $assert(OurSpaceHomepageContent::safeMediaPath('/images/market.jpg') === 'images/market.jpg', 'Homepage media path normalises root-relative paths');
