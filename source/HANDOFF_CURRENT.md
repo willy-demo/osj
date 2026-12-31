@@ -1,4 +1,4 @@
-# Our Space — current handoff (batch38; CI pending)
+# Our Space — current handoff (batch43; CI pending)
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
@@ -118,3 +118,14 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Current release targets are `releases/tpl_ourspace_0.2.6_batch42.zip` and `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`, each with a SHA-256 sidecar.
 - Keep template version 0.2.6 unless an actual Joomla compatibility/asset version change is made. Batch42 is a snapshot label only.
 - Do not use the older batch31 filenames as the latest deliverables. Verify CI completion and read back both checksums before handoff.
+
+
+## batch42 release read-back
+- GitHub Actions run 53003963494 passed.
+- Confirmed in the GitHub tree that `releases/tpl_ourspace_0.2.6_batch42.zip` (44,876 bytes), its SHA-256 sidecar, `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz` (116,749 bytes), and its sidecar are present.
+- The sidecar hashes were read back, but binary bytes were not independently downloaded/re-hashed by the connected GitHub reader. Do not describe that as an independent checksum recomputation.
+
+## batch43 continuation — homepage feature gutters
+- Scoped `.os-home-feature .os-home-content{padding-inline:0}` prevents double horizontal gutters inside the padded home-01/home-02 feature wrapper.
+- Standalone home-03 through home-06 sections retain their own gutter.
+- Validator assertion added. Await CI before marking batch43 verified.

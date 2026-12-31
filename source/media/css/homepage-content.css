@@ -20,6 +20,9 @@
 @media(max-width:700px){.os-home-content{padding-block:30px;}.os-home-cards{grid-template-columns:minmax(0,1fr);}.os-home-content__heading{margin-bottom:18px;}.os-home-card__body{padding:17px 18px 19px;}}
 @media(prefers-reduced-motion:reduce){.os-home-card__image img{transition:none;}.os-home-card:hover .os-home-card__image img{transform:none;}}
 
+/* home-01/home-02 already sit inside a padded feature wrapper; avoid doubling the gutter. */
+.os-home-feature .os-home-content{padding-inline:0}
+
 /* Keep the narrow home-02 feature rail readable at every viewport width. */
 .os-home-feature__secondary .os-home-cards{grid-template-columns:minmax(0,1fr)}
 .os-home-feature__secondary .os-home-content__heading{align-items:flex-start;flex-wrap:wrap;gap:8px 14px}

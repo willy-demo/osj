@@ -31,5 +31,5 @@
 - Installer target: `releases/tpl_ourspace_0.2.6_batch42.zip`.
 - Source archive target: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`.
 - Both files and SHA-256 sidecars are generated from the cumulative `source/` tree after the complete regression suite and secure package-builder checks.
-- Publication status: PENDING the batch42 workflow and GitHub read-back of both files and checksum sidecars.
+- Publication status: **PUBLISHED — CI run 53003963494 succeeded**. GitHub `main` read-back confirms both batch42 binary blobs and both SHA-256 sidecars exist. Installer ZIP: 44,876 bytes; source archive: 116,749 bytes. Sidecars record SHA-256 `0f80ccf42beccacc0bd3cacafe75b18a9a96ba4857a81125f2b841ff518271bb` (installer) and `9703d76bf62b87c1d347f416dee2fa608138c2cef5ccf7cb10f57952d520c195` (source archive). The connector can read the sidecar text and Git blob metadata but cannot independently download/re-hash the binary payload; hashes are therefore CI-generated and repository-read-back verified, not independently recomputed here.
 - Earlier batch31-named artifacts are retained as historical files; they are not the batch42 deliverables.

@@ -1,4 +1,4 @@
-# Our Space — audited development status (2027-01-01, batch38; CI pending)
+# Our Space — audited development status (2027-01-01, batch43; CI pending)
 
 ## Authoritative source
 - Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
@@ -109,3 +109,15 @@
 - Corrected the release workflow so the cumulative installer/source snapshot use batch42 filenames rather than overwriting batch31-named historical deliverables.
 - Joomla template version remains 0.2.6. Batch42 identifies the source snapshot only.
 - Awaiting CI and GitHub read-back of both generated files and SHA-256 sidecars.
+
+
+## batch42 — release publication verified
+- GitHub Actions run 53003963494 completed successfully; all source validation, installer build, source archive build and publish steps passed.
+- GitHub `main` read-back confirms both batch42 release files and both checksum sidecars exist. Installer ZIP size: 44,876 bytes; source archive size: 116,749 bytes.
+- The checksum values are read back from CI-generated sidecars. The connected GitHub file reader does not expose binary payload bytes for independent local SHA-256 recomputation; this limitation is explicit in `releases/ARCHIVE_STATUS.md`.
+- No Joomla 6.1.2 live installation or browser validation is implied.
+
+## batch43 — homepage feature gutter correction
+- Removed duplicate horizontal padding from data-driven content rendered inside the already padded home-01/home-02 feature wrapper.
+- Standalone home-03 through home-06 content sections keep their own horizontal gutter.
+- Added a validator assertion for the scoped CSS contract. CI pending.

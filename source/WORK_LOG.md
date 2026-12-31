@@ -904,3 +904,14 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Changed CI output targets to `tpl_ourspace_0.2.6_batch42.zip` and `OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`, with SHA-256 sidecars.
 - Preserved the Joomla template version `0.2.6`; batch42 is a source/release snapshot identifier, not a template compatibility version bump.
 - Updated the archive registry with a pending entry. The entry must only be marked published after CI and repository read-back verify the exact files and hashes.
+
+
+## 2027-01-01 — batch43: remove nested homepage feature gutters
+### Audit finding
+- The homepage feature wrapper `.os-home-feature` already applies the site gutter on both sides.
+- The data-driven `.os-home-content` section applied the same horizontal gutter again inside home-01/home-02, producing double horizontal padding and unnecessarily narrowing both feature columns.
+### Change
+- Added a scoped rule to remove only the inner horizontal padding when homepage content is rendered inside `.os-home-feature`. Standalone home-03 through home-06 sections retain their own outer gutter.
+- Added a static regression assertion to ensure the nested-gutter rule remains present.
+### Verification boundary
+- Source change committed; complete CI validation is pending. No live Joomla/browser visual test is claimed.

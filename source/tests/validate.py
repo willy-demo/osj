@@ -339,6 +339,8 @@ if '.os-home-section{max-width:none;width:100%' not in layout:
 homepage_css = (ROOT / 'media/css/homepage-content.css').read_text()
 if '.os-home-feature__secondary .os-home-cards{grid-template-columns:minmax(0,1fr)}' not in homepage_css:
     errors.append('home-02 secondary column must use a single card column to avoid narrow three-column cards')
+if '.os-home-feature .os-home-content{padding-inline:0}' not in homepage_css:
+    errors.append('home-01/home-02 must not double the horizontal gutter inside the padded feature wrapper')
 
 # Language keys: exact parity, no duplicate declarations, and every template Text key exists.
 lang_files = {}
