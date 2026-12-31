@@ -1,0 +1,49 @@
+name: Rebuild and publish Our Space batch31
+
+on:
+  push:
+    paths:
+      - releases/batch31.patch.xz.b64
+      - .github/workflows/publish-batch31.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Restore verified batch28 baseline
+        run: |
+          mkdir -p work/source
+          tar -xzf OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch28.tar.gz -C work/source --strip-components=1
+      - name: Apply batch31 source delta
+        run: |
+          base64 -d releases/batch31.patch.xz.b64 | xz -d > /tmp/batch31.patch
+          git -C work/source apply /tmp/batch31.patch
+      - name: Run complete source validation
+        working-directory: work/source
+        run: |
+          sha256sum -c SOURCE_INVENTORY.sha256
+          bash tests/run_all.sh
+      - name: Build installable template ZIP
+        working-directory: work/source
+        run: |
+          python3 tools/build_template_package.py ../tpl_ourspace_0.2.6_batch31.zip
+      - name: Create reproducible source archive
+        run: |
+          mkdir -p releases
+          tar --sort=name --mtime='UTC 2026-12-31' --owner=0 --group=0 --numeric-owner -czf releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz -C work/source .
+          sha256sum releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz > releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz.sha256
+          cp work/tpl_ourspace_0.2.6_batch31.zip releases/
+          sha256sum releases/tpl_ourspace_0.2.6_batch31.zip > releases/tpl_ourspace_0.2.6_batch31.zip.sha256
+      - name: Commit verified source and installer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz.sha256 releases/tpl_ourspace_0.2.6_batch31.zip releases/tpl_ourspace_0.2.6_batch31.zip.sha256
+          git commit -m "Publish verified Our Space batch31 source and installer"
+          git push
