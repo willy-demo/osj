@@ -926,7 +926,7 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Made the hero image block-level and explicitly centered its crop.
 - Added validator assertions for all three breakpoint contracts.
 ### Verification boundary
-- Batch43 CI passed. Batch44 CI is pending. No live browser or Joomla runtime visual test is claimed.
+- Batch43 CI passed. Batch44 GitHub Actions run `53004920840` passed all 11 steps and rebuilt/published the cumulative installer and source archive. CI-generated sidecar hashes were read back; binary bytes were not independently re-hashed. No live browser or Joomla runtime visual test is claimed.
 ## 2027-01-01 — batch45: add executable header-behavior regression coverage
 
 ### Audit finding
@@ -939,3 +939,8 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - Source changes are committed; batch45 CI and regenerated installer/source archive are pending. This is a simulated DOM contract test, not a real browser, Joomla runtime, or device test.
+
+
+### batch45 first CI attempt and harness correction
+- Run `53005467149` reached the new JavaScript test and failed because the simulated `classList` omitted the standard `toggle()` method called by the existing production script.
+- Added the missing method to the test harness. This is a test-fixture correction, not a production JavaScript change. Await the rerun.
