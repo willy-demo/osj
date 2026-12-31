@@ -46,16 +46,22 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Menu CSS now treats only `aria-hidden="false"` as open. This supports Joomla 6.1 (`aria-hidden="true"` when closed) and later 6.2 development behavior (closed state may omit the attribute).
 - Added `docs/JOOMLA_6_MENU_ARIA_COMPATIBILITY.md`; expanded `tests/test_menu_accessibility_contract.php`.
 - Run `php tests/test_menu_accessibility_contract.php`, `node tests/test_navigation.js`, and `python3 tests/validate.py`; the direct source-tree checks have passed; clean-extract the generated archive and repeat validation before using it as the next baseline.
-- No live Joomla runtime or browser verification is claimed.\n## batch31 verified continuation
+- No live Joomla runtime or browser verification is claimed.
+## batch31 verified continuation
 - Current release: template version 0.2.6, package builder hardened for path safety and reproducibility.
 - Run `bash tests/run_all.sh` and `python3 tests/test_package_builder.py` before packaging.
 - Build with `python3 tools/build_template_package.py <output.zip>`.
 - GitHub Actions run 52993741138 completed successfully; the cumulative source archive and installer were committed under `releases/`.
 - The source was reconstructed from the verified batch28 baseline plus the batch31 delta. Some historical documentation/inventory patch hunks did not match the older baseline; this workflow explicitly reconciles the handoff/status records and regenerates `SOURCE_INVENTORY.sha256` before tests and packaging.
-- Live Joomla 6.1.2, browser, database and production deployment remain unverified.\n
+- Live Joomla 6.1.2, browser, database and production deployment remain unverified.
+
 
 ## batch32 continuation — 2026-12-31
 - Authoritative development baseline is the committed repository `source/` directory. Do not reconstruct from batch28 or replay the legacy batch31 patch when this directory exists.
 - Template manifest and Web Asset Manager registry are aligned at version `0.2.6`.
 - CI removes `.orig` backup files and `__pycache__` artifacts before regenerating the inventory, testing, archiving, and building the install ZIP.
 - Runtime boundary unchanged: source/CI checks do not prove a real Joomla 6.1.2 installation or browser behavior.
+
+
+## batch33 verification
+- GitHub Actions run 52994951832 passed the complete source test suite and rebuilt the installer. The date-boundary regression additions are included in the current source tree.
