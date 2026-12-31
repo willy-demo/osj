@@ -795,3 +795,17 @@ The local validator can establish source integrity and syntax only. It cannot pr
 ### Verification boundary
 - GitHub Actions run is pending. Do not mark batch34 verified until the full test suite, installer build, source archive, checksums, and GitHub read-back succeed.
 - No live Joomla 6.1.2 runtime or browser test is claimed.
+
+
+## 2027-01-01 — batch35: correct homepage article date semantics
+
+### Audit finding
+- Homepage article queries already selected both `publish_up` and `created`, and sorted by publication time, but card rendering displayed `created`. For articles created well before publication, the displayed date therefore disagreed with the editorial publication date and the section ordering.
+
+### Changes
+- Homepage normalisation now exposes a `published` display field: validated `publish_up` first, falling back to validated `created` when Joomla's configured null-date sentinel or another invalid value is present.
+- Homepage section cards render the `published` field.
+- Added regression assertions for publication-date precedence and null-date fallback.
+
+### Verification boundary
+- Batch35 GitHub Actions validation and regenerated artifacts are pending. No live Joomla 6.1.2 runtime test is claimed.
