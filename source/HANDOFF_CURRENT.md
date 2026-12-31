@@ -1,9 +1,9 @@
-# Our Space — current handoff (batch27)
+# Our Space — current handoff (batch32)
 
 ## Restore point
-- Archive: `OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch27.tar.gz`.
+- Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
 - Parent: local batch26 archive, SHA-256 `a1e846070f579f992ca560ff4c1a2c650a8ef71e71c7414baaf3d3954d8f1426`.
-- Template and asset registry version: `0.2.4`.
+- Template and asset registry version: `0.2.6`.
 
 ## batch26 and batch27 work
 - batch26: `media/js/navigation.js` closes the expanded mobile navigation when keyboard focus leaves the complete header; focus movement among navigation, toggle and search is preserved.
