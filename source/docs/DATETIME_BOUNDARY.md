@@ -14,7 +14,8 @@ All template-level date parsing and clock generation must use Joomla's native `J
 
 ## Presentation semantics
 
-- `OurSpaceDateTime::displaySqlDateTime()` returns a valid stored SQL value unchanged for machine-readable metadata, or an empty string for null/zero/malformed values.
+- `OurSpaceDateTime::displaySqlDateTime()` returns a valid stored SQL value unchanged for human-readable formatting, or an empty string for null/zero/malformed values.
+- `OurSpaceDateTime::displayIso8601Utc()` converts validated UTC SQL values to ISO-8601 UTC (`YYYY-MM-DDTHH:MM:SSZ`) for Open Graph article timestamps and JSON-LD. Invalid/null dates remain omitted.
 - Human-readable dates continue to be formatted by Joomla's `Factory::getDate(...)->format(...)` and Joomla language date-format strings in the article layout.
 - The helper does not silently reinterpret a stored article date as the server's local timezone.
 
@@ -29,3 +30,9 @@ New date-related template features must call the shared helper. If Joomla runtim
 ## batch33 regression coverage
 - Added direct cases for null, boolean and array values; invalid month/hour/minute/second; ISO-8601 strings passed to the SQL boundary; explicit database null-date overrides; and clock normalization/fallback.
 - The production boundary continues to use Joomla `Factory::getDate()` and the active database driver's `getNullDate()` rather than relying only on a hard-coded zero-date check.
+
+
+## batch34 SEO timestamp correction
+- Article visible dates continue to use the validated SQL value and Joomla's localized date formatter.
+- `article:published_time`, `article:modified_time`, and JSON-LD `datePublished`/`dateModified` now use explicit ISO-8601 UTC values rather than bare SQL datetime strings.
+- Added regression assertions for valid conversion and invalid-date omission.
