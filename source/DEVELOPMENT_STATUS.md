@@ -41,3 +41,9 @@
 - The package builder emits a reproducible ZIP with normalized timestamps and permissions.
 - GitHub Actions validates the complete PHP/JavaScript suites, aggregate validator, package-builder tests, then builds and publishes the installer and source archive.
 - Verification is source/CI-level only; no live Joomla 6.1.2 installation, production database, browser, or deployment test is claimed.\n
+
+## batch32 — cumulative source baseline and version parity (2026-12-31)
+- Promoted the committed `source/` directory to the authoritative cumulative development baseline. CI now restores from this tree instead of repeatedly rebuilding from batch28 plus the batch31 patch.
+- Corrected a release metadata defect: `templateDetails.xml` and `joomla.asset.json` now both declare version `0.2.6`; the prior source tree still declared `0.2.5` despite the batch31 installer being named `0.2.6`.
+- CI removes stale `.orig` backup files and Python bytecode from the cumulative source snapshot before inventory generation and packaging.
+- This batch is not considered verified until the complete CI run, source inventory check, package reproducibility tests, and GitHub read-back succeed.
