@@ -809,3 +809,16 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - Batch35 GitHub Actions validation and regenerated artifacts are pending. No live Joomla 6.1.2 runtime test is claimed.
+
+
+## 2027-01-01 — batch36: repair homepage publication-date renderer binding
+
+### Audit finding
+- The batch35 normaliser and card condition had been changed to the `published` field, but the `<time>` element still read the removed `created` key for both its machine-readable value and visible date. This caused a missing/incorrect date despite the new data contract.
+
+### Changes
+- Updated both `<time datetime>` and Joomla localized date formatting to read the validated `published` field exclusively.
+- This keeps the machine-readable timestamp and visible label aligned with the publication-date precedence established in batch35.
+
+### Verification boundary
+- Awaiting CI and generated-artifact read-back. No live Joomla runtime or browser test is claimed.
