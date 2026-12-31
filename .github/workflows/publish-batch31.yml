@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - releases/batch31.patch.xz.b64
+      - source/**
       - .github/workflows/publish-batch31.yml
   workflow_dispatch:
 
@@ -16,10 +17,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Restore verified batch28 baseline
+      - name: Restore current cumulative source tree
         run: |
           mkdir -p work/source
-          tar -xzf OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch28.tar.gz -C work/source --strip-components=1
+          if [ -f source/templateDetails.xml ]; then
+            cp -a source/. work/source/
+          else
+            tar -xzf OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch28.tar.gz -C work/source --strip-components=1
+          fi
+          rm -rf work/source/tools/__pycache__
+          find work/source -name '*.orig' -type f -delete
       - name: Recover and apply batch31 source delta
         run: |
           python3 - <<'PY'
