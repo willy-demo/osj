@@ -17,6 +17,10 @@
 - Version: 0.2.6 plus secure, reproducible package-builder hardening.
 - Local source archive SHA-256: `6deb3adbcedbbaee328f203ea937eae64b54e25e1189065061a46833b8c65026`
 - Installer ZIP SHA-256: `80b71a96d8cf82bfc7ea17ba16ea8d8cc6351254ac9b358fc309cbb10152638c`
-- Status: **LOCAL ONLY — local tests pass; complete source archive has not yet been published to this repository.**
-- GitHub contains the reconstruction patch and workflow, but the workflow has not completed successfully. Do not mark batch31 archived until the source archive and installer are committed and verified.
+- Reconstructed cumulative source archive in GitHub: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz`
+- Published archive SHA-256: `231ac3bf5ed32a23284d205e61063359e304fe5d05709c1dcbbf5193acc31b5e` (134,230 bytes)
+- Published installer: `releases/tpl_ourspace_0.2.6_batch31.zip`
+- Published installer SHA-256: `91c23f71023798a80a3dd27c21ebf6f138eda779f36fabf17e2af031e4b37b3c` (44,621 bytes)
+- GitHub Actions run 52993741138: **SUCCESS** — source validation, package build, archive creation and commit all succeeded.
+- Status: **PUBLISHED AND CI-VERIFIED**. The workflow regenerated the cumulative archive from the verified batch28 baseline plus the recoverable batch31 delta. This is a rebuilt archive, so its SHA-256 and size differ from the former local-only tarball above.
 - Library uploads are paused at the user's instruction; do not retry.
