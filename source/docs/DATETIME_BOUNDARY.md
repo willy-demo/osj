@@ -25,3 +25,7 @@ New date-related template features must call the shared helper. If Joomla runtim
 ## Verification
 
 `tests/test_datetime.php` exercises the Joomla Date factory boundary through an isolated test double. This verifies our call contract and edge-case handling; it is not a substitute for runtime verification on the site's Joomla 6.1.2 installation and production database.
+
+## batch33 regression coverage
+- Added direct cases for null, boolean and array values; invalid month/hour/minute/second; ISO-8601 strings passed to the SQL boundary; explicit database null-date overrides; and clock normalization/fallback.
+- The production boundary continues to use Joomla `Factory::getDate()` and the active database driver's `getNullDate()` rather than relying only on a hard-coded zero-date check.
