@@ -106,3 +106,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Article share and action controls now use a 40px minimum height with consistent padding and borders.
 - `tests/test_article_enhancements_contract.php` guards the minimum touch-target contract.
 - Await CI and artifact/checksum read-back. Real Joomla/browser/mobile validation remains outstanding.
+
+
+## batch41 continuation — publication no-op handling
+- Workflow now treats byte-identical source/release regeneration as a successful no-op instead of failing at `git commit`.
+- Temporary `work/` output is removed before staging. Actual source or artifact changes still follow the normal commit/rebase/push path.
+- Confirm the new workflow run and inspect `releases/` plus checksum sidecars before calling the latest installer published. Live Joomla 6.1.2/browser validation remains outstanding.

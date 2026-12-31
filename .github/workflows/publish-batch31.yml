@@ -158,7 +158,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf work
           git add source releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz.sha256 releases/tpl_ourspace_0.2.6_batch31.zip releases/tpl_ourspace_0.2.6_batch31.zip.sha256
-          git commit -m "Publish verified Our Space source and installer"
-          git pull --rebase origin main
-          git push
+          if git diff --cached --quiet; then
+            echo "Validated source and generated release artifacts are byte-identical to the committed versions; no publication commit is required."
+          else
+            git commit -m "Publish verified Our Space source and installer"
+            git pull --rebase origin main
+            git push
+          fi

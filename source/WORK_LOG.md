@@ -877,3 +877,19 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - Awaiting CI and generated-artifact/checksum read-back. No live mobile-device or Joomla browser test is claimed.
+
+
+## 2027-01-01 — batch41: make release publication idempotent
+
+### Audit finding
+- The batch40 retry completed every source test and built the installer and source archive, but the final Git step failed with `nothing added to commit`.
+- The generated source and deterministic release artifacts were byte-identical to the committed files. This is a valid no-op publication, not a source/test failure. The workflow treated the no-op as an error and left the generated `work/` directory untracked.
+
+### Changes
+- The publication step now removes the temporary `work/` directory before staging.
+- It checks the staged diff and creates/pushes a publication commit only when source or release artifacts actually changed.
+- Identical regenerated artifacts now produce a successful, explicit no-op instead of a false CI failure.
+- Workflow concurrency remains serialized (`cancel-in-progress: false`).
+
+### Verification boundary
+- The change is committed; the subsequent workflow run must confirm the new no-op path. No Joomla runtime/browser validation is implied.

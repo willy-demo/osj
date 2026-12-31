@@ -97,3 +97,9 @@
 - Article share links and toolbar buttons now have a consistent 40px minimum hit area and explicit padding/border treatment.
 - Added a source contract assertion for the touch-target rule.
 - CI and artifact/checksum read-back pending; no real mobile-device/browser validation is claimed.
+
+
+## batch41 — idempotent release publication
+- Diagnosed the batch40 retry failure: all tests and package/archive builds passed, but Git commit failed because regenerated deterministic files were unchanged (`nothing added to commit`).
+- Updated the publication workflow to clean its temporary work directory and skip the commit/push when the staged diff is empty. A changed source/artifact set is still committed and pushed.
+- Workflow CI verification is pending; do not mark the release artifact as refreshed until the new run and GitHub read-back confirm it.
