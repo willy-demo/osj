@@ -850,3 +850,17 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - CI and regenerated artifact read-back pending. No live Joomla 6.1.2 runtime/browser test is claimed.
+
+
+## 2027-01-01 — batch39: correct narrow homepage secondary feature rail
+
+### Audit finding
+- The homepage feature area uses a configurable 70:30 / 65:35 / 75:25 split. The generic homepage card grid used three columns on wide screens and two columns below 980px, including inside the narrow `home-02` secondary rail. This could compress the secondary cards to an unreadable width.
+
+### Changes
+- Forced the `home-02` secondary feature rail to a single card column at all viewport widths while leaving the primary column's three/two/one-column responsive behavior unchanged.
+- Allowed the secondary section heading and View All link to wrap cleanly in the narrow rail.
+- Added a validator contract that fails if the secondary rail loses its single-column rule.
+
+### Verification boundary
+- Awaiting CI and generated-artifact/checksum read-back. No live Joomla 6.1.2 browser rendering has been performed; final visual proportions still require a real viewport test.
