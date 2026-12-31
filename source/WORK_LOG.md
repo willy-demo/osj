@@ -864,3 +864,16 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - Awaiting CI and generated-artifact/checksum read-back. No live Joomla 6.1.2 browser rendering has been performed; final visual proportions still require a real viewport test.
+
+
+## 2027-01-01 — batch40: improve article toolbar touch targets
+
+### Audit finding
+- Article share links and toolbar buttons had no explicit minimum height or padding, leaving their interactive hit areas dependent on browser defaults and potentially too small on touch devices.
+
+### Changes
+- Converted toolbar links and buttons to centered inline-flex controls with a 40px minimum height, consistent padding, and a visible border treatment.
+- Added a regression assertion to the article enhancement contract test.
+
+### Verification boundary
+- Awaiting CI and generated-artifact/checksum read-back. No live mobile-device or Joomla browser test is claimed.
