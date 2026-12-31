@@ -8,6 +8,11 @@ class Classes {
   add(value) { this.values.add(value); }
   remove(value) { this.values.delete(value); }
   contains(value) { return this.values.has(value); }
+  toggle(value, force) {
+    const shouldAdd = force === undefined ? !this.values.has(value) : Boolean(force);
+    if (shouldAdd) this.values.add(value); else this.values.delete(value);
+    return shouldAdd;
+  }
 }
 class Element {
   constructor(height = 0) {
