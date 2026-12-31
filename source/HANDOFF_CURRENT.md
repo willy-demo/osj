@@ -71,3 +71,8 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Article Open Graph timestamps and JSON-LD date fields use explicit UTC ISO-8601 strings; visible dates remain Joomla-localized.
 - Two regression assertions cover conversion and invalid input. Wait for the batch34 Actions run and verify the release artifacts/checksums before treating this batch as complete.
 - No real Joomla 6.1.2 installation or browser test has been performed.
+
+
+## batch35 continuation
+- Homepage card dates now use the actual publication timestamp (`publish_up`) with a validated creation-date fallback. The display data key is `published`.
+- Tests cover publication timestamp precedence and Joomla null-date fallback. Await CI and artifact read-back before calling this batch verified.
