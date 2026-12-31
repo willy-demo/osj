@@ -44,6 +44,34 @@ jobs:
           PY
           xz -dc /tmp/batch31.patch.xz > /tmp/batch31.patch
           git -C work/source apply /tmp/batch31.patch
+      - name: Restore consolidated test runner omitted from original batch28 archive
+        run: |
+          rm -rf work/source/tools/__pycache__
+          if [ ! -f work/source/tests/run_all.sh ]; then
+            cat > work/source/tests/run_all.sh <<'EOF'
+          #!/usr/bin/env bash
+          # Run every standalone PHP/JavaScript regression test, then the aggregate validator.
+          set -euo pipefail
+          ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+          cd "$ROOT"
+          for test_file in tests/*.php; do
+            case "$test_file" in
+              tests/joomla_date_stub.php) continue ;;
+            esac
+            printf '\n== PHP %s ==\n' "$test_file"
+            php "$test_file"
+          done
+          for test_file in tests/*.js; do
+            printf '\n== Node %s ==\n' "$test_file"
+            node "$test_file"
+          done
+          printf '\n== Aggregate validator ==\n'
+          python3 tests/validate.py
+          printf '\n== Python package builder ==\n'
+          python3 tests/test_package_builder.py
+          EOF
+            chmod +x work/source/tests/run_all.sh
+          fi
       - name: Run complete source validation
         working-directory: work/source
         run: |
