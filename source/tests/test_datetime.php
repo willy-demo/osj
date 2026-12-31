@@ -1,0 +1,24 @@
+<?php
+define('_JEXEC', 1);
+require_once __DIR__ . '/joomla_date_stub.php';
+require_once dirname(__DIR__) . '/src/DateTime.php';
+
+$checks = 0;
+$assert = static function (bool $condition, string $message) use (&$checks): void {
+    $checks++;
+    if (!$condition) {
+        fwrite(STDERR, "FAIL: {$message}\n");
+        exit(1);
+    }
+};
+
+$assert(OurSpaceDateTime::nowSql() === \Joomla\CMS\Factory::getDate('now', 'UTC')->toSql(), 'Current SQL clock comes directly from Joomla Factory Date');
+$assert(OurSpaceDateTime::isValidSqlDateTime('2024-02-29 23:59:59'), 'Valid leap-day SQL datetime is accepted');
+$assert(!OurSpaceDateTime::isValidSqlDateTime('2026-02-29 12:00:00'), 'Impossible leap-day SQL datetime is rejected');
+$assert(!OurSpaceDateTime::isValidSqlDateTime('2026-02-30 12:00:00'), 'Impossible calendar day is rejected');
+$assert(!OurSpaceDateTime::isValidSqlDateTime('2026-12-27 25:00:00'), 'Out-of-range hour is rejected');
+$assert(!OurSpaceDateTime::isValidSqlDateTime('1900-01-01 00:00:00'), 'Database driver null-date sentinel is rejected');
+$assert(OurSpaceDateTime::displaySqlDateTime('2026-12-27 09:30:00') === '2026-12-27 09:30:00', 'Valid native SQL date remains unchanged for metadata');
+$assert(OurSpaceDateTime::displaySqlDateTime('0000-00-00 00:00:00') === '', 'Zero date is omitted from presentation');
+
+echo "Joomla date boundary: {$checks} assertions passed.\n";

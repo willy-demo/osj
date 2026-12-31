@@ -1,0 +1,38 @@
+# Our Space — audited development status (2026-12-31, batch28)
+
+## Authoritative source
+- Current cumulative source tree: `OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch27.tar.gz`.
+- Parent: local batch26 source snapshot; archive SHA-256 `a1e846070f579f992ca560ff4c1a2c650a8ef71e71c7414baaf3d3954d8f1426`. batch26 is the verified immediate parent, but its Library upload was throttled.
+- Template/Web Asset Manager version: `0.2.5`.
+
+## batch26 through batch28 changes
+- batch26: fixed keyboard focus-leave behavior for the responsive primary navigation. Focus movement among menu, toggle and search is preserved; leaving the header closes the mobile disclosure.
+- batch27: corrected a mismatch between Joomla 6.1 native submenu `aria-hidden` state and template CSS. Closed native submenus remain hidden on desktop/mobile; open submenus follow Joomla's native `aria-hidden="false"` state.
+- Added seven assertions in `tests/test_menu_accessibility_contract.php` and `docs/JOOMLA_MENU_SUBMENU_ACCESSIBILITY.md`.
+- Template and Web Asset Manager version: `0.2.4`.
+
+## Verification
+- `node tests/test_navigation.js`: PASS.
+- `python3 tests/validate.py`: PASS.
+- Clean extraction validation: PASS; inventory checksum verification and full validator passed from the extracted archive.
+- batch28 menu accessibility contract: PASS (7 assertions).
+- batch26 baseline and navigation tests passed before batch27 changes.
+- `php tests/test_menu_accessibility_contract.php` — PASS, 7 assertions.
+- `node tests/test_navigation.js` — PASS.
+- `python3 tests/validate.py` — PASS, including recursive syntax and all registered contracts.
+
+## Persistence
+- batch28 archive: generated and clean-extracted; SHA-256 is recorded in the adjacent sidecar file. GitHub repository persistence: blocked because the connected account currently exposes zero repositories.
+- batch27 archive SHA-256: `32052e2de6687db01a6846f958575e1a99d222d821e00482595f88e056ece098`.
+- Local archive was cleanly extracted; all 70 inventory entries passed and the full validator passed after extraction.
+- Library upload was rejected with the explicit upload-limit/throttling response. This batch is not yet Library-persistent.
+
+## Not verified
+- No real Joomla 6.1.2 runtime, live site, production database, browser, or assistive-technology test was performed.
+- Joomla-generated menu variations and real device focus behavior remain to be verified in a controlled test environment.
+- No deployment was performed.
+
+## Next development focus
+- Continue checking Joomla 6 native menu behavior, nested-level settings, language module placement and cross-page navigation.
+- Then complete installation-package integrity and compatibility review.
+- Preserve Joomla-native routing and do not guess `Itemid` values.
