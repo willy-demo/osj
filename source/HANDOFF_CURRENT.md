@@ -81,3 +81,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Corrected both homepage `<time>` output references to use `$article['published']`, matching the provider's normalized output contract.
 - The batch35 date-field migration had updated the condition but left the actual render expressions on `created`; this audit caught and repaired the mismatch.
 - Await CI and artifact verification. Live Joomla 6.1.2/browser testing remains outstanding.
+
+
+## batch37 continuation — homepage date contract
+- The homepage `<time>` attribute and localized visible date both use `$article['published']` now.
+- A regression test reads the real layout source and asserts the `published` field is present and the stale `created` field is absent.
+- Do not treat the prior batch36 renderer fix as fully complete; batch37 closes the remaining stale binding. Await CI/artifact verification; no live runtime test claimed.
