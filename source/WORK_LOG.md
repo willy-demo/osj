@@ -836,3 +836,17 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - CI and artifact read-back pending. No live Joomla 6.1.2 installation/browser test is claimed.
+
+
+## 2027-01-01 — batch38: standardise visible article dates on Joomla HTMLHelper
+
+### Audit finding
+- Homepage cards already render visible dates with `HTMLHelper::_('date', ...)`, but the article detail override used direct `Factory::getDate(...)->format(...)` calls for created and modified dates. Both were Joomla APIs, but the display path was inconsistent and made it easier to reintroduce a parallel formatter.
+
+### Changes
+- Article detail created/modified visible dates now use Joomla `HTMLHelper::_('date', ..., Text::_('DATE_FORMAT_LC3'))`, matching homepage date rendering and Joomla language/time-zone formatting.
+- Added article override contract assertions for the Joomla HTMLHelper import, both visible date calls, and absence of direct Factory Date formatting in those visible output expressions.
+- Retained strict validation of stored SQL timestamps and Joomla Date conversion for UTC SEO metadata; no custom display formatter was introduced.
+
+### Verification boundary
+- CI and regenerated artifact read-back pending. No live Joomla 6.1.2 runtime/browser test is claimed.
