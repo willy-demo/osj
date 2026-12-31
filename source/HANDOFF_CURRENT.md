@@ -1,4 +1,4 @@
-# Our Space — current handoff (batch32)
+# Our Space — current handoff (batch34)
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
@@ -65,3 +65,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 
 ## batch33 verification
 - GitHub Actions run 52994951832 passed the complete source test suite and rebuilt the installer. The date-boundary regression additions are included in the current source tree.
+
+## batch34 continuation
+- `src/DateTime.php` now provides `displayIso8601Utc()` using Joomla Factory Date and strict validation.
+- Article Open Graph timestamps and JSON-LD date fields use explicit UTC ISO-8601 strings; visible dates remain Joomla-localized.
+- Two regression assertions cover conversion and invalid input. Wait for the batch34 Actions run and verify the release artifacts/checksums before treating this batch as complete.
+- No real Joomla 6.1.2 installation or browser test has been performed.
