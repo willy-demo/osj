@@ -84,3 +84,10 @@
 - Strict timestamp validation remains at the database boundary; Joomla Date remains responsible for parsing/UTC metadata conversion. No separate display formatter is added.
 - Added template-contract assertions for both visible article date expressions.
 - CI and artifact read-back pending; no live Joomla 6.1.2 runtime/browser test is claimed.
+
+
+## batch39 — homepage secondary feature rail
+- Fixed the narrow `home-02` column: its article cards now remain a single vertical column across breakpoints, rather than inheriting the generic three/two-column card grid.
+- The section heading and View All link can wrap within the secondary rail.
+- Added a validator assertion for the single-column contract.
+- CI and artifact/checksum read-back pending; no live Joomla 6.1.2/browser visual test is claimed.
