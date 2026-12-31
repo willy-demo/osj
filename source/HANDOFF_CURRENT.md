@@ -100,3 +100,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - `home-02` now has a dedicated one-column card layout at all breakpoints; `home-01` retains the general responsive card grid.
 - Added a source validator assertion to prevent regression.
 - Await CI and artifact/checksum read-back. Real Joomla 6.1.2 rendering and viewport review remain outstanding.
+
+
+## batch40 continuation — article toolbar
+- Article share and action controls now use a 40px minimum height with consistent padding and borders.
+- `tests/test_article_enhancements_contract.php` guards the minimum touch-target contract.
+- Await CI and artifact/checksum read-back. Real Joomla/browser/mobile validation remains outstanding.
