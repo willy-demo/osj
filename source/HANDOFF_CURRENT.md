@@ -53,3 +53,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - GitHub Actions run 52993741138 completed successfully; the cumulative source archive and installer were committed under `releases/`.
 - The source was reconstructed from the verified batch28 baseline plus the batch31 delta. Some historical documentation/inventory patch hunks did not match the older baseline; this workflow explicitly reconciles the handoff/status records and regenerates `SOURCE_INVENTORY.sha256` before tests and packaging.
 - Live Joomla 6.1.2, browser, database and production deployment remain unverified.\n
+
+## batch32 continuation — 2026-12-31
+- Authoritative development baseline is the committed repository `source/` directory. Do not reconstruct from batch28 or replay the legacy batch31 patch when this directory exists.
+- Template manifest and Web Asset Manager registry are aligned at version `0.2.6`.
+- CI removes `.orig` backup files and `__pycache__` artifacts before regenerating the inventory, testing, archiving, and building the install ZIP.
+- Runtime boundary unchanged: source/CI checks do not prove a real Joomla 6.1.2 installation or browser behavior.
