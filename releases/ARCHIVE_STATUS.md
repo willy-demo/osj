@@ -24,3 +24,12 @@
 - GitHub Actions run 52993741138: **SUCCESS** — source validation, package build, archive creation and commit all succeeded.
 - Status: **PUBLISHED AND CI-VERIFIED**. The workflow regenerated the cumulative archive from the verified batch28 baseline plus the recoverable batch31 delta. This is a rebuilt archive, so its SHA-256 and size differ from the former local-only tarball above.
 - Library uploads are paused at the user's instruction; do not retry.
+
+
+## batch42 — 2027-01-01 cumulative installer and source snapshot
+- Template version: 0.2.6 (no Joomla template version bump; this is a source batch identifier).
+- Installer target: `releases/tpl_ourspace_0.2.6_batch42.zip`.
+- Source archive target: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`.
+- Both files and SHA-256 sidecars are generated from the cumulative `source/` tree after the complete regression suite and secure package-builder checks.
+- Publication status: PENDING the batch42 workflow and GitHub read-back of both files and checksum sidecars.
+- Earlier batch31-named artifacts are retained as historical files; they are not the batch42 deliverables.

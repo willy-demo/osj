@@ -893,3 +893,14 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - The change is committed; the subsequent workflow run must confirm the new no-op path. No Joomla runtime/browser validation is implied.
+
+
+## 2027-01-01 — batch42: version cumulative release artifact names
+
+### Audit finding
+- The cumulative source and installer were being regenerated under filenames ending in `batch31`, even after subsequent source batches. The file contents could be current while the release labels remained misleading.
+
+### Changes
+- Changed CI output targets to `tpl_ourspace_0.2.6_batch42.zip` and `OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`, with SHA-256 sidecars.
+- Preserved the Joomla template version `0.2.6`; batch42 is a source/release snapshot identifier, not a template compatibility version bump.
+- Updated the archive registry with a pending entry. The entry must only be marked published after CI and repository read-back verify the exact files and hashes.

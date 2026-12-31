@@ -112,3 +112,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Workflow now treats byte-identical source/release regeneration as a successful no-op instead of failing at `git commit`.
 - Temporary `work/` output is removed before staging. Actual source or artifact changes still follow the normal commit/rebase/push path.
 - Confirm the new workflow run and inspect `releases/` plus checksum sidecars before calling the latest installer published. Live Joomla 6.1.2/browser validation remains outstanding.
+
+
+## batch42 continuation — cumulative release artifacts
+- Current release targets are `releases/tpl_ourspace_0.2.6_batch42.zip` and `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`, each with a SHA-256 sidecar.
+- Keep template version 0.2.6 unless an actual Joomla compatibility/asset version change is made. Batch42 is a snapshot label only.
+- Do not use the older batch31 filenames as the latest deliverables. Verify CI completion and read back both checksums before handoff.

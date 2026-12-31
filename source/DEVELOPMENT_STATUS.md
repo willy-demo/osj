@@ -103,3 +103,9 @@
 - Diagnosed the batch40 retry failure: all tests and package/archive builds passed, but Git commit failed because regenerated deterministic files were unchanged (`nothing added to commit`).
 - Updated the publication workflow to clean its temporary work directory and skip the commit/push when the staged diff is empty. A changed source/artifact set is still committed and pushed.
 - Workflow CI verification is pending; do not mark the release artifact as refreshed until the new run and GitHub read-back confirm it.
+
+
+## batch42 — current artifact naming
+- Corrected the release workflow so the cumulative installer/source snapshot use batch42 filenames rather than overwriting batch31-named historical deliverables.
+- Joomla template version remains 0.2.6. Batch42 identifies the source snapshot only.
+- Awaiting CI and GitHub read-back of both generated files and SHA-256 sidecars.
