@@ -778,4 +778,4 @@ The local validator can establish source integrity and syntax only. It cannot pr
 ## 2026-12-31 — batch33: date-boundary regression expansion
 - Expanded `tests/test_datetime.php` with 12 edge-case assertions covering invalid value types, invalid calendar/time fields, non-SQL timestamp formats, explicit driver null-date sentinels, and clock normalization/fallback.
 - No production date behavior was changed in this batch; the change is test coverage around the existing Joomla Date/database boundary.
-- CI verification is pending.
+- GitHub Actions run 52994951832 passed the complete source validation and installer build.
