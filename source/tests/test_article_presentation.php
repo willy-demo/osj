@@ -19,6 +19,11 @@ $assert($toc['items'][0]['id'] === 'markets-rates', 'Generated heading ID is slu
 $assert($toc['items'][1]['id'] === 'existing-id', 'Existing heading ID is preserved');
 $assert($toc['items'][2]['id'] === 'markets-rates-2', 'Duplicate heading IDs are made unique');
 $assert(strpos($toc['html'], 'id="markets-rates-2"') !== false, 'Generated unique ID is written into article HTML');
+$collision = OurSpaceArticlePresentation::buildTableOfContents('<p id="markets-rates">Jump target</p><h2>Markets Rates</h2><a id="policy-outlook"></a><h2 id="policy-outlook">Policy outlook</h2>');
+$assert($collision['items'][0]['id'] === 'markets-rates-2', 'Generated heading slug avoids IDs on non-heading elements');
+$assert($collision['items'][1]['id'] === 'policy-outlook-2', 'Author-provided heading ID avoids IDs on non-heading elements');
+$assert(substr_count($collision['html'], 'id="markets-rates"') === 1, 'Existing non-heading anchor ID remains unchanged');
+$assert(substr_count($collision['html'], 'id="policy-outlook"') === 1, 'Existing non-heading ID remains unchanged when heading ID collides');
 $assert(strpos($toc['html'], '<script>ignore heading</script>') !== false, 'Non-heading content is preserved');
 
 $short = str_repeat('market ', 100);

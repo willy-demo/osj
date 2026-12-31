@@ -16,7 +16,19 @@ final class OurSpaceArticlePresentation
     public static function buildTableOfContents(string $html): array
     {
         $items = [];
+        // IDs outside headings share the same document namespace. Reserve them
+        // before generating TOC anchors to avoid collisions with body content.
+        $withoutHeadings = preg_replace('~<h[23]\\b[^>]*>.*?</h[23]>~isu', ' ', $html);
         $used = [];
+        if (is_string($withoutHeadings)
+            && preg_match_all('/\\bid\\s*=\\s*(["\\'])(.*?)\\1/is', $withoutHeadings, $reservedIds)) {
+            foreach ($reservedIds[2] as $reservedId) {
+                $reservedId = trim(html_entity_decode($reservedId, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                if ($reservedId !== '') {
+                    $used[$reservedId] = true;
+                }
+            }
+        }
         $updated = preg_replace_callback(
             '~<(h[23])\b([^>]*)>(.*?)</\1>~isu',
             static function (array $match) use (&$items, &$used): string {

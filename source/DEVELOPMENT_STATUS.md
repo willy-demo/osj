@@ -178,3 +178,9 @@
 - Corrected the query to build one ORDER BY clause: `tag_match_count DESC, a.created DESC, a.id DESC` when tag matches are available; without tags it remains `a.created DESC, a.id DESC`.
 - Corrected the fake query adapter to model Joomla's default replacement behavior and updated the regression assertion. This test now fails if a later `order()` call overwrites relevance ordering.
 - Verification pending GitHub Actions. No live Joomla database or browser test is claimed.
+
+## batch50 — article TOC document-wide ID uniqueness
+- Fixed an anchor collision in the article table-of-contents builder: uniqueness was previously tracked only among H2/H3 headings, so a generated slug or preserved heading ID could duplicate an ID already used by a paragraph, link, figure, embedded widget or other non-heading element.
+- The builder now reserves IDs found outside H2/H3 headings before assigning heading IDs. Existing non-heading IDs are preserved; colliding heading IDs receive deterministic numeric suffixes.
+- Added regression assertions for both generated-slug and author-provided-heading-ID collisions with existing non-heading anchors.
+- CI verification pending; no live Joomla/browser test is claimed.
