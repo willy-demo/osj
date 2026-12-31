@@ -57,7 +57,7 @@
 ## batch34 — ISO-8601 UTC article SEO timestamps
 - Added `OurSpaceDateTime::displayIso8601Utc()`; conversion is performed through Joomla Factory Date only after strict SQL datetime and active-driver null-date validation.
 - Article Open Graph published/modified timestamps and JSON-LD datePublished/dateModified now emit `YYYY-MM-DDTHH:MM:SSZ`. Visible article dates still use Joomla's localized formatting.
-- Added two date-boundary regression assertions. Full CI verification is pending; no runtime compatibility claim is made.
+- Added two date-boundary regression assertions. GitHub Actions run `52996552356` passed the complete source validation, package build, source archive and publication workflow. No live Joomla runtime claim is made.
 
 
 ## batch35 — homepage publication date correctness
