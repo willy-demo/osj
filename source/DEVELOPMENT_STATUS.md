@@ -70,3 +70,10 @@
 - Fixed a template regression left by batch35: both the `<time datetime>` attribute and visible localized date now read the normalised `published` field, not the removed `created` key.
 - This aligns the renderer with `HomepageContent::normaliseArticle()` and prevents undefined-key/blank-date output.
 - CI and artifact read-back pending; no live Joomla 6.1.2 runtime test is claimed.
+
+
+## batch37 — homepage renderer contract
+- Completed the date migration: both machine-readable and visible homepage dates now use `published`.
+- Added renderer-level regression checks against the actual PHP layout, specifically guarding against stale `created` references.
+- The batch36 patch had only changed the first occurrence; this follow-up corrects the second and adds a test to prevent recurrence.
+- CI pending; live Joomla 6.1.2 runtime remains unverified.
