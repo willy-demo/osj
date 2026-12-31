@@ -21,8 +21,9 @@ final class OurSpaceArticlePresentation
         $withoutHeadings = preg_replace('~<h[23]\\b[^>]*>.*?</h[23]>~isu', ' ', $html);
         $used = [];
         if (is_string($withoutHeadings)
-            && preg_match_all("/\\\\bid\\\\s*=\\\\s*([\"'])(.*?)\\\\1/is", $withoutHeadings, $reservedIds)) {
-            foreach ($reservedIds[2] as $reservedId) {
+            && preg_match_all("/\\bid\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+))/i", $withoutHeadings, $reservedIds))
+            foreach ($reservedIds[0] as $index => $reservedMatch) {
+                $reservedId = $reservedIds[1][$index] !== '' ? $reservedIds[1][$index] : ($reservedIds[2][$index] !== '' ? $reservedIds[2][$index] : $reservedIds[3][$index]);
                 $reservedId = trim(html_entity_decode($reservedId, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
                 if ($reservedId !== '') {
                     $used[$reservedId] = true;

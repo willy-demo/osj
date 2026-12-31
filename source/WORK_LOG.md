@@ -997,3 +997,8 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - batch50 CI caught a PHP parse error in the new ID-reservation regex: a single-quoted PHP string contained an incorrectly escaped apostrophe. The implementation change did not pass validation and was not packaged.
 - Replaced the expression with a double-quoted PHP regex string, preserving the intended matching of both single- and double-quoted HTML id attributes.
 - batch51 CI must validate the PHP parser, TOC collision regressions, complete suite and installer build before this change is considered verified.
+
+## batch52 — repair document-wide TOC ID reservation scan
+- batch51 CI failed at the TOC collision regression: the double-quoted PHP regex was over-escaped, so it matched a literal backslash sequence rather than HTML id attributes. The failure was isolated to the ID-reservation scan; PHP parsing and earlier suites passed.
+- Corrected the regex escaping and expanded the scan to quoted and unquoted HTML id attributes. Added regression coverage for unquoted body IDs and single-quoted IDs colliding with heading IDs.
+- Await full CI, package rebuild and artifact read-back. No live Joomla/browser test is claimed.

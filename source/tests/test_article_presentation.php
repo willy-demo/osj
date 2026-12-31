@@ -24,6 +24,10 @@ $assert($collision['items'][0]['id'] === 'markets-rates-2', 'Generated heading s
 $assert($collision['items'][1]['id'] === 'policy-outlook-2', 'Author-provided heading ID avoids IDs on non-heading elements');
 $assert(substr_count($collision['html'], 'id="markets-rates"') === 1, 'Existing non-heading anchor ID remains unchanged');
 $assert(substr_count($collision['html'], 'id="policy-outlook"') === 1, 'Existing non-heading ID remains unchanged when heading ID collides');
+$unquoted = OurSpaceArticlePresentation::buildTableOfContents('<div id=macro-risk></div><h2>Macro Risk</h2>');
+$assert($unquoted['items'][0]['id'] === 'macro-risk-2', 'Unquoted non-heading ID is reserved before generating heading slug');
+$singleQuoted = OurSpaceArticlePresentation::buildTableOfContents("<p id='single-anchor'></p><h2 id='single-anchor'>Single anchor</h2>");
+$assert($singleQuoted['items'][0]['id'] === 'single-anchor-2', 'Single-quoted non-heading ID is reserved before preserving heading ID');
 $assert(strpos($toc['html'], '<script>ignore heading</script>') !== false, 'Non-heading content is preserved');
 
 $short = str_repeat('market ', 100);

@@ -87,3 +87,7 @@
 - batch50 CI caught a PHP parse error in the new ID-reservation regex: a single-quoted PHP string contained an incorrectly escaped apostrophe. The implementation change did not pass validation and was not packaged.
 - Replaced the expression with a double-quoted PHP regex string, preserving the intended matching of both single- and double-quoted HTML id attributes.
 - batch51 CI must validate the PHP parser, TOC collision regressions, complete suite and installer build before this change is considered verified.
+
+## batch52 — repair document-wide TOC ID reservation scan
+- batch51 CI run 53009147769 failed in the article-presentation TOC collision test; no installer/source archive was generated from that change.
+- batch52 corrects the regex and adds single-quoted/unquoted ID collision tests. Publication remains pending successful CI.

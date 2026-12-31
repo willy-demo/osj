@@ -184,3 +184,7 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - batch50 CI caught a PHP parse error in the new ID-reservation regex: a single-quoted PHP string contained an incorrectly escaped apostrophe. The implementation change did not pass validation and was not packaged.
 - Replaced the expression with a double-quoted PHP regex string, preserving the intended matching of both single- and double-quoted HTML id attributes.
 - batch51 CI must validate the PHP parser, TOC collision regressions, complete suite and installer build before this change is considered verified.
+
+## batch52 — repair document-wide TOC ID reservation scan
+- Current branch includes the batch51 TOC scan attempt, but that attempt failed its collision test and must not be treated as a release.
+- batch52 corrects the PHP regex escaping and extends coverage to single-quoted and unquoted body IDs. Run the full suite and inspect generated installer/source artifacts before handoff. No live Joomla/browser verification claimed.
