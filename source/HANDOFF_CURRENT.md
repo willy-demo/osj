@@ -66,11 +66,10 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 ## batch33 verification
 - GitHub Actions run 52994951832 passed the complete source test suite and rebuilt the installer. The date-boundary regression additions are included in the current source tree.
 
-## batch34 continuation
-- `src/DateTime.php` now provides `displayIso8601Utc()` using Joomla Factory Date and strict validation.
-- Article Open Graph timestamps and JSON-LD date fields use explicit UTC ISO-8601 strings; visible dates remain Joomla-localized.
-- Two regression assertions cover conversion and invalid input. Wait for the batch34 Actions run and verify the release artifacts/checksums before treating this batch as complete.
-- No real Joomla 6.1.2 installation or browser test has been performed.
+## batch34 verification
+- GitHub Actions run `52996552356` passed complete source validation, installer build, source archive creation and publication.
+- `displayIso8601Utc()` emits validated UTC ISO-8601 values for article Open Graph and JSON-LD timestamps. Visible dates remain Joomla-localized.
+- This is CI/source verification only; no real Joomla 6.1.2 installation or browser test has been performed.
 
 
 ## batch35 continuation
