@@ -1,4 +1,4 @@
-# Our Space — current handoff (batch34)
+# Our Space — current handoff (batch36)
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
@@ -75,3 +75,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 ## batch35 continuation
 - Homepage card dates now use the actual publication timestamp (`publish_up`) with a validated creation-date fallback. The display data key is `published`.
 - Tests cover publication timestamp precedence and Joomla null-date fallback. Await CI and artifact read-back before calling this batch verified.
+
+
+## batch36 continuation — homepage publication date renderer
+- Corrected both homepage `<time>` output references to use `$article['published']`, matching the provider's normalized output contract.
+- The batch35 date-field migration had updated the condition but left the actual render expressions on `created`; this audit caught and repaired the mismatch.
+- Await CI and artifact verification. Live Joomla 6.1.2/browser testing remains outstanding.
