@@ -148,3 +148,7 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 ## batch45 CI correction
 - First CI run `53005467149` failed in the new simulated DOM harness because its fake `classList` omitted the native `toggle()` method. Production code was not the failure source.
 - The harness now implements `toggle()`; await the corrected CI run before marking batch45 verified.
+## batch45 — verified
+- Run `53005530752` passed all 11 steps. The new simulated-DOM test executes the actual `behavior.js` and passes all header/back-to-top behavior checks.
+- Refreshed CI installer and source archive sidecars were read back. Their hashes are recorded in `DEVELOPMENT_STATUS.md` and `releases/ARCHIVE_STATUS.md`; binary payloads were not independently re-hashed.
+- A later queued run failed at the final git rebase due to stale push-event checkout and binary archive conflicts; batch46 updates checkout to current `main`.

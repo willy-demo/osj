@@ -944,3 +944,14 @@ The local validator can establish source integrity and syntax only. It cannot pr
 ### batch45 first CI attempt and harness correction
 - Run `53005467149` reached the new JavaScript test and failed because the simulated `classList` omitted the standard `toggle()` method called by the existing production script.
 - Added the missing method to the test harness. This is a test-fixture correction, not a production JavaScript change. Await the rerun.
+## 2027-01-01 — batch46: scope Hero image sizing and stabilize queued CI
+### Audit findings
+- The Hero CSS used the broad selector `.os-hero img`, which also forced logos, icons, and inline images inside banner module content to the full Hero height.
+- A queued workflow run checked out its original push-event SHA. Later commits landed before it started, so the stale run attempted to rebase generated binary archives and failed with a binary merge conflict.
+### Changes
+- Scope Hero image geometry to a direct image child of the Our Space banner module or an explicitly marked `.os-hero__image`. Nested content images are no longer resized as Hero backgrounds.
+- Updated desktop, mobile, and small-phone image height rules consistently.
+- Changed GitHub Actions checkout to `ref: main`, so queued runs restore the latest branch tip before source validation and packaging.
+- Added validator assertions preventing the broad nested-image selector from returning.
+### Verification boundary
+- Source and workflow changes are committed. CI and refreshed release artifacts are pending. This change does not claim live browser rendering.

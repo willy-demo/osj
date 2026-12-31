@@ -51,3 +51,8 @@
 
 ## batch45 CI correction
 - Initial run `53005467149` failed in the simulated DOM test fixture because `classList.toggle()` was missing. The fixture was corrected; the rerun is pending.
+## batch45 — verified
+- Run `53005530752` passed all 11 steps, including the header behavior runtime test and cumulative package/source archive publication.
+- Installer SHA-256 sidecar: `dcc7e40ecf5d1383acb28899659bf41ef7a6488b546620c47131e8d5472709f1`.
+- Source archive SHA-256 sidecar: `57c1abe913f48b66aae18decc4e6e081b281eadfd781366b889284550b4dc617`.
+- Sidecar values are read-back verified; binary payload bytes were not independently re-hashed.

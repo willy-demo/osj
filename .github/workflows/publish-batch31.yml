@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Queued runs must build from the current branch tip, not the older push-event SHA.
+          ref: main
       - name: Restore current cumulative source tree
         run: |
           mkdir -p work/source

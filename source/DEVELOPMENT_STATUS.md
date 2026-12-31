@@ -146,3 +146,10 @@
 ## batch45 CI correction
 - First batch45 CI run `53005467149` exposed a test-harness defect: the fake `classList` lacked the DOM `toggle()` method used by production code. This was not a production `behavior.js` failure.
 - Added `classList.toggle()` support to the simulated DOM. The corrected test is awaiting the next CI run.
+## batch45 — header behavior regression test verified
+- GitHub Actions run `53005530752` passed the complete 11-step workflow, including the new `tests/test_behavior.js` runtime test, aggregate validation, package build, source archive build, and publication.
+- Runtime test passed: topbar offset initialization/resize, hidden and missing topbar, overlay scroll state, back-to-top keyboard visibility, smooth scrolling, and reduced-motion behavior.
+- Installer sidecar SHA-256: `dcc7e40ecf5d1383acb28899659bf41ef7a6488b546620c47131e8d5472709f1`.
+- Source archive sidecar SHA-256: `57c1abe913f48b66aae18decc4e6e081b281eadfd781366b889284550b4dc617`.
+- Hashes were read back from CI-generated sidecars; binary payload bytes were not independently downloaded/re-hashed. No live Joomla/browser test is claimed.
+- A later queued run failed only during publication because it checked out an older event SHA and conflicted on generated binary archives. batch46 changes checkout to the current `main` tip before building.
