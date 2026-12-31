@@ -39,8 +39,15 @@
 - Batch43 source passed GitHub Actions run 53004603956. The workflow rebuilt and republished the cumulative installer and source archive using the existing batch42 artifact filenames.
 - The filenames identify the release naming batch; after this refresh, the payload includes batch43 source. Binary re-hashing remains unavailable through the connected GitHub read interface.
 
-## batch44
-- Hero geometry correction is committed in source; CI and artifact refresh pending.
+## batch44 — verified
+- GitHub Actions run `53004920840` passed all 11 workflow steps and republished the cumulative installer/source archive.
+- Installer sidecar SHA-256: `dcc7e40ecf5d1383acb28899659bf41ef7a6488b546620c47131e8d5472709f1`.
+- Source archive sidecar SHA-256: `2a3d2d4aa6659f2ddd5eddcd5bf386e29fb66e4fbf509ef4301b20de9c70140c`.
+- Sidecar values are repository-read-back verified; the connected GitHub reader does not independently download/re-hash binary payload bytes.
 ## batch45
 - Added executable regression coverage for the existing header behavior lifecycle and registered it in aggregate validation.
 - CI and cumulative artifact refresh pending. This is simulated-DOM coverage, not live browser validation.
+
+
+## batch45 CI correction
+- Initial run `53005467149` failed in the simulated DOM test fixture because `classList.toggle()` was missing. The fixture was corrected; the rerun is pending.
