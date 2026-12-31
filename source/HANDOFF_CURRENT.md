@@ -179,3 +179,8 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - The builder now reserves IDs found outside H2/H3 headings before assigning heading IDs. Existing non-heading IDs are preserved; colliding heading IDs receive deterministic numeric suffixes.
 - Added regression assertions for both generated-slug and author-provided-heading-ID collisions with existing non-heading anchors.
 - CI verification pending; no live Joomla/browser test is claimed.
+
+## batch51 — repair TOC ID scan regex and verify
+- batch50 CI caught a PHP parse error in the new ID-reservation regex: a single-quoted PHP string contained an incorrectly escaped apostrophe. The implementation change did not pass validation and was not packaged.
+- Replaced the expression with a double-quoted PHP regex string, preserving the intended matching of both single- and double-quoted HTML id attributes.
+- batch51 CI must validate the PHP parser, TOC collision regressions, complete suite and installer build before this change is considered verified.
