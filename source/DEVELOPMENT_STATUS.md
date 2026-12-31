@@ -1,4 +1,4 @@
-# Our Space — audited development status (2026-12-31, batch32)
+# Our Space — audited development status (2027-01-01, batch34)
 
 ## Authoritative source
 - Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
@@ -52,5 +52,9 @@
 
 ## batch33 — date-boundary regression expansion
 - Added 12 edge-case assertions for invalid input types, invalid month/time fields, ISO-8601 input rejection at the SQL boundary, explicit null-date sentinel handling, and clock normalization/fallback.
-- Production code was not changed; this batch strengthens regression coverage for the existing Joomla Date and database null-date integration.
 - GitHub Actions run 52994951832 completed successfully: all source tests, aggregate validation, package-builder tests, and installer construction passed.
+
+## batch34 — ISO-8601 UTC article SEO timestamps
+- Added `OurSpaceDateTime::displayIso8601Utc()`; conversion is performed through Joomla Factory Date only after strict SQL datetime and active-driver null-date validation.
+- Article Open Graph published/modified timestamps and JSON-LD datePublished/dateModified now emit `YYYY-MM-DDTHH:MM:SSZ`. Visible article dates still use Joomla's localized formatting.
+- Added two date-boundary regression assertions. Full CI verification is pending; no runtime compatibility claim is made.
