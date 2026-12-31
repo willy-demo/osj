@@ -341,6 +341,13 @@ if '.os-home-feature__secondary .os-home-cards{grid-template-columns:minmax(0,1f
     errors.append('home-02 secondary column must use a single card column to avoid narrow three-column cards')
 if '.os-home-feature .os-home-content{padding-inline:0}' not in homepage_css:
     errors.append('home-01/home-02 must not double the horizontal gutter inside the padded feature wrapper')
+layout_css = (ROOT / 'media/css/layout.css').read_text()
+if '.os-hero{position:relative;min-height:max(66vh,420px)' not in layout_css or '.os-hero img{display:block;width:100%;height:max(66vh,420px)' not in layout_css:
+    errors.append('Desktop hero container and image must share a 420px/66vh minimum height')
+if 'min-height:max(58vh,360px)' not in responsive or 'height:max(58vh,360px)' not in responsive:
+    errors.append('Mobile hero container and image must share a 360px/58vh minimum height')
+if 'min-height:max(52vh,300px)' not in responsive or 'height:max(52vh,300px)' not in responsive:
+    errors.append('Small-phone hero container and image must share a 300px/52vh minimum height')
 
 # Language keys: exact parity, no duplicate declarations, and every template Text key exists.
 lang_files = {}

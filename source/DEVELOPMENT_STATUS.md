@@ -1,4 +1,4 @@
-# Our Space — audited development status (2027-01-01, batch43; CI pending)
+# Our Space — audited development status (2027-01-01, batch44; CI pending)
 
 ## Authoritative source
 - Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
@@ -121,3 +121,14 @@
 - Removed duplicate horizontal padding from data-driven content rendered inside the already padded home-01/home-02 feature wrapper.
 - Standalone home-03 through home-06 content sections keep their own horizontal gutter.
 - Added a validator assertion for the scoped CSS contract. CI pending.
+
+
+## batch43 — homepage feature gutters verified
+- GitHub Actions run 53004603956 completed successfully; all 11 workflow steps passed, including complete source validation, installer ZIP build, source archive build, and publication.
+- The scoped nested-gutter CSS and regression assertion are included in the verified source tree.
+- No live Joomla/browser visual test is claimed.
+
+## batch44 — hero height consistency
+- Unified desktop, mobile, and small-phone hero wrapper/image minimum heights to prevent image overflow being cropped by the hero container at short viewport heights.
+- Added static assertions for each responsive breakpoint.
+- CI pending; do not mark batch44 verified until the workflow completes.

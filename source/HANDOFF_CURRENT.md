@@ -1,4 +1,4 @@
-# Our Space — current handoff (batch43; CI pending)
+# Our Space — current handoff (batch44; CI pending)
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
@@ -129,3 +129,13 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Scoped `.os-home-feature .os-home-content{padding-inline:0}` prevents double horizontal gutters inside the padded home-01/home-02 feature wrapper.
 - Standalone home-03 through home-06 sections retain their own gutter.
 - Validator assertion added. Await CI before marking batch43 verified.
+
+
+## batch43 verification
+- GitHub Actions run 53004603956 passed all 11 steps, including full source validation, installable ZIP build and source archive build.
+- The home-01/home-02 nested-gutter correction is committed and CI-verified. No live visual validation is claimed.
+
+## batch44 continuation — hero geometry
+- Hero wrapper, direct module wrapper and image now share the same height constraints: `max(66vh,420px)` desktop, `max(58vh,360px)` at <=700px, and `max(52vh,300px)` at <=480px.
+- Hero image is block-level with centered object positioning.
+- Validator assertions cover all three ranges. Await CI before marking batch44 complete.

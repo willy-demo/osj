@@ -33,3 +33,11 @@
 - Both files and SHA-256 sidecars are generated from the cumulative `source/` tree after the complete regression suite and secure package-builder checks.
 - Publication status: **PUBLISHED — CI run 53003963494 succeeded**. GitHub `main` read-back confirms both batch42 binary blobs and both SHA-256 sidecars exist. Installer ZIP: 44,876 bytes; source archive: 116,749 bytes. Sidecars record SHA-256 `0f80ccf42beccacc0bd3cacafe75b18a9a96ba4857a81125f2b841ff518271bb` (installer) and `9703d76bf62b87c1d347f416dee2fa608138c2cef5ccf7cb10f57952d520c195` (source archive). The connector can read the sidecar text and Git blob metadata but cannot independently download/re-hash the binary payload; hashes are therefore CI-generated and repository-read-back verified, not independently recomputed here.
 - Earlier batch31-named artifacts are retained as historical files; they are not the batch42 deliverables.
+
+
+## Current cumulative source refresh — batch43
+- Batch43 source passed GitHub Actions run 53004603956. The workflow rebuilt and republished the cumulative installer and source archive using the existing batch42 artifact filenames.
+- The filenames identify the release naming batch; after this refresh, the payload includes batch43 source. Binary re-hashing remains unavailable through the connected GitHub read interface.
+
+## batch44
+- Hero geometry correction is committed in source; CI and artifact refresh pending.

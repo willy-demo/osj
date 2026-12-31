@@ -915,3 +915,15 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added a static regression assertion to ensure the nested-gutter rule remains present.
 ### Verification boundary
 - Source change committed; complete CI validation is pending. No live Joomla/browser visual test is claimed.
+
+
+## 2027-01-01 — batch44: align hero container and image heights
+### Audit finding
+- The hero wrapper and module used viewport-height minimums, while the image had a larger pixel minimum (420px desktop, 360px mobile, 300px small phone).
+- At short viewport heights, the image could exceed the hero wrapper and be cropped by `overflow:hidden`, rather than the wrapper accommodating the declared image minimum.
+### Change
+- Unified the hero wrapper, direct module wrapper, and image height expressions using matching `max()` constraints: desktop 66vh/420px, mobile 58vh/360px, and small phone 52vh/300px.
+- Made the hero image block-level and explicitly centered its crop.
+- Added validator assertions for all three breakpoint contracts.
+### Verification boundary
+- Batch43 CI passed. Batch44 CI is pending. No live browser or Joomla runtime visual test is claimed.
