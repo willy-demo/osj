@@ -1,4 +1,4 @@
-# Our Space — current handoff (batch44; CI pending)
+# Our Space — current handoff (batch45; CI pending)
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
@@ -138,8 +138,13 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 ## batch44 continuation — hero geometry
 - Hero wrapper, direct module wrapper and image now share the same height constraints: `max(66vh,420px)` desktop, `max(58vh,360px)` at <=700px, and `max(52vh,300px)` at <=480px.
 - Hero image is block-level with centered object positioning.
-- Validator assertions cover all three ranges. Await CI before marking batch44 complete.
+- Validator assertions cover all three ranges. GitHub Actions run `53004920840` passed all 11 steps and republished the cumulative installer/source archive. CI-generated checksum sidecars were read back; binary payloads were not independently re-hashed. No live browser/Joomla test is claimed.
 ## batch45 continuation — header behavior regression coverage
 - Added `tests/test_behavior.js` to execute production header behavior against a simulated DOM/window.
 - Coverage includes topbar geometry and ResizeObserver changes, missing/hidden topbar, overlay scroll state, back-to-top keyboard visibility, and reduced-motion behavior.
 - `tests/validate.py` now runs this test. Await CI and artifact read-back. The simulated DOM test does not replace live browser/Joomla testing.
+
+
+## batch45 CI correction
+- First CI run `53005467149` failed in the new simulated DOM harness because its fake `classList` omitted the native `toggle()` method. Production code was not the failure source.
+- The harness now implements `toggle()`; await the corrected CI run before marking batch45 verified.
