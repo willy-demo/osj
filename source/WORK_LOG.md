@@ -960,3 +960,12 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Installer SHA-256 sidecar: `32b8d9816f106a70a817faa82fc60c88d9cb008e1b1eef187b8bdec1c899860f`.
 - Source archive SHA-256 sidecar: `2b14b871aced0b1c423f468a56ae38c8f1c18e02e870420696ffda184547a98c`.
 - Sidecar values were read back from GitHub. Binary payload bytes were not independently downloaded/re-hashed. No live browser/Joomla runtime validation is claimed.
+
+## 2027-01-01 — batch47: audit mobile navigation wiring
+### Audit finding
+- The navigation script already handled Escape, outside clicks, link activation, focus leaving the header, and breakpoint changes. The test suite exercised those behaviors, but the markup-to-script wiring and the exact CSS/JavaScript breakpoint agreement were not directly guarded.
+### Changes
+- Expanded the Joomla menu accessibility contract test to assert the navigation panel's controlled ID, the toggle's matching `aria-controls`, its initial collapsed state, the hidden/open mobile panel states, and matching 900px/901px CSS and JavaScript breakpoints.
+- No production markup, CSS, or JavaScript was changed because the audited implementation already satisfies these contracts.
+### Verification boundary
+- Await CI and cumulative release read-back. Static source contract checks do not replace Joomla 6.1.2 or real-browser keyboard/mobile testing.

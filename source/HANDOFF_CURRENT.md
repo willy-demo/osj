@@ -157,3 +157,8 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - GitHub Actions checks out current `main` on queued starts to avoid stale event SHA / generated binary rebase conflicts.
 - Run `53006487699` passed all 11 steps and republished the cumulative installer/source archive. Hashes are recorded in `DEVELOPMENT_STATUS.md` and `releases/ARCHIVE_STATUS.md`.
 - No live Joomla/browser rendering is claimed.
+
+## batch47 continuation — mobile navigation contract
+- The existing navigation JavaScript already closes on Escape, outside click, link activation, focus leaving the header, and desktop breakpoint transition; the Node test covers these flows.
+- Added static assertions tying the navigation panel ID to the toggle's `aria-controls`, checking initial `aria-expanded=false`, and verifying mobile panel hidden/open states plus CSS/JavaScript breakpoint agreement.
+- No production navigation code was changed. Await CI and artifact read-back. Live Joomla/browser and assistive-technology testing remain outstanding.

@@ -161,3 +161,8 @@
 - Installer SHA-256: `32b8d9816f106a70a817faa82fc60c88d9cb008e1b1eef187b8bdec1c899860f`.
 - Source archive SHA-256: `2b14b871aced0b1c423f468a56ae38c8f1c18e02e870420696ffda184547a98c`.
 - Hashes are CI-generated and sidecar-read-back verified; binary payload bytes were not independently downloaded/re-hashed. No live Joomla/browser test is claimed.
+
+## batch47 — mobile navigation wiring audit
+- Expanded the menu accessibility contract test to cover the navigation panel ID / toggle `aria-controls` relationship, initial `aria-expanded=false`, mobile closed/open visibility, and CSS/JavaScript breakpoint agreement (900px / 901px).
+- Production navigation markup and behavior were inspected; no production change was justified by this audit.
+- CI and cumulative release refresh pending. No live Joomla/browser accessibility test is claimed.

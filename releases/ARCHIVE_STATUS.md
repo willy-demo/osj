@@ -61,3 +61,7 @@
 - Installer SHA-256 sidecar: `32b8d9816f106a70a817faa82fc60c88d9cb008e1b1eef187b8bdec1c899860f`.
 - Source archive SHA-256 sidecar: `2b14b871aced0b1c423f468a56ae38c8f1c18e02e870420696ffda184547a98c`.
 - Sidecar values are repository-read-back verified; binary payload bytes were not independently re-hashed.
+
+## batch47 — mobile navigation contract audit
+- Added source assertions for navigation panel/toggle ARIA wiring, initial collapsed state, mobile visibility states, and the 900px/901px CSS/JavaScript breakpoint contract.
+- No production behavior was changed. CI and cumulative artifact refresh pending; no live browser validation is implied.

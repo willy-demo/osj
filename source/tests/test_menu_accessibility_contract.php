@@ -11,6 +11,11 @@ $checks = [
     'mobile closed submenu must remain hidden for aria-hidden=true and for an absent attribute' => str_contains($responsive, '.os-js .os-header__navigation .mod-menu__sub:not([aria-hidden="false"]){display:none!important}'),
     'mobile open submenu must be displayed from its native ARIA state' => str_contains($responsive, '.os-js .os-header__navigation .mod-menu__sub[aria-hidden="false"]{display:block;opacity:1;visibility:visible;transform:none}'),
     'template must keep Joomla native menu module output and not replace its routing' => str_contains($index, '<jdoc:include type="modules" name="menu" style="none" />'),
+    'navigation panel must expose a stable controlled ID' => str_contains($index, '<nav class="os-header__navigation" id="os-navigation-panel" data-os-navigation'),
+    'menu button must reference the navigation panel' => str_contains($index, 'aria-controls="os-navigation-panel" data-os-menu-toggle'),
+    'menu button must declare its initial collapsed state' => str_contains($index, 'type="button" aria-expanded="false" aria-controls="os-navigation-panel"'),
+    'mobile menu breakpoint must match the JavaScript desktop reset breakpoint' => str_contains($responsive, '@media(max-width:900px)') && str_contains($responsive, '@media(min-width:901px)') && str_contains(file_get_contents($root . '/media/js/navigation.js'), "matchMedia('(min-width: 901px)')"),
+    'mobile navigation panel must be hidden until explicitly opened' => str_contains($responsive, '.os-js .os-header__navigation{display:none;') && str_contains($responsive, '.os-js .os-header__navigation.is-open{display:block}'),
 ];
 $failed = [];
 foreach ($checks as $label => $passed) {
