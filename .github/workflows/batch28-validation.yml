@@ -1,0 +1,57 @@
+name: Batch28 source validation
+
+on:
+  push:
+    paths:
+      - 'OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch28.tar.gz'
+      - '.github/workflows/batch28-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify archive SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "a7332fba9ca5cfd30420743faca833b22438dabd1b19898b28b2504d69a8ea3c  OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch28.tar.gz" | sha256sum -c -
+
+      - name: Extract and verify source inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p extracted
+          tar -xzf OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch28.tar.gz -C extracted
+          inventory="$(find extracted -name SOURCE_INVENTORY.sha256 -type f -print -quit)"
+          test -n "$inventory"
+          root="$(dirname "$inventory")"
+          echo "SOURCE_ROOT=$root" >> "$GITHUB_ENV"
+          cd "$root"
+          sha256sum -c SOURCE_INVENTORY.sha256
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run batch28 validators
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT"
+          php tests/test_menu_accessibility_contract.php
+          node tests/test_navigation.js
+          python3 tests/validate.py
