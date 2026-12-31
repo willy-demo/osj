@@ -166,3 +166,10 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 ## batch48 continuation — Hero structure regression test
 - Added and registered `tests/test_hero_contract.php` with six assertions for banner position, Our Space module chrome wrapper, scoped image selectors, nested-image protection and responsive height alignment.
 - No production code changed. Await CI and cumulative installer/source refresh; browser validation of real Joomla banner module content is still outstanding.
+
+
+## 2027-01-01 — batch49: preserve tag relevance in related-article ordering
+- Audit found a real query-construction defect in `src/ArticleNavigation.php`: the related-article query called Joomla `DatabaseQuery::order()` once for tag relevance and again for recency. Joomla's default `order()` behavior replaces the previous ORDER BY clause, so the second call discarded tag relevance. The existing fake query test incorrectly accumulated both calls and therefore masked the defect.
+- Corrected the query to build one ORDER BY clause: `tag_match_count DESC, a.created DESC, a.id DESC` when tag matches are available; without tags it remains `a.created DESC, a.id DESC`.
+- Corrected the fake query adapter to model Joomla's default replacement behavior and updated the regression assertion. This test now fails if a later `order()` call overwrites relevance ordering.
+- Verification pending GitHub Actions. No live Joomla database or browser test is claimed.

@@ -55,12 +55,14 @@ final class OurSpaceArticleNavigation
                 . ' WHERE type_alias = ' . $db->quote('com_content.article')
                 . ' AND tag_id IN (' . implode(',', $tagIds) . ') GROUP BY content_item_id) AS tag_matches';
             $relatedQuery->join('LEFT', $tagMatches . ' ON tag_matches.content_item_id = a.id')
-                ->select('COALESCE(tag_matches.tag_match_count, 0) AS tag_match_count')
-                ->order('tag_match_count DESC');
+                ->select('COALESCE(tag_matches.tag_match_count, 0) AS tag_match_count');
         }
         $relatedQuery->where('a.catid = ' . $categoryId)
             ->where('a.id <> ' . $articleId)
-            ->order('a.created DESC, a.id DESC');
+            // Joomla DatabaseQuery::order() replaces the current ORDER BY by default.
+            // Compose relevance and deterministic recency into one clause so tag
+            // matches are not silently discarded by the subsequent order() call.
+            ->order(($tagIds ? 'tag_match_count DESC, ' : '') . 'a.created DESC, a.id DESC');
         $db->setQuery($relatedQuery, 0, $relatedLimit);
         $related = (array) $db->loadObjectList();
 

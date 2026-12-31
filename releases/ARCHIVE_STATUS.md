@@ -69,3 +69,10 @@
 ## batch48 — Hero module/image structure contract
 - Added six source assertions linking Hero CSS assumptions to the Joomla banner module and Our Space module chrome output.
 - Registered in aggregate validation. CI and cumulative artifact refresh pending. This does not claim live browser rendering.
+
+
+## 2027-01-01 — batch49: preserve tag relevance in related-article ordering
+- Audit found a real query-construction defect in `src/ArticleNavigation.php`: the related-article query called Joomla `DatabaseQuery::order()` once for tag relevance and again for recency. Joomla's default `order()` behavior replaces the previous ORDER BY clause, so the second call discarded tag relevance. The existing fake query test incorrectly accumulated both calls and therefore masked the defect.
+- Corrected the query to build one ORDER BY clause: `tag_match_count DESC, a.created DESC, a.id DESC` when tag matches are available; without tags it remains `a.created DESC, a.id DESC`.
+- Corrected the fake query adapter to model Joomla's default replacement behavior and updated the regression assertion. This test now fails if a later `order()` call overwrites relevance ordering.
+- CI and cumulative artifact refresh pending. No live Joomla database or browser test is claimed.

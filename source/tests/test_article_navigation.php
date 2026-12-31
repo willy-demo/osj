@@ -14,7 +14,7 @@ final class FakeNavigationQuery
     public function from($value): self { $this->from = $value; return $this; }
     public function join($type, $value): self { $this->joins[] = [$type, $value]; return $this; }
     public function where($value): self { $this->wheres[] = $value; return $this; }
-    public function order($value): self { $this->orders[] = $value; return $this; }
+    public function order($value, bool $append = false): self { $this->orders = $append ? array_merge($this->orders, (array) $value) : (array) $value; return $this; }
 }
 
 final class FakeNavigationDatabase
@@ -61,7 +61,7 @@ $assert(str_contains($conditions, 'a.catid = 7') && str_contains($conditions, 'a
 $assert(in_array('a.images', $relatedQuery->selects, true), 'Related query fetches image metadata for card presentation');
 $assert(in_array('COALESCE(tag_matches.tag_match_count, 0) AS tag_match_count', $relatedQuery->selects, true), 'Related query selects aggregate tag relevance');
 $assert(count($relatedQuery->joins) === 2 && str_contains($relatedQuery->joins[1][1], 'tag_id IN (8,9)'), 'Related query joins deduplicated current-article tag matches');
-$assert($relatedQuery->orders === ['tag_match_count DESC', 'a.created DESC, a.id DESC'], 'Related results prioritize shared tags before stable recency');
+$assert($relatedQuery->orders === ['tag_match_count DESC, a.created DESC, a.id DESC'], 'Related results preserve tag relevance before stable recency in one Joomla ORDER BY clause');
 
 $noTagDb = new FakeNavigationDatabase();
 OurSpaceArticleNavigation::fetch($noTagDb, 25, 7, 'en-GB', [1], '2026-12-27 12:00:00', 3, []);
