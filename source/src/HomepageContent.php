@@ -275,7 +275,7 @@ final class OurSpaceHomepageContent
             'category_id' => (int) ($row['category_id'] ?? 0),
             'category_title' => (string) ($row['category_title'] ?? ''),
             'author_name' => (string) ($row['author_name'] ?? ''),
-            'created' => self::safeDateTime($row['created'] ?? ''),
+            'created' => self::safeDateTime($row['publish_up'] ?? '') ?: self::safeDateTime($row['created'] ?? ''),
             'introtext' => $text,
             'image' => $image,
             'image_alt' => trim((string) ($images['image_intro_alt'] ?? '')),
