@@ -822,3 +822,17 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - Awaiting CI and generated-artifact read-back. No live Joomla runtime or browser test is claimed.
+
+
+## 2027-01-01 — batch37: complete homepage publication-date renderer contract
+
+### Audit finding
+- A prior batch36 edit changed the `<time datetime>` attribute but left the visible date formatter reading `created`. The single-occurrence replacement had not migrated both references.
+
+### Changes
+- Migrated the visible Joomla date formatter to the normalised `published` field as well.
+- Added regression assertions that inspect the actual homepage renderer and fail if it references `created` or omits `published`.
+- This closes the gap between data normalisation and rendered HTML, rather than relying only on provider-level date tests.
+
+### Verification boundary
+- CI and artifact read-back pending. No live Joomla 6.1.2 installation/browser test is claimed.
