@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <extension type="template" client="site" method="upgrade">
   <name>ourspace</name>
-  <version>0.2.5</version>
+  <version>0.2.6</version>
   <creationDate>2026-12</creationDate>
   <author>Our Space</author>
   <description>Our Space Cassiopeia child template</description>
