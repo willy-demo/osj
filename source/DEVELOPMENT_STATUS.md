@@ -166,3 +166,8 @@
 - Expanded the menu accessibility contract test to cover the navigation panel ID / toggle `aria-controls` relationship, initial `aria-expanded=false`, mobile closed/open visibility, and CSS/JavaScript breakpoint agreement (900px / 901px).
 - Production navigation markup and behavior were inspected; no production change was justified by this audit.
 - CI and cumulative release refresh pending. No live Joomla/browser accessibility test is claimed.
+
+## batch48 — Hero module/image structure contract
+- Added six assertions binding the Hero selector assumptions to the Joomla banner module position and Our Space module chrome wrapper.
+- Checks direct banner image / explicit `.os-hero__image` support, exclusion of broad nested image sizing, and desktop/mobile/small-phone height alignment.
+- Registered in aggregate validation. No production code changed; CI pending. Real Joomla module-content variants remain to be visually tested.

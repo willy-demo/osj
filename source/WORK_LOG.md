@@ -969,3 +969,13 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - No production markup, CSS, or JavaScript was changed because the audited implementation already satisfies these contracts.
 ### Verification boundary
 - Await CI and cumulative release read-back. Static source contract checks do not replace Joomla 6.1.2 or real-browser keyboard/mobile testing.
+
+## 2027-01-01 — batch48: Hero module/image structure contract
+### Audit finding
+- The Hero CSS intentionally supports either a direct image child emitted by the banner module or an image explicitly marked `.os-hero__image`. This narrow selector prevents logos, icons and editorial images nested inside banner content from being expanded to viewport height.
+- The previous validator checked selector strings and breakpoints, but did not bind those assumptions to the Joomla banner position and the template's actual module chrome wrapper.
+### Changes
+- Added a dedicated six-assertion Hero contract test covering the banner position/module chrome, wrapper structure, narrow desktop/mobile image selectors, exclusion of broad nested-image sizing, and aligned image heights across breakpoints.
+- Registered the test in aggregate validation. No production markup or styling changed.
+### Verification boundary
+- CI pending. This contract does not replace checking real module content variants in a Joomla browser.

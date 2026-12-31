@@ -11,7 +11,7 @@ required = [
     'language/zh-CN/tpl_ourspace.ini', 'language/zh-CN/tpl_ourspace.sys.ini',
     'media/css/base.css', 'media/css/layout.css', 'media/css/content.css',
     'media/css/responsive.css', 'media/js/navigation.js', 'media/js/behavior.js',
-    'tests/test_navigation.js', 'tests/test_menu_accessibility_contract.php', 'tests/test_asset_loading_contract.php', 'tests/test_behavior_contract.php', 'tests/test_homepage_data_loading_contract.php', 'tests/test_language_switcher_contract.php', 'tests/test_module_chrome.php', 'tests/test_component_shell.php', 'tests/test_homepage_content.php', 'tests/test_article_presentation.php', 'tests/test_article_override_contract.php', 'tests/test_article_enhancements_contract.php', 'html/modules.php', 'src/HomepageContent.php', 'src/ArticlePresentation.php', 'src/ArticleNavigation.php', 'src/ArticleLanguageAlternates.php', 'src/ArticleRoutes.php', 'tests/test_article_routes.php', 'tests/test_article_navigation.php', 'tests/test_article_language_alternates.php', 'html/com_content/article/default.php', 'html/layouts/ourspace/homepage-sections.php', 'media/css/homepage-content.css', 'media/css/article-enhancements.css', 'media/js/article-enhancements.js', 'media/js/content-enhancements.js', 'tests/test_content_enhancements.js'
+    'tests/test_navigation.js', 'tests/test_hero_contract.php', 'tests/test_menu_accessibility_contract.php', 'tests/test_asset_loading_contract.php', 'tests/test_behavior_contract.php', 'tests/test_homepage_data_loading_contract.php', 'tests/test_language_switcher_contract.php', 'tests/test_module_chrome.php', 'tests/test_component_shell.php', 'tests/test_homepage_content.php', 'tests/test_article_presentation.php', 'tests/test_article_override_contract.php', 'tests/test_article_enhancements_contract.php', 'html/modules.php', 'src/HomepageContent.php', 'src/ArticlePresentation.php', 'src/ArticleNavigation.php', 'src/ArticleLanguageAlternates.php', 'src/ArticleRoutes.php', 'tests/test_article_routes.php', 'tests/test_article_navigation.php', 'tests/test_article_language_alternates.php', 'html/com_content/article/default.php', 'html/layouts/ourspace/homepage-sections.php', 'media/css/homepage-content.css', 'media/css/article-enhancements.css', 'media/js/article-enhancements.js', 'media/js/content-enhancements.js', 'tests/test_content_enhancements.js'
 ]
 for name in required:
     if not (ROOT / name).is_file():
@@ -140,6 +140,9 @@ if nav_test.returncode:
 chrome_test = subprocess.run(['php', str(ROOT / 'tests/test_module_chrome.php')],capture_output=True,text=True)
 if chrome_test.returncode:
     errors.append(f'Module chrome test failed: {chrome_test.stdout}{chrome_test.stderr}')
+hero_test = subprocess.run(['php', str(ROOT / 'tests/test_hero_contract.php')],capture_output=True,text=True)
+if hero_test.returncode:
+    errors.append(f'Hero structure contract failed: {hero_test.stdout}{hero_test.stderr}')
 menu_accessibility_test = subprocess.run(['php', str(ROOT / 'tests/test_menu_accessibility_contract.php')],capture_output=True,text=True)
 if menu_accessibility_test.returncode:
     errors.append(f'Menu accessibility contract failed: {menu_accessibility_test.stdout}{menu_accessibility_test.stderr}')
@@ -413,5 +416,5 @@ if errors:
     print('FAIL')
     print('\n'.join('- ' + error for error in errors))
     sys.exit(1)
-print('PASS: files, install manifest payload coverage, media/language payload, XML/version parity, Cassiopeia parent, 23 positions, custom module chrome, asset targets/dependency graph, recursive PHP/JS syntax, navigation, module-chrome, component-shell, homepage-data/loading, article-presentation, article-override/gallery/tag/navigation and hreflang-alternate behavior, CSS balance/duplicates, responsive/accessibility/content coverage, native Joomla submenu ARIA visibility contract, menu render, native language-switcher contract, Finder clear-query behavior, language parity/references, legacy-brand check.')
+print('PASS: files, install manifest payload coverage, media/language payload, XML/version parity, Cassiopeia parent, 23 positions, custom module chrome, asset targets/dependency graph, recursive PHP/JS syntax, navigation, module-chrome, component-shell, homepage-data/loading, article-presentation, article-override/gallery/tag/navigation and hreflang-alternate behavior, CSS balance/duplicates, responsive/accessibility/content coverage, native Joomla submenu ARIA visibility contract, Hero module/image structure contract, menu render, native language-switcher contract, Finder clear-query behavior, language parity/references, legacy-brand check.')
 

@@ -162,3 +162,7 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - The existing navigation JavaScript already closes on Escape, outside click, link activation, focus leaving the header, and desktop breakpoint transition; the Node test covers these flows.
 - Added static assertions tying the navigation panel ID to the toggle's `aria-controls`, checking initial `aria-expanded=false`, and verifying mobile panel hidden/open states plus CSS/JavaScript breakpoint agreement.
 - No production navigation code was changed. Await CI and artifact read-back. Live Joomla/browser and assistive-technology testing remain outstanding.
+
+## batch48 continuation — Hero structure regression test
+- Added and registered `tests/test_hero_contract.php` with six assertions for banner position, Our Space module chrome wrapper, scoped image selectors, nested-image protection and responsive height alignment.
+- No production code changed. Await CI and cumulative installer/source refresh; browser validation of real Joomla banner module content is still outstanding.

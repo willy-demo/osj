@@ -65,3 +65,7 @@
 ## batch47 — mobile navigation contract audit
 - Added source assertions for navigation panel/toggle ARIA wiring, initial collapsed state, mobile visibility states, and the 900px/901px CSS/JavaScript breakpoint contract.
 - No production behavior was changed. CI and cumulative artifact refresh pending; no live browser validation is implied.
+
+## batch48 — Hero module/image structure contract
+- Added six source assertions linking Hero CSS assumptions to the Joomla banner module and Our Space module chrome output.
+- Registered in aggregate validation. CI and cumulative artifact refresh pending. This does not claim live browser rendering.
