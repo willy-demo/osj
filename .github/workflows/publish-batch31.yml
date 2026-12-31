@@ -27,8 +27,12 @@ jobs:
           fi
           rm -rf work/source/tools/__pycache__
           find work/source -name '*.orig' -type f -delete
-      - name: Recover and apply batch31 source delta
+      - name: Recover and apply batch31 source delta (legacy bootstrap only)
         run: |
+          if [ -f source/templateDetails.xml ]; then
+            echo 'Current committed cumulative source tree is authoritative; skipping legacy patch replay.'
+            exit 0
+          fi
           python3 - <<'PY'
           import base64, hashlib, pathlib
           text = pathlib.Path("releases/batch31.patch.xz.b64").read_text().strip()
