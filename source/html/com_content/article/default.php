@@ -98,11 +98,13 @@ $document->setMetaData('twitter:card', 'summary_large_image');
 $document->setMetaData('twitter:title', $title);
 $published = OurSpaceArticlePresentation::safeDateTime($item->publish_up ?? '') ?: OurSpaceArticlePresentation::safeDateTime($item->created ?? '');
 $modified = OurSpaceArticlePresentation::safeDateTime($item->modified ?? '');
+$publishedIso = OurSpaceDateTime::displayIso8601Utc($published);
+$modifiedIso = OurSpaceDateTime::displayIso8601Utc($modified);
 if ($published !== '') {
-    $document->setMetaData('article:published_time', $published, 'property');
+    $document->setMetaData('article:published_time', $publishedIso, 'property');
 }
 if ($modified !== '') {
-    $document->setMetaData('article:modified_time', $modified, 'property');
+    $document->setMetaData('article:modified_time', $modifiedIso, 'property');
 }
 $author = trim((string) ($item->author ?? $item->created_by_alias ?? ''));
 if ($author !== '') {
@@ -144,8 +146,8 @@ $schema = [
     '@type' => 'Article',
     'headline' => $title,
     'description' => $description,
-    'datePublished' => $published !== '' ? $published : null,
-    'dateModified' => $modified !== '' ? $modified : null,
+    'datePublished' => $publishedIso !== '' ? $publishedIso : null,
+    'dateModified' => $modifiedIso !== '' ? $modifiedIso : null,
     'author' => $author !== '' ? ['@type' => 'Person', 'name' => $author] : null,
     'image' => $image !== '' ? [$image] : null,
     'mainEntityOfPage' => $canonical !== '' ? $canonical : null,
