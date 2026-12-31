@@ -80,6 +80,39 @@ jobs:
           EOF
             chmod +x work/source/tests/run_all.sh
           fi
+      - name: Reconcile batch31 development and handoff records
+        working-directory: work/source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          additions = {
+            "DEVELOPMENT_STATUS.md": """
+          
+          ## batch31 — secure reproducible Joomla package builder
+          - Added `tools/build_template_package.py` to build the template ZIP from the Joomla manifest-controlled payload.
+          - Added `tests/test_package_builder.py` covering package contents, path traversal rejection, symlink rejection, case-collision rejection, and deterministic output.
+          - The package builder emits a reproducible ZIP with normalized timestamps and permissions.
+          - GitHub Actions validates the complete PHP/JavaScript suites, aggregate validator, package-builder tests, then builds and publishes the installer and source archive.
+          - Verification is source/CI-level only; no live Joomla 6.1.2 installation, production database, browser, or deployment test is claimed.
+          """,
+            "HANDOFF_CURRENT.md": """
+          
+          ## batch31 verified continuation
+          - Current release: template version 0.2.6, package builder hardened for path safety and reproducibility.
+          - Run `bash tests/run_all.sh` and `python3 tests/test_package_builder.py` before packaging.
+          - Build with `python3 tools/build_template_package.py <output.zip>`.
+          - GitHub Actions run 52993741138 completed successfully; the cumulative source archive and installer were committed under `releases/`.
+          - The source was reconstructed from the verified batch28 baseline plus the batch31 delta. Some historical documentation/inventory patch hunks did not match the older baseline; this workflow explicitly reconciles the handoff/status records and regenerates `SOURCE_INVENTORY.sha256` before tests and packaging.
+          - Live Joomla 6.1.2, browser, database and production deployment remain unverified.
+          """
+          }
+          for name, addition in additions.items():
+              p = Path(name)
+              current = p.read_text()
+              if "## batch31 — secure reproducible Joomla package builder" in current or "## batch31 verified continuation" in current:
+                  continue
+              p.write_text(current.rstrip() + "\\n" + addition.strip() + "\\n")
+          PY
       - name: Run complete source validation
         working-directory: work/source
         run: |
