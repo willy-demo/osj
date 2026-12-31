@@ -72,6 +72,10 @@ namespace {
     };
 
     $definitions = OurSpaceHomepageContent::definitions();
+    $template = file_get_contents(dirname(__DIR__) . '/html/layouts/ourspace/homepage-sections.php');
+    $assert(strpos($template, "$article['published']") !== false, 'homepage renderer reads the normalised published date field');
+    $assert(strpos($template, "$article['created']") === false, 'homepage renderer does not reference the removed created date field');
+
     $assert(count($definitions) === 6, 'six editorial sections defined');
     $assert(array_column($definitions, 'position') === ['home-01','home-02','home-03','home-04','home-05','home-06'], 'six sections map to home-01..home-06');
     $assert(array_column($definitions, 'alias') === ['markets','investing','economy','companies','technology','insights'], 'section aliases are stable');
