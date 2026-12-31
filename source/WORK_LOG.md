@@ -927,3 +927,15 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added validator assertions for all three breakpoint contracts.
 ### Verification boundary
 - Batch43 CI passed. Batch44 CI is pending. No live browser or Joomla runtime visual test is claimed.
+## 2027-01-01 — batch45: add executable header-behavior regression coverage
+
+### Audit finding
+- The overlay header and back-to-top behavior had only source-string contract checks. The actual JavaScript lifecycle (topbar resize, hidden topbar, scroll state, keyboard exposure, and reduced-motion handling) was not exercised by a runtime test.
+
+### Changes
+- Added `tests/test_behavior.js`, a lightweight DOM/window harness that executes the production `media/js/behavior.js`.
+- The test covers initial topbar offset, ResizeObserver updates, hidden/missing topbar handling, overlay header scroll state, back-to-top visibility and tab order, smooth scrolling, and reduced-motion behavior.
+- Registered the runtime test in the aggregate `tests/validate.py`; the existing shell runner already discovers all JavaScript tests.
+
+### Verification boundary
+- Source changes are committed; batch45 CI and regenerated installer/source archive are pending. This is a simulated DOM contract test, not a real browser, Joomla runtime, or device test.
