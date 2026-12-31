@@ -41,3 +41,6 @@
 
 ## batch44
 - Hero geometry correction is committed in source; CI and artifact refresh pending.
+## batch45
+- Added executable regression coverage for the existing header behavior lifecycle and registered it in aggregate validation.
+- CI and cumulative artifact refresh pending. This is simulated-DOM coverage, not live browser validation.
