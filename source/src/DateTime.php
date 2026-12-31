@@ -76,7 +76,7 @@ final class OurSpaceDateTime
 
         try {
             return Factory::getDate($sql, 'UTC')->format('Y-m-d\\TH:i:s\\Z');
-        } catch (\\Throwable $exception) {
+        } catch (\Throwable $exception) {
             return '';
         }
     }
