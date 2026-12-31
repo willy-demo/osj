@@ -1,9 +1,9 @@
-# Our Space — audited development status (2026-12-31, batch28)
+# Our Space — audited development status (2026-12-31, batch32)
 
 ## Authoritative source
-- Current cumulative source tree: `OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch27.tar.gz`.
+- Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
 - Parent: local batch26 source snapshot; archive SHA-256 `a1e846070f579f992ca560ff4c1a2c650a8ef71e71c7414baaf3d3954d8f1426`. batch26 is the verified immediate parent, but its Library upload was throttled.
-- Template/Web Asset Manager version: `0.2.5`.
+- Template/Web Asset Manager version: `0.2.6`.
 
 ## batch26 through batch28 changes
 - batch26: fixed keyboard focus-leave behavior for the responsive primary navigation. Focus movement among menu, toggle and search is preserved; leaving the header closes the mobile disclosure.
