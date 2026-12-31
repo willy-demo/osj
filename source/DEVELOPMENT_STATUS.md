@@ -1,4 +1,4 @@
-# Our Space — audited development status (2027-01-01, batch34)
+# Our Space — audited development status (2027-01-01, batch36)
 
 ## Authoritative source
 - Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
@@ -64,3 +64,9 @@
 - Corrected a data/presentation mismatch: homepage cards previously displayed `created` even though query ordering used `publish_up`.
 - Cards now display validated `publish_up`, falling back to validated `created` for Joomla null/invalid publish dates.
 - Added two regression assertions. CI and release artifact verification pending.
+
+
+## batch36 — homepage date renderer binding
+- Fixed a template regression left by batch35: both the `<time datetime>` attribute and visible localized date now read the normalised `published` field, not the removed `created` key.
+- This aligns the renderer with `HomepageContent::normaliseArticle()` and prevents undefined-key/blank-date output.
+- CI and artifact read-back pending; no live Joomla 6.1.2 runtime test is claimed.
