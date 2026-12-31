@@ -47,3 +47,8 @@
 - Corrected a release metadata defect: `templateDetails.xml` and `joomla.asset.json` now both declare version `0.2.6`; the prior source tree still declared `0.2.5` despite the batch31 installer being named `0.2.6`.
 - CI removes stale `.orig` backup files and Python bytecode from the cumulative source snapshot before inventory generation and packaging.
 - This batch is not considered verified until the complete CI run, source inventory check, package reproducibility tests, and GitHub read-back succeed.
+
+## batch33 — date-boundary regression expansion
+- Added 12 edge-case assertions for invalid input types, invalid month/time fields, ISO-8601 input rejection at the SQL boundary, explicit null-date sentinel handling, and clock normalization/fallback.
+- Production code was not changed; this batch strengthens regression coverage for the existing Joomla Date and database null-date integration.
+- CI verification is pending.
