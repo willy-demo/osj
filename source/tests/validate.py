@@ -384,6 +384,10 @@ datetime_test = subprocess.run(['php', str(ROOT / 'tests/test_datetime.php')], c
 if datetime_test.returncode:
     errors.append('Joomla date boundary test failed: ' + datetime_test.stderr.strip())
 
+behavior_runtime_test = subprocess.run(['node', str(ROOT / 'tests/test_behavior.js')], cwd=ROOT, capture_output=True, text=True)
+if behavior_runtime_test.returncode:
+    errors.append('Header behavior runtime test failed: ' + behavior_runtime_test.stdout + behavior_runtime_test.stderr)
+
 content_script_test = subprocess.run(['node', str(ROOT / 'tests/test_content_enhancements.js')], cwd=ROOT, capture_output=True, text=True)
 if content_script_test.returncode:
     errors.append('Content enhancement behavior test failed: ' + content_script_test.stderr.strip())
