@@ -94,3 +94,9 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Article Open Graph/JSON-LD timestamps continue to use validated UTC ISO-8601 values through Joomla Date; validation does not replace Joomla's display formatter.
 - Article contract tests assert both created/modified visible date outputs use HTMLHelper and do not call a parallel direct formatter.
 - Await the final CI run and artifact/checksum read-back. Do not claim live Joomla 6.1.2/browser validation.
+
+
+## batch39 continuation — homepage feature rail
+- `home-02` now has a dedicated one-column card layout at all breakpoints; `home-01` retains the general responsive card grid.
+- Added a source validator assertion to prevent regression.
+- Await CI and artifact/checksum read-back. Real Joomla 6.1.2 rendering and viewport review remain outstanding.
