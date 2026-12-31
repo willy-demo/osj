@@ -52,8 +52,13 @@ jobs:
         run: |
           set -euo pipefail
           cd "$SOURCE_ROOT"
-          php tests/test_menu_accessibility_contract.php
-          node tests/test_navigation.js
+          for test_file in tests/*.php; do
+            case "$test_file" in tests/joomla_date_stub.php) continue ;; esac
+            php "$test_file"
+          done
+          for test_file in tests/*.js; do
+            node "$test_file"
+          done
           python3 tests/validate.py
 
       - name: Publish verified source tree
