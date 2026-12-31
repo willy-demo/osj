@@ -56,3 +56,8 @@
 - Installer SHA-256 sidecar: `dcc7e40ecf5d1383acb28899659bf41ef7a6488b546620c47131e8d5472709f1`.
 - Source archive SHA-256 sidecar: `57c1abe913f48b66aae18decc4e6e081b281eadfd781366b889284550b4dc617`.
 - Sidecar values are read-back verified; binary payload bytes were not independently re-hashed.
+## batch46 — verified
+- GitHub Actions run `53006487699` passed all 11 steps and republished the cumulative installer and source archive.
+- Installer SHA-256 sidecar: `32b8d9816f106a70a817faa82fc60c88d9cb008e1b1eef187b8bdec1c899860f`.
+- Source archive SHA-256 sidecar: `2b14b871aced0b1c423f468a56ae38c8f1c18e02e870420696ffda184547a98c`.
+- Sidecar values are repository-read-back verified; binary payload bytes were not independently re-hashed.

@@ -1,4 +1,4 @@
-# Our Space — current handoff (batch45; CI pending)
+# Our Space — current handoff (batch46; CI passed)
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.
@@ -152,3 +152,8 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 - Run `53005530752` passed all 11 steps. The new simulated-DOM test executes the actual `behavior.js` and passes all header/back-to-top behavior checks.
 - Refreshed CI installer and source archive sidecars were read back. Their hashes are recorded in `DEVELOPMENT_STATUS.md` and `releases/ARCHIVE_STATUS.md`; binary payloads were not independently re-hashed.
 - A later queued run failed at the final git rebase due to stale push-event checkout and binary archive conflicts; batch46 updates checkout to current `main`.
+## batch46 — verified
+- Hero image sizing is limited to the direct banner-module image or explicit `.os-hero__image` class. Nested inline images are no longer forced to full Hero height.
+- GitHub Actions checks out current `main` on queued starts to avoid stale event SHA / generated binary rebase conflicts.
+- Run `53006487699` passed all 11 steps and republished the cumulative installer/source archive. Hashes are recorded in `DEVELOPMENT_STATUS.md` and `releases/ARCHIVE_STATUS.md`.
+- No live Joomla/browser rendering is claimed.

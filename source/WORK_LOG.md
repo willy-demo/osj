@@ -955,3 +955,8 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added validator assertions preventing the broad nested-image selector from returning.
 ### Verification boundary
 - Source and workflow changes are committed. CI and refreshed release artifacts are pending. This change does not claim live browser rendering.
+### batch46 verification
+- GitHub Actions run `53006487699` completed successfully; all 11 workflow steps passed, including complete source validation, secure 29-file installer build, reproducible source archive generation, and publication.
+- Installer SHA-256 sidecar: `32b8d9816f106a70a817faa82fc60c88d9cb008e1b1eef187b8bdec1c899860f`.
+- Source archive SHA-256 sidecar: `2b14b871aced0b1c423f468a56ae38c8f1c18e02e870420696ffda184547a98c`.
+- Sidecar values were read back from GitHub. Binary payload bytes were not independently downloaded/re-hashed. No live browser/Joomla runtime validation is claimed.

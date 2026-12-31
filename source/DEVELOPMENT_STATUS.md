@@ -1,4 +1,4 @@
-# Our Space — audited development status (2027-01-01, batch45; CI pending)
+# Our Space — audited development status (2027-01-01, batch46; CI passed)
 
 ## Authoritative source
 - Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
@@ -153,3 +153,11 @@
 - Source archive sidecar SHA-256: `57c1abe913f48b66aae18decc4e6e081b281eadfd781366b889284550b4dc617`.
 - Hashes were read back from CI-generated sidecars; binary payload bytes were not independently downloaded/re-hashed. No live Joomla/browser test is claimed.
 - A later queued run failed only during publication because it checked out an older event SHA and conflicted on generated binary archives. batch46 changes checkout to the current `main` tip before building.
+## batch46 — Hero image scope and queued workflow checkout verified
+- GitHub Actions run `53006487699` passed all 11 workflow steps, including full aggregate validation, package builder, installer publication, and source archive publication.
+- Broad `.os-hero img` sizing was removed. Only a direct image child of the banner module or an explicitly marked `.os-hero__image` receives Hero geometry. This prevents inline logos/icons/content images from being expanded to viewport-height.
+- Desktop, mobile and small-phone height contracts are covered by validator assertions.
+- GitHub Actions now checks out `main` when a queued run starts, avoiding stale event-SHA builds that could collide with generated binary archives.
+- Installer SHA-256: `32b8d9816f106a70a817faa82fc60c88d9cb008e1b1eef187b8bdec1c899860f`.
+- Source archive SHA-256: `2b14b871aced0b1c423f468a56ae38c8f1c18e02e870420696ffda184547a98c`.
+- Hashes are CI-generated and sidecar-read-back verified; binary payload bytes were not independently downloaded/re-hashed. No live Joomla/browser test is claimed.
