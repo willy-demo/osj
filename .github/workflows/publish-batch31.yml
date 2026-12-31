@@ -43,7 +43,7 @@ jobs:
           print("Recovered exact patch payload SHA-256:", expected)
           PY
           xz -dc /tmp/batch31.patch.xz > /tmp/batch31.patch
-          git -C work/source apply /tmp/batch31.patch
+          cd work/source && patch --batch --forward -p1 < /tmp/batch31.patch && cd ../.. && rm -rf work/source/tools/__pycache__ && test -f work/source/tests/test_package_builder.py && test -f work/source/tools/build_template_package.py
       - name: Restore consolidated test runner omitted from original batch28 archive
         run: |
           rm -rf work/source/tools/__pycache__
