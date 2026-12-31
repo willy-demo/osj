@@ -779,3 +779,19 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Expanded `tests/test_datetime.php` with 12 edge-case assertions covering invalid value types, invalid calendar/time fields, non-SQL timestamp formats, explicit driver null-date sentinels, and clock normalization/fallback.
 - No production date behavior was changed in this batch; the change is test coverage around the existing Joomla Date/database boundary.
 - GitHub Actions run 52994951832 passed the complete source validation and installer build.
+
+
+## 2027-01-01 — batch34: normalize article SEO timestamps to ISO-8601 UTC
+
+### Audit finding
+- Article Open Graph timestamp properties and JSON-LD `datePublished`/`dateModified` were populated with validated SQL datetime strings (`YYYY-MM-DD HH:MM:SS`). The source values are UTC, but the emitted values lacked the ISO-8601 `T` separator and explicit UTC designator.
+
+### Changes
+- Added `OurSpaceDateTime::displayIso8601Utc()` as a single conversion at the existing Joomla Date boundary. It first applies the strict SQL/null-date validation, then formats through `Factory::getDate(..., 'UTC')` as `YYYY-MM-DDTHH:MM:SSZ`.
+- Article visible dates remain unchanged and continue to use Joomla's localized date format.
+- Open Graph article published/modified timestamps and JSON-LD date fields now use the ISO-8601 UTC representation.
+- Added two regression assertions for valid conversion and invalid-date omission.
+
+### Verification boundary
+- GitHub Actions run is pending. Do not mark batch34 verified until the full test suite, installer build, source archive, checksums, and GitHub read-back succeed.
+- No live Joomla 6.1.2 runtime or browser test is claimed.
