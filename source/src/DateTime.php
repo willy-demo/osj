@@ -66,6 +66,21 @@ final class OurSpaceDateTime
         return self::isValidSqlDateTime($value) ? trim((string) $value) : self::nowSql();
     }
 
+    /** Return a valid stored UTC SQL datetime as an ISO-8601 UTC timestamp. */
+    public static function displayIso8601Utc($value, ?string $nullDate = null): string
+    {
+        $sql = self::displaySqlDateTime($value, $nullDate);
+        if ($sql === '') {
+            return '';
+        }
+
+        try {
+            return Factory::getDate($sql, 'UTC')->format('Y-m-d\\TH:i:s\\Z');
+        } catch (\\Throwable $exception) {
+            return '';
+        }
+    }
+
     /** Return a valid SQL datetime or an empty string for display/metadata. */
     public static function displaySqlDateTime($value, ?string $nullDate = null): string
     {
