@@ -1,4 +1,4 @@
-# Our Space — audited development status (2027-01-01, batch44; CI pending)
+# Our Space — audited development status (2027-01-01, batch45; CI pending)
 
 ## Authoritative source
 - Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
@@ -135,3 +135,14 @@
 ## batch45 — executable header behavior tests
 - Added a Node-based simulated DOM test that executes the actual `behavior.js` and checks overlay topbar offset lifecycle, ResizeObserver updates, hidden/missing topbar, scroll state, back-to-top accessibility state, smooth scrolling, and reduced-motion behavior.
 - Added the test to the aggregate validator. CI and release artifact refresh are pending; no real-browser/Joomla rendering is claimed.
+
+
+## batch44 — hero height consistency verified
+- GitHub Actions run 53004920840 passed all 11 workflow steps, including full source validation, installer build, source archive build, and publication.
+- Installer sidecar SHA-256: `dcc7e40ecf5d1383acb28899659bf41ef7a6488b546620c47131e8d5472709f1`.
+- Source archive sidecar SHA-256: `2a3d2d4aa6659f2ddd5eddcd5bf386e29fb66e4fbf509ef4301b20de9c70140c`.
+- Hashes were read back from CI-generated sidecars; binary payload bytes were not independently downloaded/re-hashed. No live browser/Joomla test is claimed.
+
+## batch45 CI correction
+- First batch45 CI run `53005467149` exposed a test-harness defect: the fake `classList` lacked the DOM `toggle()` method used by production code. This was not a production `behavior.js` failure.
+- Added `classList.toggle()` support to the simulated DOM. The corrected test is awaiting the next CI run.
