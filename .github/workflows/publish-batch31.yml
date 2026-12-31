@@ -142,6 +142,8 @@ jobs:
           python3 tools/build_template_package.py ../tpl_ourspace_0.2.6_batch31.zip
       - name: Create reproducible source archive
         run: |
+          rm -rf work/source/tools/__pycache__
+          find work/source -type d -name __pycache__ -prune -exec rm -rf {} +
           mkdir -p releases
           tar --sort=name --mtime='UTC 2026-12-31' --owner=0 --group=0 --numeric-owner -czf releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz -C work/source .
           sha256sum releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz > releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2026-12-31_batch31.tar.gz.sha256
