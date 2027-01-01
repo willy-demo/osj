@@ -1193,3 +1193,11 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Root cause: all seven home-position render points were nested inside the strict `$isHome` menu-ID comparison. A template-manager preview can force this template while active/default menu detection does not satisfy that comparison, making preview-only branches unreachable.
 - Added `$renderHomepage = $isHome || $previewPositions`; preview mode now renders all seven slots independently of active-menu detection, while ordinary requests remain home-only. The home-01/home-02 preview flags no longer redundantly require `$isHome`.
 - Added dedicated regression coverage and aggregate-validator checks. CI and release publication are pending; production behavior remains unverified until the updated package is installed and checked on space.xo.je.
+
+
+## 2027-01-01 — category lead story coverage for Joomla leading-items output
+- Continued the category-page editorial presentation work, leaving the unresolved template-position preview issue untouched as requested.
+- Audit found the lead-story rule only targeted the regular `.blog-items > .blog-item:first-child` path. Joomla can render featured/leading entries separately under `.items-leading > .leading`, so that output path did not receive the full-width lead treatment or wide image ratio.
+- Added a scoped leading-container first-item rule, matching 21:9 desktop and 16:9 narrow-screen image behavior, while preserving the existing regular-grid rule.
+- Expanded the content presentation contract to cover both Joomla category blog output paths and documented the distinction.
+- CI verification and package refresh are required before this change is considered released. No live Joomla 6.1.2/browser rendering is claimed.

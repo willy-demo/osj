@@ -329,3 +329,8 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Confirmed the prior preview patch left all seven render points inside the strict active/default home-menu check.
 - Changed the outer gate to `$isHome || $previewPositions`, keeping ordinary page rendering unchanged and exposing all seven positions in template preview mode.
 - Added dedicated PHP regression coverage plus aggregate-validator enforcement. Do not call fixed/released until CI passes, package artifacts are read back, and the user verifies on production.
+
+
+## 2027-01-01 — category lead story coverage for Joomla leading-items output
+- Category editorial styling now covers both regular `.blog-items` and separate Joomla `.items-leading` output. The leading article spans its grid and receives the wide desktop image ratio with a mobile fallback.
+- Added regression coverage for the separate leading container. This is source/contract work; the live category markup still requires Joomla 6.1.2 browser confirmation.

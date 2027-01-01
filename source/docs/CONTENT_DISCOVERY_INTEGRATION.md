@@ -39,3 +39,10 @@ This layer improves Joomla-native category and Smart Search presentation without
 - Finder taxonomy metadata and empty-result messaging receive dedicated visual treatment where the corresponding native markup is present. Result counters use tabular numerals and subdued typography.
 - The CSS is selector-scoped to Joomla category/Finder views. Exact Joomla 6.1.2 markup and plugin-specific filter widgets still require browser verification; these selectors do not assert that every optional filter extension uses the same structure.
 - `tests/test_content_presentation_contract.php` now checks pagination states, touch dimensions, responsive advanced filters, taxonomy metadata and empty-result styling.
+
+
+## Joomla leading-items container correction
+
+- Joomla category blog output can place leading articles in a separate `.items-leading` container, distinct from the regular `.blog-items` grid.
+- The lead-story presentation now explicitly spans the leading container's grid, uses the wide 21:9 editorial image ratio, and returns to 16:9 on narrow screens. The regular first-card treatment remains intact.
+- The category presentation contract checks both Joomla output paths so a future CSS change cannot silently style only the regular article grid.
