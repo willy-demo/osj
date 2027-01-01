@@ -273,5 +273,38 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $restrictedIds = $sqlite->query($restrictedSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert(array_map('intval', $restrictedIds) === [22], 'real SQL respects the authorised view-level set');
 
+
+    // Execute the generated article query against real SQLite tables as well.
+    // This verifies that category binding, language, access and publication
+    // windows work together in SQL rather than only appearing in a string.
+    $sqlite->exec('CREATE TABLE jos_content (id INTEGER PRIMARY KEY, title TEXT, alias TEXT, catid INTEGER, introtext TEXT, fulltext TEXT, images TEXT, created TEXT, created_by INTEGER, publish_up TEXT, publish_down TEXT, language TEXT, state INTEGER, access INTEGER)');
+    $sqlite->exec('CREATE TABLE jos_users (id INTEGER PRIMARY KEY, name TEXT)');
+    $sqlite->exec("INSERT INTO jos_users (id, name) VALUES (7, 'Editor')");
+    $sqlite->exec("INSERT INTO jos_categories (id, alias, extension, language, published, access) VALUES (40, 'other-markets', 'com_content', 'zh-CN', 1, 1)");
+    $articleRows = [
+        [101, 'Valid translated', 'valid-translated', 20, '2026-12-27 09:00:00', '2026-12-27 12:00:00', 'zh-CN', 1, 1],
+        [102, 'Wrong category', 'wrong-category', 40, '2026-12-27 09:00:00', '2026-12-27 12:00:00', 'zh-CN', 1, 1],
+        [103, 'Wrong language', 'wrong-language', 20, '2026-12-27 09:00:00', '2026-12-27 12:00:00', 'fr-FR', 1, 1],
+        [104, 'Unpublished', 'unpublished', 20, '2026-12-27 09:00:00', '2026-12-27 12:00:00', 'zh-CN', 0, 1],
+        [105, 'Private', 'private', 20, '2026-12-27 09:00:00', '2026-12-27 12:00:00', 'zh-CN', 1, 5],
+        [106, 'Future', 'future', 20, '2026-12-27 13:00:00', '2026-12-27 14:00:00', 'zh-CN', 1, 1],
+        [107, 'Expired', 'expired', 20, '2026-12-27 08:00:00', '2026-12-27 11:00:00', 'zh-CN', 1, 1],
+    ];
+    $insertArticle = $sqlite->prepare('INSERT INTO jos_content (id, title, alias, catid, introtext, fulltext, images, created, created_by, publish_up, publish_down, language, state, access) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 7, ?, ?, ?, ?, ?)');
+    foreach ($articleRows as $articleRow) {
+        [$id, $title, $alias, $catid, $publishUp, $publishDown, $language, $state, $access] = $articleRow;
+        $insertArticle->execute([$id, $title, $alias, $catid, '<p>Summary</p>', '', '{}', '2026-12-27 08:00:00', $publishUp, $publishDown, $language, $state, $access]);
+    }
+    $articleSqlDb = new FakeDatabase();
+    $articleSqlDb->categoryResult = 20;
+    OurSpaceHomepageContent::fetch($articleSqlDb, 'zh-CN', [1], 4, '2026-12-27 12:00:00');
+    $articleSql = str_replace(
+        ['#__content', '#__categories', '#__users'],
+        ['jos_content', 'jos_categories', 'jos_users'],
+        $articleSqlDb->executions[1]['sql']
+    ) . ' LIMIT 4';
+    $actualArticleIds = $sqlite->query($articleSql)->fetchAll(PDO::FETCH_COLUMN);
+    $assert(array_map('intval', $actualArticleIds) === [101], 'real article SQL returns only published, accessible, in-window articles from the exact translated category');
+
     echo "Homepage content tests: {$assertions} assertions passed.\n";
 }
