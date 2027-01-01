@@ -393,3 +393,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Confirmed the `tp=1` branch is isolated from normal homepage data retrieval; the homepage stylesheet is loaded for preview mode; `home-01`/`home-02` retain adaptive single-column classes on normal requests; and breadcrumbs are emitted only in preview mode.
 - The cross-path review found one regression-test blind spot: the test checked the `$hasHero` preview flag but did not assert that the flag actually gates the Hero wrapper. Added that explicit assertion and made the test success message describe the actual contract.
 - No additional production-code change was justified by this pass. CI/package verification is pending for the test-only change; live Joomla 6.1.2 `tp=1` visibility still requires browser confirmation on the installed site.
+
+
+## 2027-01-01 — collapse native category blog grids on mobile
+- The responsive audit found that the category-blog mobile media query only re-declared `display:grid`; it did not override the desktop two-column `grid-template-columns`. As a result, Joomla category listings could remain two columns on narrow screens despite the mobile breakpoint.
+- Updated the actual Joomla 6 containers (`.blog-items` and `.items-leading`) to use a single `minmax(0,1fr)` column below 700px. This keeps leading and regular article cards aligned and prevents narrow two-column text/image cards.
+- Added a regression assertion to the existing content-presentation contract. The change is limited to the category-blog responsive layout; article, pagination, Finder and desktop grid behavior are unchanged.
+- Full CI/package rebuild and publication read-back are required. No live Joomla 6.1.2 browser verification is claimed.

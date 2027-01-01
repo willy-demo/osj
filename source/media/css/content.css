@@ -13,7 +13,7 @@
 .com-finder-search .input-group input{flex:1 1 240px}
 .os-main .pagination .page-link{min-width:40px;text-align:center}
 .os-main .filters,.os-main .com-content-category-blog__children{min-width:0;max-width:100%}
-@media(max-width:700px){.com-content-category-blog .blog-items,.com-content-category-blog .items-leading{display:grid}.com-content-article__body{font-size:1rem}.os-main table{max-width:100%}}
+@media(max-width:700px){.com-content-category-blog .blog-items,.com-content-category-blog .items-leading{display:grid;grid-template-columns:minmax(0,1fr)}.com-content-article__body{font-size:1rem}.os-main table{max-width:100%}}
 
 /* Joomla core output: article metadata, taxonomy, category navigation and finder. */
 .os-main .article-info-term{font-weight:600;color:var(--os-ink)}

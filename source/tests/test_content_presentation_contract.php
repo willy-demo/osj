@@ -3,6 +3,7 @@ $root = dirname(__DIR__);
 $css = file_get_contents($root . '/media/css/content.css');
 $doc = file_get_contents($root . '/docs/CONTENT_DISCOVERY_INTEGRATION.md');
 $checks = [
+    'mobile category blog and leading items collapse to one column' => str_contains($css, '@media(max-width:700px){.com-content-category-blog .blog-items,.com-content-category-blog .items-leading{display:grid;grid-template-columns:minmax(0,1fr)}'),
     'Joomla 6 leading items use the shared blog-items/blog-item markup and receive lead-story styling' => str_contains($css, '.com-content-category-blog .blog-items,.com-content-category-blog .items-leading') && str_contains($css, '.blog-items > .blog-item:first-child') && str_contains($css, 'grid-column: 1 / -1') && !str_contains($css, '.items-leading > .leading:first-child'),
     'Joomla 6 leading article image receives wide ratio through its blog-item wrapper' => str_contains($css, '.blog-items > .blog-item:first-child .item-image img') && str_contains($css, 'aspect-ratio: 21 / 9') && str_contains($css, 'aspect-ratio: 16 / 9'),
     'lead image receives wide editorial ratio' => str_contains($css, 'aspect-ratio: 21 / 9'),
