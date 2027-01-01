@@ -28,8 +28,8 @@ try:
         errors.append(f'Module position contract mismatch: {positions}')
     if manifest.findtext('parent') != 'cassiopeia':
         errors.append('Cassiopeia parent missing')
-    if manifest.findtext('inheritable') != '0':
-        errors.append('Cassiopeia child template must declare inheritable=0')
+    if manifest.findtext('inheritable') != '1':
+        errors.append('Cassiopeia child template must declare inheritable=1 so Joomla recognises the parent template relationship')
     if manifest.findtext('version') != json.loads((ROOT / 'joomla.asset.json').read_text()).get('version'):
         errors.append('Template manifest and asset registry versions must match')
     if len(manifest.findall('./languages/language')) != 4:
