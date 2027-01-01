@@ -291,3 +291,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Switched the topbar render point to the registered `ourspace` chrome, preserving Joomla-generated module content while supplying the stable wrapper required by the CSS.
 - Extended the existing shared module-region regression test and aggregate validator to bind the topbar render point to that chrome. This closes the selector-to-renderer contract rather than merely asserting that a CSS selector exists.
 - CI verification pending. No live Joomla 6.1.2/browser rendering is claimed.
+
+
+## 2027-01-01 — Joomla 6 installation runbook
+- Added `docs/INSTALLATION_JOOMLA_6.md` covering pre-install checks, backend ZIP upload, setting the child style as default, all 23 module positions, menu/Hero setup, bilingual configuration, post-install acceptance and rollback.
+- The guide explicitly distinguishes Joomla template installation from site-content/module configuration and records the live-runtime verification boundary.
+- Documentation-only change; production template behavior is unchanged. The existing CI workflow must still pass and publish the refreshed cumulative source/archive before this documentation is considered persisted.
