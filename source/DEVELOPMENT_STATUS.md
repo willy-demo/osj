@@ -240,3 +240,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Updated related ordering and adjacent-article tuple comparisons to use the same effective publication date expression: `COALESCE(NULLIF(publish_up, Joomla driver null-date), created)`. The current article's comparison date is selected with the same expression and validated through the shared Joomla date boundary before neighbours are queried.
 - Extended navigation regression tests to assert the current-date selection, related ordering, previous tuple and next ordering all use the effective publication date, while retaining deterministic ID tie-breaking and null-date fallback.
 - CI verification pending. This change is source-level only; no live Joomla 6.1.2 database/browser test is claimed.
+
+
+## 2027-01-01 — navigation chronology contract test correction
+- CI run `53097326991` correctly rejected the navigation change because an older article-override contract assertion still required `a.created`-only ordering. The production navigation test itself passed (25 assertions); this was a stale cross-file contract expectation.
+- Updated the article-override contract to require the effective publication-date expression (`publish_up`, with Joomla null-date fallback to `created`) and deterministic ID tie-breakers in both sort directions. No production code was changed in this follow-up.
+- CI rerun required; no live Joomla 6.1.2 runtime/browser validation is claimed.
