@@ -1235,3 +1235,11 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ## CI-preflight correction — article image test literal escaping
 - Corrected PHP test literals to prevent `$imageType` / `$images` interpolation while checking the production source text. Production article rendering is unchanged. Full CI remains the acceptance gate.
+
+
+## 2027-01-01 — batch47 article media correction verified and published
+- Verified current main ref and publication commit. Run 149 (53130842753) for source commit 10022f341b8f8f4dbe47e0b3cedaefc55cd39e8f completed successfully; all 14 steps passed.
+- CI validated the full cumulative source, built the installer and reproducible source archive, exposed the validated source tree and committed the generated release artifacts. Main publication commit: f22c64363ee0d1763a557b065cce660e6ba9865f.
+- Installer and archive sizes and their CI-published SHA-256 sidecars are recorded in DEVELOPMENT_STATUS.md and HANDOFF_CURRENT.md. Sidecar values were read back from GitHub; independent binary re-hashing was not performed in this session.
+- The article image fix is source/CI verified only. No live Joomla 6.1.2 installation or browser acceptance is claimed.
+- Next audit: Joomla native category/blog and category-list output, leading items, images, child categories, pagination, access/language filtering and responsive CSS; continue broader module-position and navigation integration review.

@@ -255,3 +255,13 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 - The renderer now tries full-text then intro image, validates each candidate through the shared safeMediaPath boundary, and selects alt text/caption from the same winning image source. Empty alt text falls back to the article title; caption is emitted only when non-empty.
 - Added four article-template integration assertions covering fallback ordering, source-matched alt text, source-matched caption, and conditional caption rendering.
 - CI validation and installer refresh are pending. This source-level correction is not a claim of live Joomla 6.1.2/browser verification.
+
+
+## Current handoff — batch47 article media fix published
+- Current main: f22c64363ee0d1763a557b065cce660e6ba9865f (publication commit; parent validated source commit 10022f341b8f8f4dbe47e0b3cedaefc55cd39e8f).
+- Run 149 (53130842753) passed all 14 steps, including complete source validation and installer/source archive generation.
+- Published installer: releases/tpl_ourspace_0.2.6_batch42.zip, 47,722 bytes; SHA-256 sidecar: 343ec6f43cd2786177efd1200fc35d3324c0d806542bc39a938ac57881fde548.
+- Published source archive: releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz, 161,187 bytes; SHA-256 sidecar: 5de94629b3c6b3a2f1c226728b391545d3f35f2868fb86522e3262dbd95176dc.
+- Article hero image fallback, alt and caption source alignment is CI-verified. It is not yet live-site verified.
+- Next: audit Joomla 6 category/blog and category-list native layouts, pagination/children/access/language behavior and their CSS contracts. Then continue module-position, navigation and install compatibility audit.
+- Hard boundary: no live Joomla 6.1.2 install/browser acceptance is claimed. Do not mark final delivery complete until full scope and real install acceptance are done.
