@@ -237,3 +237,8 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 - User requested that the unresolved tp=1 issue and the existing content/design work proceed concurrently. The previous category lead-story change is already CI-verified and published.
 - Current source now targets all 23 declared module positions, not only the seven homepage slots. A missing breadcrumbs jdoc insertion was found and added. The new regression test checks manifest parity, static include coverage and preview-only gates.
 - The current patch is pending full CI and package publication. The Joomla global Preview Module Positions option must also be enabled; the installation guide now states this dependency clearly.
+
+
+## tp=1 full-position preview — CI follow-up
+- First run for commit b52bef1a60adc8c420e7f93ee77fe1f04aaf4f8e confirmed the new all-23-position preview test passed. The suite failed on an older homepage data-loading test that still expected getBool('tp').
+- Updated that stale assertion to expect the new explicit getInt('tp', 0) === 1 contract. Await the next complete CI run and package publication.

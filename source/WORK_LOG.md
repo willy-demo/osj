@@ -1211,3 +1211,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added a full manifest-to-template regression test that requires all 23 static jdoc includes and preview-only empty-slot gates; aggregate validation now requires this test. Updated Joomla 6 installation guidance to distinguish global Preview Module Positions from template-style preview.
 - The category lead-story correction is also in this same development stream; its previous CI run completed successfully and published a refreshed package. This 23-position correction is a new source change and awaits its own full CI/package validation.
 - Live Joomla 6.1.2 browser behavior is not claimed until this exact package is installed and verified.
+
+
+## 2027-01-01 — preview test adapter alignment
+- The first full CI run for the 23-position preview patch correctly caught one stale assertion in the existing homepage data-loading contract, which still expected the previous getBool('tp') implementation.
+- Updated that test to assert the explicit integer tp=1 contract. The new 23-position test itself passed, and the existing homepage preview tests passed; the suite stopped only on this stale assertion.
+- Re-run the complete CI suite and package build before treating this patch as validated.

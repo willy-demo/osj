@@ -341,3 +341,8 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Added the previously missing breadcrumbs jdoc include and a dedicated regression test comparing the manifest position list with static template include points and preview gates.
 - Clarified in the Joomla 6 installation guide that Preview Module Positions is a Joomla global template option, distinct from the template-style preview link.
 - CI and refreshed installer pending; no live Joomla 6.1.2 result is claimed.
+
+
+## 2027-01-01 — preview contract test correction
+- Updated the pre-existing homepage data-loading contract to match the explicit Joomla input getInt('tp', 0) === 1 check introduced by the full 23-position preview implementation.
+- The new all-23-position regression test passed in CI; this correction addresses the one stale test expectation that stopped the first run. Full CI/package rerun pending.
