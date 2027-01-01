@@ -303,3 +303,8 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Received the live error screenshot from `space.xo.je`: `UnknownAssetException` for `template.cassiopeia.ltr` preset.
 - Confirmed the missing parent-registry bootstrap in both the full page entry point and component-only entry point. The fix now calls Joomla 6.1.2's `WebAssetRegistry::addTemplateRegistryFile('cassiopeia', 0)` before `usePreset()`.
 - Added regression checks for both shells and aggregate validation. CI/package verification is pending; live-site confirmation remains pending installation of the corrected package.
+
+
+## CI correction — component-shell registry test adapter
+- Initial run 53116959449 failed because the component-shell test double lacked `getRegistry()`; the new production registry bootstrap itself passed its dedicated contract checks.
+- Updated the test double to model Joomla's registry API and assert the parent Cassiopeia manifest registration call. Corrected CI run pending.

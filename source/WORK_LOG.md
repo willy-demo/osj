@@ -1160,3 +1160,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Expanded the existing asset-loading regression contract and aggregate validator to require the parent registry bootstrap in both render shells and to enforce call order.
 - Related-scope audit: both template entry points that use the Cassiopeia preset are covered; the existing Our Space asset JSON remains responsible only for Our Space assets, while Joomla loads the actual parent manifest from `templates/cassiopeia/joomla.asset.json`.
 - CI and package publication pending. Static/CI verification is not equivalent to a live Joomla 6.1.2 installation or browser retest; production confirmation still requires reloading the site after installing the corrected ZIP.
+
+
+## 2027-01-01 — asset registry test adapter alignment
+- The first CI run after the production fix passed the new 11-assertion asset-loading contract but exposed that the isolated component-shell test double did not implement Joomla's `getRegistry()` API. This was a test adapter gap, not a production failure.
+- Updated the test adapter with a registry double that records `addTemplateRegistryFile('cassiopeia', 0)`, and asserted the component shell invokes it. The production change remains unchanged.
+- Re-run the complete suite and package build before release.
