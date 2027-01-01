@@ -400,3 +400,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Updated the actual Joomla 6 containers (`.blog-items` and `.items-leading`) to use a single `minmax(0,1fr)` column below 700px. This keeps leading and regular article cards aligned and prevents narrow two-column text/image cards.
 - Added a regression assertion to the existing content-presentation contract. The change is limited to the category-blog responsive layout; article, pagination, Finder and desktop grid behavior are unchanged.
 - Full CI/package rebuild and publication read-back are required. No live Joomla 6.1.2 browser verification is claimed.
+
+
+## 2027-01-01 — prevent long adjacent and related article titles overflowing cards
+- The article-detail responsive audit traced previous/next navigation and related-story cards to their actual template classes. Both title elements sit inside `min-width:0` grid/flex items, but long unbroken titles (for example long ticker-like strings or URLs) can still paint beyond their card because min-width alone does not create line-break opportunities.
+- Added `overflow-wrap:anywhere` to adjacent-story strong titles and related-card headings. This is deliberately scoped to those title surfaces; it does not change normal word wrapping or global article body typography.
+- Extended the existing content presentation contract to read the article-enhancement stylesheet and assert both title selectors carry the overflow protection.
+- Full CI and installer rebuild required; live Joomla 6.1.2 browser checks remain outstanding.
