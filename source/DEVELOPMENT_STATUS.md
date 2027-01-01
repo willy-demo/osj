@@ -217,3 +217,7 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Modified-date comparison now compares against the publication date actually displayed, preventing duplicate or misleading update labels.
 - Added regression assertions that reject any independent `$createdDate` display source and bind the visible date formatter to `$publishedDate`.
 - Verification boundary: source/CI validation only; no live Joomla 6.1.2 browser rendering is claimed.
+
+
+## 2027-01-01 — date regression test follow-up
+- CI run `53095067426` identified PHP interpolation in one newly added contract assertion. Corrected the test string and recorded the failure transparently; rerun pending.

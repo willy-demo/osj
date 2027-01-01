@@ -1034,3 +1034,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Modified-date comparison now compares against the publication date actually displayed, preventing duplicate or misleading update labels.
 - Added regression assertions that reject any independent `$createdDate` display source and bind the visible date formatter to `$publishedDate`.
 - Verification boundary: source/CI validation only; no live Joomla 6.1.2 browser rendering is claimed.
+
+
+## 2027-01-01 — publication-date regression test harness correction
+- CI run `53095067426` caught a PHP string-interpolation defect in the newly added source-contract assertion; the production article override passed syntax validation, but the assertion interpolated variables in the test scope.
+- Corrected the assertion to use a single-quoted PHP search string with escaped inner quotes. Production date behavior is unchanged.
+- The previous CI run failed at `test_article_override_contract.php`; full validation must pass before this fix is considered complete.
