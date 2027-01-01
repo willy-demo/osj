@@ -147,7 +147,8 @@ namespace {
     $assert(strpos($db->executions[0]['sql'], '`c`.`published` = 1') !== false, 'category resolver excludes unpublished categories');
     $assert(strpos($db->executions[0]['sql'], "`c`.`extension` = 'com_content'") !== false, 'category resolver is restricted to com_content');
     $assert(strpos($db->executions[0]['sql'], '`c`.`access` IN (1,2)') !== false, 'category resolver enforces authorised view levels');
-    $assert(strpos($db->executions[0]['sql'], "`base_category`.`language` IN ('en-GB', '*')") !== false, 'association anchor is restricted to the canonical English taxonomy');
+    $assert(strpos($db->executions[0]['sql'], "`canonical_anchor`.`language` IN ('en-GB', '*')") !== false, 'association anchor is restricted to canonical English or wildcard taxonomy');
+    $assert(strpos($db->executions[0]['sql'], "ORDER BY CASE WHEN `canonical_anchor`.`language` = 'en-GB' THEN 0 ELSE 1 END, `canonical_anchor`.`id` ASC LIMIT 1") !== false, 'duplicate canonical aliases resolve deterministically to one anchor');
     $assert(strpos($db->executions[0]['sql'], 'CASE WHEN') !== false, 'category resolver prefers exact language before wildcard fallback');
     $assert(OurSpaceHomepageContent::categoryAssociationFilter($db, '../bad') === '1 = 0', 'invalid canonical category alias fails closed');
     $assert(strpos($db->executions[1]['sql'], "'en-GB'") !== false && strpos($db->executions[1]['sql'], "'*'") !== false, 'article query filters current and all-language content');
