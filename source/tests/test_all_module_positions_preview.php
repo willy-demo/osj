@@ -47,11 +47,16 @@ $requiredPreviewContracts = [
     "if ($"."this->countModules('bottom-a or bottom-b') || $"."previewPositions)",
     "if ($"."this->countModules('footer') || $"."previewPositions)",
     "if ($"."this->countModules('debug') || $"."previewPositions)",
-    "if ($"."this->countModules('breadcrumbs') || $"."previewPositions)",
+    "if ($"."previewPositions) : ?><div class=\"os-breadcrumbs\"><jdoc:include type=\"modules\" name=\"breadcrumbs\" style=\"ourspace\" /></div><?php endif; ?>",
     '<?php if ($renderHomepage) : ?>',
     '$showHomePrimary = $hasHomePrimary || $previewPositions;',
     '$showHomeSecondary = $hasHomeSecondary || $previewPositions;',
 ];
+if (str_contains($index, "countModules('breadcrumbs')")) {
+    fwrite(STDERR, "Breadcrumb modules must not render on normal pages; keep the position preview-only.\\n");
+    exit(1);
+}
+
 foreach ($requiredPreviewContracts as $token) {
     if (!str_contains($index, $token)) {
         fwrite(STDERR, "Missing all-position preview contract: {$token}\n");

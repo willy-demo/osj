@@ -144,7 +144,7 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
 <div class="os-page-layout">
   <?php if ($hasLeft) : ?><aside class="os-sidebar os-sidebar--left"><jdoc:include type="modules" name="sidebar-left" style="ourspace" /></aside><?php endif; ?>
   <main id="os-main" class="os-main" tabindex="-1">
-    <?php if ($this->countModules('breadcrumbs') || $previewPositions) : ?><div class="os-breadcrumbs"><jdoc:include type="modules" name="breadcrumbs" style="ourspace" /></div><?php endif; ?>
+    <?php if ($previewPositions) : ?><div class="os-breadcrumbs"><jdoc:include type="modules" name="breadcrumbs" style="ourspace" /></div><?php endif; ?>
     <jdoc:include type="message" />
     <jdoc:include type="component" />
   </main>

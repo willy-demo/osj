@@ -1257,3 +1257,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Updated the homepage asset gate to use the same `$isHome || $previewPositions` condition as the homepage render gate. This keeps the stylesheet page-specific on normal requests while ensuring homepage modules rendered in template-position preview receive their card/layout styling.
 - Updated the existing asset-loading regression contract to require the preview-aware condition and continue rejecting unconditional homepage CSS loading. No new test file was added.
 - Verification boundary: pending full CI and installer publication; Joomla 6.1.2 live `tp=1` preview still requires confirmation after installing the CI-generated package.
+
+
+## 2027-01-01 — keep breadcrumbs position preview-only
+- Auditing the 23-position preview against the site's presentation requirement found that the `breadcrumbs` module was still rendered on normal requests whenever a module was published there. That contradicted the approved page design: no breadcrumb/category path in article or category pages, while retaining the named position for Joomla's `tp=1` template-position preview.
+- Changed the render gate so `breadcrumbs` is emitted only when `tp=1` is active. The manifest declaration and static `jdoc:include` remain intact; normal pages no longer display breadcrumb modules even if one is assigned to that position.
+- Extended the existing all-position preview contract to assert the preview-only gate and reject a normal `countModules('breadcrumbs')` render path. No duplicate test file was introduced.
+- Verification boundary: pending complete CI/package rebuild and publication read-back; actual Joomla 6.1.2 browser verification remains outstanding.

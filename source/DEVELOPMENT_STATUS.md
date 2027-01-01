@@ -379,3 +379,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Found that a later CSS block targeted `.items-leading > .leading:first-child`, so that block never matched the actual Joomla 6 markup. The earlier `.blog-items > .blog-item:first-child` lead-story rules already cover leading items because the core leading container also has `blog-items`.
 - Removed the dead selector block, corrected the presentation contract to assert the actual core class relationship and prevent regression, and documented the verified markup. No component override was added; Joomla native rendering and its article/pagination/access/language behavior remain intact.
 - Validation still required: full CI on this exact source commit, installer rebuild/read-back, then live Joomla 6.1.2 browser verification. Do not claim live acceptance.
+
+
+## 2027-01-01 — keep breadcrumbs position preview-only
+- Auditing the 23-position preview against the site's presentation requirement found that the `breadcrumbs` module was still rendered on normal requests whenever a module was published there. That contradicted the approved page design: no breadcrumb/category path in article or category pages, while retaining the named position for Joomla's `tp=1` template-position preview.
+- Changed the render gate so `breadcrumbs` is emitted only when `tp=1` is active. The manifest declaration and static `jdoc:include` remain intact; normal pages no longer display breadcrumb modules even if one is assigned to that position.
+- Extended the existing all-position preview contract to assert the preview-only gate and reject a normal `countModules('breadcrumbs')` render path. No duplicate test file was introduced.
+- Verification boundary: pending complete CI/package rebuild and publication read-back; actual Joomla 6.1.2 browser verification remains outstanding.
