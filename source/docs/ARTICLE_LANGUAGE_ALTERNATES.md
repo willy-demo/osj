@@ -18,3 +18,8 @@
 ## Runtime boundary
 
 Not yet verified against the site's live Joomla 6.1.2 installation, its real article association records, language menu Itemid routing, multilingual SEF configuration, or rendered response headers/head markup. The native Joomla helper's filtering behavior is based on the Joomla 6.1.x source API; live behavior must still be confirmed on the deployed site.
+
+
+## Navigation language-tag consistency
+
+The adjacent/related navigation helper validates language tags using the same conservative BCP-47 token pattern as the article route adapter. This allows Joomla content language tags with script, variant, or numeric-region subtags (for example `zh-Hans`, `sr-Latn-RS`, `es-419`) to reach the native route adapter unchanged. Malformed tags still fail closed. This is covered by `tests/test_article_navigation.php`; production language records and rendered links still require live-site verification.

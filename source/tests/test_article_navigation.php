@@ -42,6 +42,18 @@ $invalid = OurSpaceArticleNavigation::fetch(new stdClass(), 0, 4, 'en-GB', [1], 
 $assert($invalid === ['related' => [], 'previous' => null, 'next' => null], 'Invalid article identity fails closed without database access');
 $invalidLanguage = OurSpaceArticleNavigation::fetch(new stdClass(), 4, 4, '*', [1], '2026-12-27 12:00:00');
 $assert($invalidLanguage['related'] === [], 'Invalid language tag fails closed');
+foreach (['zh-Hans', 'sr-Latn-RS', 'es-419', 'en-GB'] as $languageTag) {
+    $languageDb = new FakeNavigationDatabase();
+    OurSpaceArticleNavigation::fetch($languageDb, 4, 4, $languageTag, [1], '2026-12-27 12:00:00');
+    $languageConditions = implode(' AND ', $languageDb->queries[0]['query']->wheres);
+    $assert(str_contains($languageConditions, "a.language = '" . $languageTag . "'"), 'BCP-47 language tag is preserved in navigation query: ' . $languageTag);
+    $assert(str_contains($languageConditions, "c.language = '" . $languageTag . "'"), 'BCP-47 language tag is preserved in category query: ' . $languageTag);
+}
+foreach (['en--GB', 'en GB', 'javascript:alert(1)', 'en-GB<script>'] as $malformedLanguage) {
+    $malformedDb = new FakeNavigationDatabase();
+    $malformedResult = OurSpaceArticleNavigation::fetch($malformedDb, 4, 4, $malformedLanguage, [1], '2026-12-27 12:00:00');
+    $assert($malformedDb->queries === [] && $malformedResult['related'] === [], 'Malformed language tag fails closed without database access: ' . $malformedLanguage);
+}
 $invalidLevels = OurSpaceArticleNavigation::fetch(new stdClass(), 4, 4, 'en-GB', [0, -1], '2026-12-27 12:00:00');
 $assert($invalidLevels['related'] === [], 'No authorised view levels fails closed');
 

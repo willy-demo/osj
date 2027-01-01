@@ -422,3 +422,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Current source snapshot: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`, 167,764 bytes. SHA-256 sidecar value: `ccfe7636e14f128bb349311f58b3e6a541cd83c4c8bfac58eb61a0178c138e28` (sidecar read back; archive not independently re-hashed).
 - The Joomla 6.1.2 native category pagination/language routing source audit found no reason to override Joomla's category or pagination implementation. Live URL and content-filter verification remains outstanding.
 - No live Joomla 6.1.2 installation, production database, browser, visual, assistive-technology, or deployment acceptance is claimed.
+
+
+## 2027-01-01 — article navigation language-tag correction
+- Corrected a mismatch between article route validation and adjacent/related article lookup: navigation now accepts the same valid BCP-47-style Joomla language tags as the route adapter, rather than only `xx-YY` tags.
+- Regression coverage includes script tags, multi-subtag tags, numeric region tags, normal Joomla tags, and malformed inputs. The helper preserves the supplied tag in both article and category SQL language predicates.
+- Runtime verification against the deployed Joomla 6.1.2 language configuration and actual multilingual article records remains outstanding.

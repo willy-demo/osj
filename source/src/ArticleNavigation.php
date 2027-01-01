@@ -20,7 +20,7 @@ final class OurSpaceArticleNavigation
     public static function fetch($db, int $articleId, int $categoryId, string $language, array $viewLevels, string $now, int $relatedLimit = 3, array $tagIds = []): array
     {
         $levels = array_values(array_unique(array_filter(array_map('intval', $viewLevels), static fn($v) => $v > 0)));
-        if ($articleId < 1 || $categoryId < 1 || !$levels || !preg_match('/^[a-z]{2}-[A-Z]{2}$/', $language)) {
+        if ($articleId < 1 || $categoryId < 1 || !$levels || !preg_match('/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i', $language)) {
             return ['related' => [], 'previous' => null, 'next' => null];
         }
         // Use Joomla's Date implementation for the one shared UTC SQL clock.
