@@ -1,3 +1,12 @@
+## 2027-01-02 — A站源码与模板安装清单复核（仅审计，无线上改动）
+- 目标范围：A站 `space.xo.je` / `willy-demo/osj` 的当前 `source/` 树；未读取或修改 B 站文件。
+- 重新读取 `source/templateDetails.xml`：当前源码明确为 `<inheritable>1</inheritable>` 与 `<parent>cassiopeia</parent>`，不是 `inheritable=0`。同时 `tests/validate.py` 已对这两个值设置硬性断言；因此当前 GitHub 源码中的该项是正确的。线上服务器是否已安装该最新包，不能由仓库状态推断。
+- 核对 23 个 manifest positions 与 `index.php` 静态 `jdoc:include`；`tests/test_all_module_positions_preview.php` 对 23 个位置、`tp=1` 空位置预览、配对位置及 breadcrumbs 预览边界有显式回归检查。
+- 核对 `index.php`：`tp=1` 会强制打开预览路径，不触发常规首页数据抓取；七个首页区域均有静态模块渲染点；`home-01/home-02` 单区显示使用自适应状态类；breadcrumbs 只在预览模式渲染。
+- 读取 GitHub Actions：移动端分类列表修复测试提交 `c92a24d3c2f3593414e857eee92c10612aac2396` 的 run `53165412335` 已完成且 conclusion=success。随后发布提交 `3fe1b636763905299783f51fc3d8d926abb23fae` 更新了 batch42 归档与 checksum sidecar。
+- 本次只完成源码审计和日志补记，没有生产代码变更、没有部署、没有声称 Joomla 6.1.2 实机/浏览器验收。
+- 下一轮 A站开发继续做 Joomla 6.1.2 原生文章/分类/分页/语言切换 DOM 假设与响应式 CSS 的交叉审查；所有实际代码修复必须配套回归测试、完整 CI、安装包重建和 read-back。
+
 ## Current source-of-truth correction (2026-12-29, batch17)
 - batch17 continues from the locally verified batch16 source tree; batch16 upstream archive SHA-256 was `d7ceb31d68e11daa9c6163960e85878c8f5a66b9fca4b98fe9e9721bb642eb21`.
 - Current batch17 working tree: `/mnt/data/ourspace_batch17_work/ourspace_work/`.
