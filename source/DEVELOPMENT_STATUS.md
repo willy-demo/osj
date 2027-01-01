@@ -227,3 +227,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Corrected a PHP interpolation defect in `test_article_override_contract.php`: the visible-date formatter assertion now searches for the literal `$publishedDate` token rather than interpolating it in the test process.
 - Production article markup is unchanged in this change. CI must pass before this test correction is considered verified.
 - Live Joomla 6.1.2 runtime and browser rendering remain unverified.
+
+
+## 2027-01-01 — correct article date renderer contract
+- CI run `53096179197` failed at the newly added visible-date assertion. The test searched for a call shape that does not exist in the production override: the actual Joomla call includes `Text::_('DATE_FORMAT_LC3')` as its format argument. This was a test expectation defect, not evidence that the production renderer had regressed.
+- Replaced the assertion with the exact production call shape: `HTMLHelper::_('date', $publishedDate, Text::_('DATE_FORMAT_LC3'))`. The assertion now binds the visible publication date to the shared validated `$publishedDate` value and Joomla's localized format key.
+- The complete suite must pass before this correction is marked verified. No live Joomla 6.1.2/browser validation is claimed.

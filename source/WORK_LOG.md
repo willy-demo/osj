@@ -1046,3 +1046,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - The article override contract test contained a double-quoted PHP search string with `$publishedDate`, causing PHP variable interpolation inside the test itself. This could make the assertion search for a different string (and emit an undefined-variable notice) rather than verify the production template expression.
 - Replaced it with a single-quoted literal search string so the exact `$publishedDate` token is tested. This is a test-harness correction; it does not change the production article date renderer.
 - CI verification pending. No live Joomla runtime/browser validation is claimed.
+
+
+## 2027-01-01 — correct article date renderer contract
+- CI run `53096179197` failed at the newly added visible-date assertion. The test searched for a call shape that does not exist in the production override: the actual Joomla call includes `Text::_('DATE_FORMAT_LC3')` as its format argument. This was a test expectation defect, not evidence that the production renderer had regressed.
+- Replaced the assertion with the exact production call shape: `HTMLHelper::_('date', $publishedDate, Text::_('DATE_FORMAT_LC3'))`. The assertion now binds the visible publication date to the shared validated `$publishedDate` value and Joomla's localized format key.
+- The complete suite must pass before this correction is marked verified. No live Joomla 6.1.2/browser validation is claimed.

@@ -29,7 +29,7 @@ $assert(strpos($layout, 'use Joomla\\CMS\\HTML\\HTMLHelper;') !== false, 'Articl
 $assert(substr_count($layout, "HTMLHelper::_('date', ") === 2, 'Published and modified visible dates both use Joomla date formatting');
 $assert(strpos($layout, '$publishedDate = OurSpaceArticlePresentation::safeDateTime($item->publish_up ?? \'\')') !== false, 'Visible article publication date uses the same publish_up source as published metadata, with created fallback');
 $assert(strpos($layout, '$createdDate') === false, 'Visible article date does not independently read the legacy created field');
-$assert(strpos($layout, 'HTMLHelper::\'date\', $publishedDate') !== false, 'Visible publication date text is formatted from the shared published value');
+$assert(strpos($layout, "HTMLHelper::_('date', \$publishedDate, Text::_('DATE_FORMAT_LC3'))") !== false, 'Visible publication date text is formatted from the shared published value using Joomla localized date format');
 $assert(strpos($layout, 'Factory::getDate($createdDate)') === false && strpos($layout, 'Factory::getDate($modifiedDate)') === false, 'Article visible dates do not use a separate direct formatter');
 $assert(strpos($layout, 'article:published_time') !== false && strpos($layout, 'article:modified_time') !== false, 'Published and modified metadata are emitted');
 $assert(strpos($layout, 'og:title') !== false && strpos($layout, 'twitter:card') !== false, 'Open Graph and Twitter metadata are emitted');
