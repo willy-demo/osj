@@ -1264,3 +1264,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Changed the render gate so `breadcrumbs` is emitted only when `tp=1` is active. The manifest declaration and static `jdoc:include` remain intact; normal pages no longer display breadcrumb modules even if one is assigned to that position.
 - Extended the existing all-position preview contract to assert the preview-only gate and reject a normal `countModules('breadcrumbs')` render path. No duplicate test file was introduced.
 - Verification boundary: pending complete CI/package rebuild and publication read-back; actual Joomla 6.1.2 browser verification remains outstanding.
+
+
+## 2027-01-01 — second-pass audit of all 23 Joomla module-position preview paths
+- Reconciled the complete `templateDetails.xml` position list against every static `jdoc:include` in `index.php`, then traced the preview gate through the shared regions, paired regions, sidebars, breadcrumbs, and the seven homepage slots.
+- Confirmed the `tp=1` branch is isolated from normal homepage data retrieval; the homepage stylesheet is loaded for preview mode; `home-01`/`home-02` retain adaptive single-column classes on normal requests; and breadcrumbs are emitted only in preview mode.
+- The cross-path review found one regression-test blind spot: the test checked the `$hasHero` preview flag but did not assert that the flag actually gates the Hero wrapper. Added that explicit assertion and made the test success message describe the actual contract.
+- No additional production-code change was justified by this pass. CI/package verification is pending for the test-only change; live Joomla 6.1.2 `tp=1` visibility still requires browser confirmation on the installed site.

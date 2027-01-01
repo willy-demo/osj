@@ -47,6 +47,7 @@ $requiredPreviewContracts = [
     "if ($"."this->countModules('bottom-a or bottom-b') || $"."previewPositions)",
     "if ($"."this->countModules('footer') || $"."previewPositions)",
     "if ($"."this->countModules('debug') || $"."previewPositions)",
+    '<?php if ($hasHero) : ?><section class="os-hero"',
     "if ($"."previewPositions) : ?><div class=\"os-breadcrumbs\"><jdoc:include type=\"modules\" name=\"breadcrumbs\" style=\"ourspace\" /></div><?php endif; ?>",
     '<?php if ($renderHomepage) : ?>',
     '$showHomePrimary = $hasHomePrimary || $previewPositions;',
