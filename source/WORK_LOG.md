@@ -1250,3 +1250,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Found that a later CSS block targeted `.items-leading > .leading:first-child`, so that block never matched the actual Joomla 6 markup. The earlier `.blog-items > .blog-item:first-child` lead-story rules already cover leading items because the core leading container also has `blog-items`.
 - Removed the dead selector block, corrected the presentation contract to assert the actual core class relationship and prevent regression, and documented the verified markup. No component override was added; Joomla native rendering and its article/pagination/access/language behavior remain intact.
 - Validation still required: full CI on this exact source commit, installer rebuild/read-back, then live Joomla 6.1.2 browser verification. Do not claim live acceptance.
+
+
+## 2027-01-01 — load homepage content styles during full module-position preview
+- Audit found that the 23-position `tp=1` preview correctly emitted homepage module slots even when Joomla's active/default menu resolution did not identify the home item, but the homepage-only stylesheet still loaded only when `$isHome` was true.
+- Updated the homepage asset gate to use the same `$isHome || $previewPositions` condition as the homepage render gate. This keeps the stylesheet page-specific on normal requests while ensuring homepage modules rendered in template-position preview receive their card/layout styling.
+- Updated the existing asset-loading regression contract to require the preview-aware condition and continue rejecting unconditional homepage CSS loading. No new test file was added.
+- Verification boundary: pending full CI and installer publication; Joomla 6.1.2 live `tp=1` preview still requires confirmation after installing the CI-generated package.

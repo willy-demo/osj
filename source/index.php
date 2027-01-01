@@ -23,7 +23,7 @@ $wa->getRegistry()->addTemplateRegistryFile('cassiopeia', 0);
 $wa->usePreset('template.cassiopeia.' . ($this->direction === 'rtl' ? 'rtl' : 'ltr'))
     ->useStyle('template.active.language');
 $wa->useStyle('template.ourspace.base')->useStyle('template.ourspace.layout')->useStyle('template.ourspace.content')->useStyle('template.ourspace.responsive');
-if ($isHome) {
+if ($isHome || $previewPositions) {
     $wa->useStyle('template.ourspace.homepage');
 }
 $wa->useScript('template.ourspace.navigation')->useScript('template.ourspace.behavior');
