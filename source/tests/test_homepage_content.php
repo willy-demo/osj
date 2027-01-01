@@ -229,7 +229,10 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $sqlite->exec('CREATE TABLE jos_associations (id INTEGER NOT NULL, context TEXT NOT NULL, key TEXT NOT NULL)');
     $categoryRows = [
         [10, 'markets', 'com_content', 'en-GB', 1, 1],
+        // Duplicate canonical alias in a second group must not leak its translation.
+        [11, 'markets', 'com_content', 'en-GB', 1, 1],
         [20, 'markets-zh', 'com_content', 'zh-CN', 1, 1],
+        [25, 'markets-zh-duplicate-group', 'com_content', 'zh-CN', 1, 1],
         [21, 'markets-hidden', 'com_content', 'zh-CN', 0, 1],
         [22, 'markets-private', 'com_content', 'zh-CN', 1, 5],
         [23, 'markets-wrong-extension', 'com_weblinks', 'zh-CN', 1, 1],
@@ -243,6 +246,8 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $associationRows = [
         [10, 'com_categories.item', 'markets-group'],
         [20, 'com_categories.item', 'markets-group'],
+        [11, 'com_categories.item', 'duplicate-markets-group'],
+        [25, 'com_categories.item', 'duplicate-markets-group'],
         [21, 'com_categories.item', 'markets-group'],
         [22, 'com_categories.item', 'markets-group'],
         [23, 'com_categories.item', 'markets-group'],
@@ -259,7 +264,7 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     OurSpaceHomepageContent::resolveCategoryId($resolverDb, 'markets', 'zh-CN', [1]);
     $resolverSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $resolverDb->activeSql);
     $resolvedIds = $sqlite->query($resolverSql)->fetchAll(PDO::FETCH_COLUMN);
-    $assert(array_map('intval', $resolvedIds) === [20], 'real SQL resolves only the published, accessible zh-CN category in the Joomla association group');
+    $assert(array_map('intval', $resolvedIds) === [20], 'real SQL selects one deterministic canonical anchor and does not merge duplicate-alias association groups');
 
     $englishDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($englishDb, 'markets', 'en-GB', [1]);

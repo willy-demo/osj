@@ -200,6 +200,17 @@ final class OurSpaceHomepageContent
             // Restrict the association anchor so a coincidentally identical
             // alias in another language cannot pull in an unrelated group.
             . ' AND ' . $db->quoteName('base_category.language') . ' IN (' . $db->quote('en-GB') . ', ' . $db->quote('*') . ')'
+            // Duplicate canonical aliases must not merge unrelated association
+            // groups. Select one stable anchor: prefer en-GB, then wildcard,
+            // and finally the lowest category ID within that language tier.
+            . ' AND ' . $db->quoteName('base_category.id') . ' = ('
+            . 'SELECT ' . $db->quoteName('canonical_anchor.id')
+            . ' FROM ' . $db->quoteName('#__categories', 'canonical_anchor')
+            . ' WHERE ' . $db->quoteName('canonical_anchor.alias') . ' = ' . $alias
+            . ' AND ' . $db->quoteName('canonical_anchor.extension') . ' = ' . $db->quote('com_content')
+            . ' AND ' . $db->quoteName('canonical_anchor.language') . ' IN (' . $db->quote('en-GB') . ', ' . $db->quote('*') . ')'
+            . ' ORDER BY CASE WHEN ' . $db->quoteName('canonical_anchor.language') . ' = ' . $db->quote('en-GB')
+            . ' THEN 0 ELSE 1 END, ' . $db->quoteName('canonical_anchor.id') . ' ASC LIMIT 1)'
             . ')))';
     }
 
