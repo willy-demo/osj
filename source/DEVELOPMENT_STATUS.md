@@ -351,3 +351,11 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 ## 2027-01-01 — preview boundary test alignment
 - Updated the legacy homepage-only preview test to recognize the preview-aware top-a/top-b boundary introduced when all 23 module positions were made visible in tp=1 mode.
 - The all-position preview test and homepage data-loading contract both passed in the preceding run; the remaining failure was only the stale boundary token. Full rerun pending.
+
+
+## 2027-01-01 — article hero image metadata/source alignment
+- Fixed an article-detail media-selection defect: the renderer previously chose full-text image before intro image, but if the full-text path failed local-media validation it did not fall back to a valid intro image.
+- The previous renderer also selected alt text and caption independently of the image actually chosen (and always used the full-text caption), which could attach incorrect accessibility text or caption to an intro image.
+- The renderer now tries full-text then intro image, validates each candidate through the shared safeMediaPath boundary, and selects alt text/caption from the same winning image source. Empty alt text falls back to the article title; caption is emitted only when non-empty.
+- Added four article-template integration assertions covering fallback ordering, source-matched alt text, source-matched caption, and conditional caption rendering.
+- CI validation and installer refresh are pending. This source-level correction is not a claim of live Joomla 6.1.2/browser verification.

@@ -1223,3 +1223,11 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - The next full CI run passed the new 23-position test and the updated homepage data-loading contract, then caught a second stale test boundary that still searched for the old top-a/top-b condition.
 - Updated the existing seven-home-slot test boundary to stop at the new preview-aware top-a/top-b wrapper. No production code change was required for this test-only correction.
 - Run the complete suite again before packaging.
+
+
+## 2027-01-01 — article hero image metadata/source alignment
+- Fixed an article-detail media-selection defect: the renderer previously chose full-text image before intro image, but if the full-text path failed local-media validation it did not fall back to a valid intro image.
+- The previous renderer also selected alt text and caption independently of the image actually chosen (and always used the full-text caption), which could attach incorrect accessibility text or caption to an intro image.
+- The renderer now tries full-text then intro image, validates each candidate through the shared safeMediaPath boundary, and selects alt text/caption from the same winning image source. Empty alt text falls back to the article title; caption is emitted only when non-empty.
+- Added four article-template integration assertions covering fallback ordering, source-matched alt text, source-matched caption, and conditional caption rendering.
+- CI validation and installer refresh are pending. This source-level correction is not a claim of live Joomla 6.1.2/browser verification.

@@ -247,3 +247,11 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 ## tp=1 preview test follow-up
 - CI run after the getInt assertion correction passed the new 23-position test and homepage data-loading test, then stopped on an old boundary search in test_homepage_position_preview.php.
 - Updated that boundary to the preview-aware top-a/top-b wrapper. This is a test-only alignment; re-run full CI and package generation.
+
+
+## 2027-01-01 — article hero image metadata/source alignment
+- Fixed an article-detail media-selection defect: the renderer previously chose full-text image before intro image, but if the full-text path failed local-media validation it did not fall back to a valid intro image.
+- The previous renderer also selected alt text and caption independently of the image actually chosen (and always used the full-text caption), which could attach incorrect accessibility text or caption to an intro image.
+- The renderer now tries full-text then intro image, validates each candidate through the shared safeMediaPath boundary, and selects alt text/caption from the same winning image source. Empty alt text falls back to the article title; caption is emitted only when non-empty.
+- Added four article-template integration assertions covering fallback ordering, source-matched alt text, source-matched caption, and conditional caption rendering.
+- CI validation and installer refresh are pending. This source-level correction is not a claim of live Joomla 6.1.2/browser verification.

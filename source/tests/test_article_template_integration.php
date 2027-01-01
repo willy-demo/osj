@@ -57,4 +57,8 @@ $assert(strpos($layout, 'OurSpaceArticlePresentation::excerpt') !== false, 'Rela
 $assert(substr_count($layout, 'OurSpaceArticlePresentation::safeMediaPath') === 2, 'Hero and related-card images share the hardened local media-path validator');
 $assert(strpos(file_get_contents($root . '/src/ArticlePresentation.php'), 'public static function safeMediaPath') !== false, 'Media path validation is centralized in the presentation helper');
 $assert(strpos($articleCss, '.os-article__related-image') !== false, 'Related card imagery has a defined responsive aspect ratio');
+$assert(strpos($layout, "foreach (['fulltext', 'intro'] as $imageType)") !== false, 'Hero image selection falls back from full-text to intro image when the first candidate is invalid');
+$assert(strpos($layout, "$images->{'image_' . $imageType . '_alt'}") !== false, 'Hero image alt text is selected from the same source as the chosen image');
+$assert(strpos($layout, "$images->{'image_' . $imageType . '_caption'}") !== false, 'Hero image caption is selected from the same source as the chosen image');
+$assert(strpos($layout, '$imageCaption !== \'\'') !== false, 'Hero image caption is rendered only when the selected image has a caption');
 echo "Article override contract: {$checks} assertions passed.\n";

@@ -129,13 +129,27 @@ if ($categoryTitle !== '') {
 
 $image = '';
 $imageAlt = $title;
+$imageCaption = '';
 $images = json_decode((string) ($item->images ?? '{}'));
 if (is_object($images)) {
-    $candidate = OurSpaceArticlePresentation::safeMediaPath((string) (($images->image_fulltext ?? '') ?: ($images->image_intro ?? '')));
-    if ($candidate !== '') {
+    // Select the first valid local image and keep its alt/caption metadata paired
+    // with that same source. An invalid full-text path must not suppress a valid
+    // intro image fallback.
+    foreach (['fulltext', 'intro'] as $imageType) {
+        $candidate = OurSpaceArticlePresentation::safeMediaPath((string) ($images->{'image_' . $imageType} ?? ''));
+        if ($candidate === '') {
+            continue;
+        }
+
         $image = Uri::root() . $candidate;
+        $imageAlt = trim((string) ($images->{'image_' . $imageType . '_alt'} ?? ''));
+        $imageCaption = trim((string) ($images->{'image_' . $imageType . '_caption'} ?? ''));
+        break;
     }
-    $imageAlt = (string) (($images->image_fulltext_alt ?? '') ?: (($images->image_intro_alt ?? '') ?: $title));
+
+    if ($imageAlt === '') {
+        $imageAlt = $title;
+    }
 }
 if ($image !== '') {
     $document->setMetaData('og:image', $image, 'property');
@@ -206,7 +220,7 @@ $articleRoute = static function ($row) use ($getArticleRoute): string {
 
   <?php if ($events && !empty($events->beforeDisplayContent)) : ?><div class="os-article__plugin"><?php echo $events->beforeDisplayContent; ?></div><?php endif; ?>
 
-  <?php if ($image !== '') : ?><figure class="os-article__hero-image"><img src="<?php echo htmlspecialchars($image, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($imageAlt, ENT_QUOTES, 'UTF-8'); ?>" loading="eager"><?php if (!empty($images->image_fulltext_caption)) : ?><figcaption><?php echo htmlspecialchars((string) $images->image_fulltext_caption, ENT_QUOTES, 'UTF-8'); ?></figcaption><?php endif; ?></figure><?php endif; ?>
+  <?php if ($image !== '') : ?><figure class="os-article__hero-image"><img src="<?php echo htmlspecialchars($image, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($imageAlt, ENT_QUOTES, 'UTF-8'); ?>" loading="eager"><?php if ($imageCaption !== '') : ?><figcaption><?php echo htmlspecialchars($imageCaption, ENT_QUOTES, 'UTF-8'); ?></figcaption><?php endif; ?></figure><?php endif; ?>
 
   <div class="os-article__toolbar">
     <div class="os-article__share"><span><?php echo Text::_('TPL_OURSPACE_ARTICLE_SHARE'); ?></span>
