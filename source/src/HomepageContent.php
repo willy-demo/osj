@@ -250,11 +250,17 @@ final class OurSpaceHomepageContent
         }
         $image = self::safeMediaPath((string) ($images['image_intro'] ?? ''));
 
-        $text = trim(strip_tags((string) ($row['introtext'] ?? '')));
-        if ($text === '') {
-            $text = trim(strip_tags((string) ($row['fulltext'] ?? '')));
+        $sourceText = trim((string) ($row['introtext'] ?? ''));
+        if ($sourceText === '') {
+            $sourceText = (string) ($row['fulltext'] ?? '');
         }
-        $text = preg_replace('/\s+/u', ' ', $text) ?? $text;
+        // Strip non-visible executable/embedded content before converting the
+        // article body to a plain-text card excerpt. strip_tags() alone leaves
+        // script/style text behind and can expose it in the homepage summary.
+        $withoutHidden = preg_replace('~<(script|style|noscript|template)\\b[^>]*>.*?</\\1>~isu', ' ', $sourceText);
+        $plainText = strip_tags(is_string($withoutHidden) ? $withoutHidden : $sourceText);
+        $text = html_entity_decode($plainText, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim((string) preg_replace('/\\s+/u', ' ', $text));
         if (function_exists('mb_strlen') && mb_strlen($text, 'UTF-8') > 190) {
             $text = mb_substr($text, 0, 187, 'UTF-8') . '…';
         } elseif (strlen($text) > 380) {

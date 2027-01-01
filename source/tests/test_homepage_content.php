@@ -90,6 +90,8 @@ namespace {
     $assert(is_array($valid), 'valid article row normalises');
     $assert($valid['id'] === 19 && $valid['catid'] === 4, 'numeric identifiers are cast');
     $assert($valid['introtext'] === 'Short market summary.', 'summary is reduced to plain text');
+    $hiddenMarkupArticle = OurSpaceHomepageContent::normaliseArticle(['id'=>34,'catid'=>4,'title'=>'Clean excerpt','alias'=>'clean-excerpt','introtext'=>'<p>Rates &amp; credit</p><script>secretToken()</script><style>.private{display:none}</style><noscript>fallback tracker</noscript>']);
+    $assert($hiddenMarkupArticle['introtext'] === 'Rates & credit', 'homepage excerpt decodes entities and excludes script/style/noscript content');
     $assert($valid['image'] === 'images/markets/chart.jpg', 'safe relative image path is retained');
     $assert($valid['image_alt'] === 'Market chart', 'image alternative text is retained');
     $assert($valid['category_id'] === 4, 'category id is available to category link renderer');
