@@ -281,7 +281,7 @@ for position_number in range(1, 8):
         errors.append(f'Homepage position preview requires a static jdoc include for {position}')
 if 'name="<?php echo $position; ?>"' in index:
     errors.append('Homepage positions must not use a dynamic jdoc name; Joomla preview cannot discover it reliably')
-if "$previewPositions = $app->input->getBool('tp');" not in index:
+if "$previewPositions = $app->input->getInt('tp', 0) === 1;" not in index:
     errors.append('Homepage module positions must detect Joomla tp=1 preview mode')
 if '$renderHomepage = $isHome || $previewPositions;' not in index or '<?php if ($renderHomepage) :' not in index:
     errors.append('All seven homepage positions must render during tp=1 preview even when active-menu detection does not identify the home item')
@@ -307,8 +307,8 @@ if len(re.findall(r'<jdoc:include\s+type="modules"\s+name="menu"', index)) != 1:
 module_renders = re.findall(r'<jdoc:include\s+type="modules"\s+name="([^"]+)"', index)
 for position in expected:
     if position == 'breadcrumbs':
-        if position in module_renders:
-            errors.append('Breadcrumbs position is declared but must not be rendered')
+        if module_renders.count(position) != 1:
+            errors.append(f'Breadcrumbs position must have exactly one render point; found {module_renders.count(position)}')
         continue
     if position.startswith('home-'):
         if module_renders.count(position) < 1:
