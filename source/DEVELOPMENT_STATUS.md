@@ -252,3 +252,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Scoped `.os-home-feature .moduletable` to `min-width:0;max-width:100%` so Joomla's actual module chrome wrappers cannot impose intrinsic minimum widths or exceed their assigned homepage feature column.
 - Added an aggregate-validator regression assertion. CI result and published package status are recorded after the workflow completes.
 - This is a source/CSS contract correction; it does not claim live browser or Joomla 6.1.2 visual verification.
+
+
+## 2027-01-01 — paired-region module intrinsic-width containment
+- Extended the existing intrinsic-width audit from the homepage feature grid to the two paired module regions (`top-a/top-b` and `bottom-a/bottom-b`). The outer grid items already used `min-width:0`, but Joomla's rendered `.moduletable` wrappers inside them did not have an explicit width cap.
+- Added a narrowly scoped `.os-paired-region .moduletable` rule with `min-width:0;max-width:100%`. This prevents long unbreakable content, wide tables, or fixed-width embeds inside a paired module from forcing the two-column region beyond its container. The rule does not affect unrelated module positions.
+- Extended the existing aggregate validator rather than creating a duplicate test file; the assertion binds the new CSS rule to both paired regions through their shared wrapper class.
+- CI and package publication are pending. This is source-level CSS contract verification, not a live Joomla/browser layout test.

@@ -1103,3 +1103,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added a scoped rule for `.os-home-feature .moduletable` with `min-width:0` and `max-width:100%`. This prevents a wide module wrapper (for example, a module containing a long unbreakable child or fixed-width embed) from forcing the 70:30/65:35/75:25 feature grid wider than its available column.
 - Added an aggregate-validator assertion for the wrapper constraint. No generic global module rule was introduced, so unrelated Joomla module regions retain their existing sizing behavior.
 - Validation must pass in CI before this change is treated as complete. Browser/device layout and live Joomla module rendering remain unverified.
+
+
+## 2027-01-01 — paired-region module intrinsic-width containment
+- Extended the existing intrinsic-width audit from the homepage feature grid to the two paired module regions (`top-a/top-b` and `bottom-a/bottom-b`). The outer grid items already used `min-width:0`, but Joomla's rendered `.moduletable` wrappers inside them did not have an explicit width cap.
+- Added a narrowly scoped `.os-paired-region .moduletable` rule with `min-width:0;max-width:100%`. This prevents long unbreakable content, wide tables, or fixed-width embeds inside a paired module from forcing the two-column region beyond its container. The rule does not affect unrelated module positions.
+- Extended the existing aggregate validator rather than creating a duplicate test file; the assertion binds the new CSS rule to both paired regions through their shared wrapper class.
+- CI and package publication are pending. This is source-level CSS contract verification, not a live Joomla/browser layout test.

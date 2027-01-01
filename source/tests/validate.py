@@ -348,6 +348,8 @@ if '.os-home-feature .os-home-content{padding-inline:0}' not in homepage_css:
     errors.append('home-01/home-02 must not double the horizontal gutter inside the padded feature wrapper')
 if '.os-home-feature .moduletable{min-width:0;max-width:100%}' not in layout:
     errors.append('home-01/home-02 module chrome must not impose intrinsic minimum widths or exceed its feature grid column')
+if '.os-paired-region .moduletable{min-width:0;max-width:100%}' not in layout:
+    errors.append('top-a/top-b and bottom-a/bottom-b module chrome must not impose intrinsic widths or exceed their paired grid columns')
 layout_css = (ROOT / 'media/css/layout.css').read_text()
 if '.os-hero{position:relative;min-height:max(66vh,420px)' not in layout_css or '.os-hero>.moduletable>img,.os-hero .os-hero__image{display:block;width:100%;height:max(66vh,420px)' not in layout_css:
     errors.append('Desktop hero container and explicitly designated hero image must share a 420px/66vh minimum height')

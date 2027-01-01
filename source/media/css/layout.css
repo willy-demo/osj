@@ -12,3 +12,6 @@
 
 /* Grid children must not impose intrinsic widths on the home feature columns. */
 .os-home-feature .moduletable{min-width:0;max-width:100%}
+
+/* Paired module regions must constrain Joomla's rendered module chrome as well as the outer grid item. */
+.os-paired-region .moduletable{min-width:0;max-width:100%}
