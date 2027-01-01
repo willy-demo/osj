@@ -1,4 +1,11 @@
-# Our Space — current handoff (batch46; CI passed)
+# Our Space — current handoff (installer batch42; CI passed 2027-01-01)
+
+## Current verified checkpoint — installer batch42 (2027-01-01)
+- Latest source correction: `7918df8f560fd88178da4e457b92d4d553cee63a`; complete CI run `53134451068` passed. Publication commit: `938c9003d5a4f12fd0aaad2ba5ee6912fb3710cd`.
+- Installer: `releases/tpl_ourspace_0.2.6_batch42.zip` (47,632 bytes), SHA-256 sidecar `491dcba2760c41754b948d42817fc30c51d60e1c2c1554620c807ca15f7af09a`.
+- Source snapshot: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz` (167,764 bytes), SHA-256 sidecar `ccfe7636e14f128bb349311f58b3e6a541cd83c4c8bfac58eb61a0178c138e28`.
+- Sidecar values were read back from GitHub; binary archive bytes were not independently downloaded and re-hashed. Live Joomla 6.1.2 installation, database, browser, and production acceptance remain unverified.
+
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.

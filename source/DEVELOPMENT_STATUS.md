@@ -1,7 +1,7 @@
-# Our Space — audited development status (2027-01-01, batch46; CI passed)
+# Our Space — audited development status (2027-01-01, installer batch42; CI passed)
 
 ## Authoritative source
-- Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
+- Current cumulative source of truth: repository `source/` directory; CI-generated batch42 source archive is published under `releases/`.
 - Parent: local batch26 source snapshot; archive SHA-256 `a1e846070f579f992ca560ff4c1a2c650a8ef71e71c7414baaf3d3954d8f1426`. batch26 is the verified immediate parent, but its Library upload was throttled.
 - Template/Web Asset Manager version: `0.2.6`.
 
