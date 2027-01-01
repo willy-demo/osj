@@ -1186,3 +1186,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 ## CI test-contract correction — homepage preview position assertions
 - Corrected PHP test string escaping and aligned the aggregate validator with preview-only fallback jdoc includes. Each home position must have at least one static jdoc render point; all other rendered positions retain the exact-one assertion.
 - The production template implementation is unchanged in this test-only correction. Re-run full CI before publishing the refreshed installer.
+
+
+## 2027-01-01 — homepage position preview root-cause correction
+- Production report: after installing the prior preview patch, Joomla `?tp=1` still did not show the seven `home-01`–`home-07` positions.
+- Root cause: all seven home-position render points were nested inside the strict `$isHome` menu-ID comparison. A template-manager preview can force this template while active/default menu detection does not satisfy that comparison, making preview-only branches unreachable.
+- Added `$renderHomepage = $isHome || $previewPositions`; preview mode now renders all seven slots independently of active-menu detection, while ordinary requests remain home-only. The home-01/home-02 preview flags no longer redundantly require `$isHome`.
+- Added dedicated regression coverage and aggregate-validator checks. CI and release publication are pending; production behavior remains unverified until the updated package is installed and checked on space.xo.je.

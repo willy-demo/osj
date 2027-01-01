@@ -323,3 +323,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 
 ## CI test-contract correction — homepage preview positions
 - Corrected PHP quote escaping and aggregate jdoc occurrence checks for the preview-only fallback tags. Await the matching full CI run.
+
+
+## Homepage position preview — root-cause fix pending CI
+- Confirmed the prior preview patch left all seven render points inside the strict active/default home-menu check.
+- Changed the outer gate to `$isHome || $previewPositions`, keeping ordinary page rendering unchanged and exposing all seven positions in template preview mode.
+- Added dedicated PHP regression coverage plus aggregate-validator enforcement. Do not call fixed/released until CI passes, package artifacts are read back, and the user verifies on production.

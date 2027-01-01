@@ -13,6 +13,9 @@ $default = $menu->getDefault();
 $isHome = $active && $default && (int) $active->id === (int) $default->id;
 // Joomla's tp=1 preview must be able to expose empty homepage module slots.
 $previewPositions = $app->input->getBool('tp');
+// Template-manager preview can force this template while active/default menu detection
+// does not identify the default home item. Expose all home slots in preview mode.
+$renderHomepage = $isHome || $previewPositions;
 
 $wa = $this->getWebAssetManager();
 // A child template has its own asset registry; explicitly load the parent registry before using Cassiopeia presets.
@@ -84,8 +87,8 @@ foreach ($homepageSections as $homepageSection) {
 }
 $hasHomePrimary = $isHome && ($this->countModules('home-01') || !empty($homepageSectionsByPosition['home-01']['articles']));
 $hasHomeSecondary = $isHome && ($this->countModules('home-02') || !empty($homepageSectionsByPosition['home-02']['articles']));
-$showHomePrimary = $hasHomePrimary || ($isHome && $previewPositions);
-$showHomeSecondary = $hasHomeSecondary || ($isHome && $previewPositions);
+$showHomePrimary = $hasHomePrimary || $previewPositions;
+$showHomeSecondary = $hasHomeSecondary || $previewPositions;
 $homeFeatureClass = $hasHomePrimary && !$hasHomeSecondary ? ' os-home-feature--primary-only' : ((!$hasHomePrimary && $hasHomeSecondary) ? ' os-home-feature--secondary-only' : '');
 $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
 ?>
@@ -120,7 +123,7 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
 </header>
 <?php if ($hasHero) : ?><section class="os-hero" aria-label="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_FEATURED'), ENT_QUOTES, 'UTF-8'); ?>"><jdoc:include type="modules" name="banner" style="ourspace" /></section><?php endif; ?>
 <?php if ($this->countModules('below-top')) : ?><div class="os-below-top"><jdoc:include type="modules" name="below-top" style="ourspace" /></div><?php endif; ?>
-<?php if ($isHome) : ?>
+<?php if ($renderHomepage) : ?>
   <?php if ($showHomePrimary || $showHomeSecondary) : ?>
     <section class="os-home-feature<?php echo $homeFeatureClass; ?>" style="--os-home-primary:<?php echo $ratioPrimary; ?>;--os-home-secondary:<?php echo $ratioSecondary; ?>">
       <?php if ($showHomePrimary) : ?><div class="os-home-feature__primary"><?php if ($this->countModules('home-01')) : ?><jdoc:include type="modules" name="home-01" style="ourspace" /><?php elseif (!empty($homepageSectionsByPosition['home-01']['articles'])) : $sections = [$homepageSectionsByPosition['home-01']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><jdoc:include type="modules" name="home-01" style="ourspace" /><?php endif; ?></div><?php endif; ?>

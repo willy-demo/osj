@@ -11,7 +11,7 @@ required = [
     'language/zh-CN/tpl_ourspace.ini', 'language/zh-CN/tpl_ourspace.sys.ini',
     'media/css/base.css', 'media/css/layout.css', 'media/css/content.css',
     'media/css/responsive.css', 'media/js/navigation.js', 'media/js/behavior.js',
-    'tests/test_navigation.js', 'tests/test_module_region_containment.php', 'tests/test_hero_contract.php', 'tests/test_menu_accessibility_contract.php', 'tests/test_asset_loading_contract.php', 'tests/test_behavior_contract.php', 'tests/test_homepage_data_loading_contract.php', 'tests/test_language_switcher_contract.php', 'tests/test_module_chrome.php', 'tests/test_component_shell.php', 'tests/test_homepage_content.php', 'tests/test_homepage_selective_loading.php', 'tests/test_article_presentation.php', 'tests/test_article_template_integration.php', 'tests/test_article_enhancements_contract.php', 'html/modules.php', 'src/HomepageContent.php', 'src/ArticlePresentation.php', 'src/ArticleNavigation.php', 'src/ArticleLanguageAlternates.php', 'src/ArticleRoutes.php', 'tests/test_article_routes.php', 'tests/test_article_navigation.php', 'tests/test_article_language_alternates.php', 'html/com_content/article/default.php', 'html/layouts/ourspace/homepage-sections.php', 'media/css/homepage-content.css', 'media/css/article-enhancements.css', 'media/js/article-enhancements.js', 'media/js/content-enhancements.js', 'tests/test_content_enhancements.js'
+    'tests/test_navigation.js', 'tests/test_module_region_containment.php', 'tests/test_hero_contract.php', 'tests/test_menu_accessibility_contract.php', 'tests/test_asset_loading_contract.php', 'tests/test_behavior_contract.php', 'tests/test_homepage_data_loading_contract.php', 'tests/test_language_switcher_contract.php', 'tests/test_module_chrome.php', 'tests/test_component_shell.php', 'tests/test_homepage_content.php', 'tests/test_homepage_selective_loading.php', 'tests/test_homepage_position_preview.php', 'tests/test_article_presentation.php', 'tests/test_article_template_integration.php', 'tests/test_article_enhancements_contract.php', 'html/modules.php', 'src/HomepageContent.php', 'src/ArticlePresentation.php', 'src/ArticleNavigation.php', 'src/ArticleLanguageAlternates.php', 'src/ArticleRoutes.php', 'tests/test_article_routes.php', 'tests/test_article_navigation.php', 'tests/test_article_language_alternates.php', 'html/com_content/article/default.php', 'html/layouts/ourspace/homepage-sections.php', 'media/css/homepage-content.css', 'media/css/article-enhancements.css', 'media/js/article-enhancements.js', 'media/js/content-enhancements.js', 'tests/test_content_enhancements.js'
 ]
 for name in required:
     if not (ROOT / name).is_file():
@@ -283,8 +283,13 @@ if 'name="<?php echo $position; ?>"' in index:
     errors.append('Homepage positions must not use a dynamic jdoc name; Joomla preview cannot discover it reliably')
 if "$previewPositions = $app->input->getBool('tp');" not in index:
     errors.append('Homepage module positions must detect Joomla tp=1 preview mode')
-if '$showHomePrimary = $hasHomePrimary || ($isHome && $previewPositions);' not in index or '$showHomeSecondary = $hasHomeSecondary || ($isHome && $previewPositions);' not in index:
+if '$renderHomepage = $isHome || $previewPositions;' not in index or '<?php if ($renderHomepage) :' not in index:
+    errors.append('All seven homepage positions must render during tp=1 preview even when active-menu detection does not identify the home item')
+if '$showHomePrimary = $hasHomePrimary || $previewPositions;' not in index or '$showHomeSecondary = $hasHomeSecondary || $previewPositions;' not in index:
     errors.append('Empty home-01/home-02 slots must remain renderable in Joomla position preview mode')
+preview_test = subprocess.run(['php', str(ROOT / 'tests/test_homepage_position_preview.php')],capture_output=True,text=True)
+if preview_test.returncode:
+    errors.append('Homepage position preview regression failed: ' + preview_test.stdout + preview_test.stderr)
 if 'name="banner" style="ourspace"' not in index:
     errors.append('Hero banner must use the registered Our Space module chrome')
 if 'style="html5"' in index:
