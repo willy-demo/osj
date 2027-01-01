@@ -57,38 +57,41 @@ final class OurSpaceArticleNavigation
             $relatedQuery->join('LEFT', $tagMatches . ' ON tag_matches.content_item_id = a.id')
                 ->select('COALESCE(tag_matches.tag_match_count, 0) AS tag_match_count');
         }
+        $publicationDate = 'COALESCE(NULLIF(a.publish_up, ' . $db->quote($db->getNullDate()) . '), a.created)';
         $relatedQuery->where('a.catid = ' . $categoryId)
             ->where('a.id <> ' . $articleId)
             // Joomla DatabaseQuery::order() replaces the current ORDER BY by default.
-            // Compose relevance and deterministic recency into one clause so tag
-            // matches are not silently discarded by the subsequent order() call.
-            ->order(($tagIds ? 'tag_match_count DESC, ' : '') . 'a.created DESC, a.id DESC');
+            // Compose relevance and deterministic publication recency into one clause.
+            ->order(($tagIds ? 'tag_match_count DESC, ' : '') . $publicationDate . ' DESC, a.id DESC');
         $db->setQuery($relatedQuery, 0, $relatedLimit);
         $related = (array) $db->loadObjectList();
 
+        $currentPublicationDate = 'COALESCE(NULLIF(publish_up, ' . $db->quote($db->getNullDate()) . '), created)';
         $currentQuery = $db->getQuery(true)
-            ->select(['created'])
+            ->select([$currentPublicationDate . ' AS published_at'])
             ->from($db->quoteName('#__content'))
             ->where('id = ' . $articleId);
         $db->setQuery($currentQuery);
-        $created = (string) $db->loadResult();
-        // A malformed/zero creation timestamp cannot define a reliable
-        // chronological neighbour. Do not compare arbitrary database text.
-        if (!OurSpaceDateTime::isValidSqlDateTime($created, $db->getNullDate())) {
+        $publishedAt = (string) $db->loadResult();
+        // A malformed/zero effective publication timestamp cannot define a
+        // reliable chronological neighbour. Do not compare arbitrary database text.
+        if (!OurSpaceDateTime::isValidSqlDateTime($publishedAt, $db->getNullDate())) {
             return ['related' => $related, 'previous' => null, 'next' => null];
         }
 
+        $previousPublicationDate = 'COALESCE(NULLIF(a.publish_up, ' . $db->quote($db->getNullDate()) . '), a.created)';
         $previousQuery = $base($db)
             ->where('a.catid = ' . $categoryId)
-            ->where('(a.created < ' . $db->quote($created) . ' OR (a.created = ' . $db->quote($created) . ' AND a.id < ' . $articleId . '))')
-            ->order('a.created DESC, a.id DESC');
+            ->where('(' . $previousPublicationDate . ' < ' . $db->quote($publishedAt) . ' OR (' . $previousPublicationDate . ' = ' . $db->quote($publishedAt) . ' AND a.id < ' . $articleId . '))')
+            ->order($previousPublicationDate . ' DESC, a.id DESC');
         $db->setQuery($previousQuery, 0, 1);
         $previous = $db->loadObject();
 
+        $nextPublicationDate = 'COALESCE(NULLIF(a.publish_up, ' . $db->quote($db->getNullDate()) . '), a.created)';
         $nextQuery = $base($db)
             ->where('a.catid = ' . $categoryId)
-            ->where('(a.created > ' . $db->quote($created) . ' OR (a.created = ' . $db->quote($created) . ' AND a.id > ' . $articleId . '))')
-            ->order('a.created ASC, a.id ASC');
+            ->where('(' . $nextPublicationDate . ' > ' . $db->quote($publishedAt) . ' OR (' . $nextPublicationDate . ' = ' . $db->quote($publishedAt) . ' AND a.id > ' . $articleId . '))')
+            ->order($nextPublicationDate . ' ASC, a.id ASC');
         $db->setQuery($nextQuery, 0, 1);
         $next = $db->loadObject();
 
