@@ -1,3 +1,16 @@
+# Our Space — audited development status (2027-01-02, source audit refreshed)
+## 2027-01-02 audit checkpoint
+- Current GitHub source is under `source/`; template version remains `0.2.6`.
+- Re-read `source/templateDetails.xml`: `inheritable=1` and `parent=cassiopeia` are present. `tests/validate.py` asserts both values. This verifies the repository source only, not the template currently installed on the live A site.
+- Reconciled the approved 23 module positions with static Joomla module include points. The dedicated `test_all_module_positions_preview.php` covers all 23 positions, empty-position `tp=1` preview rendering, paired slots, and preview-only breadcrumbs.
+- Verified GitHub Actions run `53165412335` for the mobile category-list regression commit `c92a24d3c2f3593414e857eee92c10612aac2396`: completed / success. Publication commit `3fe1b636763905299783f51fc3d8d926abb23fae` refreshed batch42 archive/checksum files.
+- No production code was changed in this audit. No deployment, live Joomla 6.1.2 installation, database, browser, or assistive-technology acceptance is claimed.
+
+## Next A-site development focus
+- Continue cross-checking Joomla 6.1.2 native article/category/pagination/language-switcher markup against the actual template overrides and responsive CSS.
+- Any justified fix must include a focused regression test, full aggregate validation, complete installer/source rebuild, and GitHub read-back.
+- Preserve the separation from B-site Purity III work.
+
 # Our Space — audited development status (2027-01-01, installer batch42; CI passed)
 ## Latest verified source checkpoint — 2027-01-01
 - Source commit `403d5503bd532c9412c1c24e60318a984f4aec1b`; GitHub Actions run `53135672502` passed complete cumulative source validation, installable ZIP build, source archive build and publication.
