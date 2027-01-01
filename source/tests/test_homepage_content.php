@@ -32,7 +32,18 @@ namespace {
         public function select($value) { $this->parts[] = 'SELECT ' . implode(', ', (array) $value); return $this; }
         public function from($value) { $this->parts[] = 'FROM ' . $value; return $this; }
         public function join($type, $value) { $this->parts[] = $type . ' JOIN ' . $value; return $this; }
-        public function where($value) { $this->parts[] = 'WHERE ' . $value; return $this; }
+        public function where($value)
+        {
+            $hasWhere = false;
+            foreach ($this->parts as $part) {
+                if (strpos($part, 'WHERE ') === 0 || strpos($part, 'AND ') === 0 || strpos($part, 'OR ') === 0) {
+                    $hasWhere = true;
+                    break;
+                }
+            }
+            $this->parts[] = ($hasWhere ? 'AND ' : 'WHERE ') . $value;
+            return $this;
+        }
         public function order($value) { $this->parts[] = 'ORDER BY ' . $value; return $this; }
         public function __toString() { return implode(' ', $this->parts); }
     }
