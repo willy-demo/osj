@@ -1065,3 +1065,19 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - CI run `53097326991` correctly rejected the navigation change because an older article-override contract assertion still required `a.created`-only ordering. The production navigation test itself passed (25 assertions); this was a stale cross-file contract expectation.
 - Updated the article-override contract to require the effective publication-date expression (`publish_up`, with Joomla null-date fallback to `created`) and deterministic ID tie-breakers in both sort directions. No production code was changed in this follow-up.
 - CI rerun required; no live Joomla 6.1.2 runtime/browser validation is claimed.
+
+
+## 2027-01-01 — batch59: fail closed on ambiguous Joomla category associations
+
+### Audit finding
+- The category resolver selected one canonical category row deterministically, but its association expansion joined every `#__associations` row for that anchor.
+- If damaged or manually edited association data contained multiple distinct keys for the same canonical item/context, the query could union unrelated translation groups even though duplicate canonical aliases were otherwise isolated.
+
+### Changes
+- Changed association expansion to use one scalar association key only when the canonical anchor has exactly one distinct key in Joomla's `com_categories.item` context.
+- Duplicate rows carrying the same key remain valid; multiple distinct keys produce no associated categories (fail closed).
+- Added SQLite execution cases for en-GB precedence over wildcard, deterministic duplicate wildcard aliases, and ambiguous multi-key canonical anchors.
+- Updated the multilingual association design note to distinguish SQLite integration coverage from live Joomla/MySQL/PostgreSQL validation.
+
+### Verification boundary
+- Awaiting CI. SQLite integration is not a substitute for the live Joomla 6.1.2 database and SEF-routing test.

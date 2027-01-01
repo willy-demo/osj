@@ -198,12 +198,18 @@ final class OurSpaceHomepageContent
         return '(' . $db->quoteName('c.id') . ' = ' . $anchor
             . ' OR ' . $db->quoteName('c.id') . ' IN ('
             . 'SELECT ' . $db->quoteName('associated.id')
+            . ' FROM ' . $db->quoteName('#__associations', 'associated')
+            . ' WHERE ' . $db->quoteName('associated.context') . ' = ' . $context
+            // Joomla normally stores one association key per item/context.
+            // If damaged or manually edited data gives the canonical anchor
+            // multiple distinct keys, do not union unrelated translation
+            // groups: accept only a single unambiguous key.
+            . ' AND ' . $db->quoteName('associated.key') . ' = ('
+            . 'SELECT MIN(' . $db->quoteName('base_assoc.key') . ')'
             . ' FROM ' . $db->quoteName('#__associations', 'base_assoc')
-            . ' INNER JOIN ' . $db->quoteName('#__associations', 'associated')
-            . ' ON ' . $db->quoteName('associated.key') . ' = ' . $db->quoteName('base_assoc.key')
             . ' WHERE ' . $db->quoteName('base_assoc.context') . ' = ' . $context
-            . ' AND ' . $db->quoteName('associated.context') . ' = ' . $context
             . ' AND ' . $db->quoteName('base_assoc.id') . ' = ' . $anchor
+            . ' HAVING COUNT(DISTINCT ' . $db->quoteName('base_assoc.key') . ') = 1)'
             . '))';
     }
 

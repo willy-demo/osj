@@ -295,6 +295,37 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $orphanIds = $sqlite->query($orphanSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert($orphanIds === [], 'real SQL fails closed when no canonical English or wildcard anchor exists');
 
+    // When both canonical languages exist, en-GB must win over a wildcard
+    // anchor even if the wildcard row has a lower category ID.
+    $sqlite->exec("INSERT INTO jos_categories (id, alias, extension, language, published, access) VALUES (52, 'wildcard-markets', 'com_content', 'en-GB', 1, 1), (53, 'wildcard-markets-zh-en', 'com_content', 'zh-CN', 1, 1)");
+    $sqlite->exec("INSERT INTO jos_associations (id, context, key) VALUES (52, 'com_categories.item', 'wildcard-markets-en-group'), (53, 'com_categories.item', 'wildcard-markets-en-group')");
+    $englishPreferredDb = new FakeDatabase();
+    OurSpaceHomepageContent::resolveCategoryId($englishPreferredDb, 'wildcard-markets', 'zh-CN', [1]);
+    $englishPreferredSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $englishPreferredDb->activeSql) . ' LIMIT 1';
+    $englishPreferredIds = $sqlite->query($englishPreferredSql)->fetchAll(PDO::FETCH_COLUMN);
+    $assert(array_map('intval', $englishPreferredIds) === [53], 'real SQL prefers the en-GB canonical anchor over a lower-ID wildcard anchor');
+
+    // Duplicate wildcard aliases are deterministic too: only the lowest-ID
+    // wildcard anchor's own association group may supply the translation.
+    $sqlite->exec("INSERT INTO jos_categories (id, alias, extension, language, published, access) VALUES (54, 'duplicate-wildcard', 'com_content', '*', 1, 1), (55, 'duplicate-wildcard', 'com_content', '*', 1, 1), (56, 'duplicate-wildcard-zh-a', 'com_content', 'zh-CN', 1, 1), (57, 'duplicate-wildcard-zh-b', 'com_content', 'zh-CN', 1, 1)");
+    $sqlite->exec("INSERT INTO jos_associations (id, context, key) VALUES (54, 'com_categories.item', 'duplicate-wildcard-a'), (56, 'com_categories.item', 'duplicate-wildcard-a'), (55, 'com_categories.item', 'duplicate-wildcard-b'), (57, 'com_categories.item', 'duplicate-wildcard-b')");
+    $duplicateWildcardDb = new FakeDatabase();
+    OurSpaceHomepageContent::resolveCategoryId($duplicateWildcardDb, 'duplicate-wildcard', 'zh-CN', [1]);
+    $duplicateWildcardSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $duplicateWildcardDb->activeSql) . ' LIMIT 1';
+    $duplicateWildcardIds = $sqlite->query($duplicateWildcardSql)->fetchAll(PDO::FETCH_COLUMN);
+    $assert(array_map('intval', $duplicateWildcardIds) === [56], 'real SQL chooses one deterministic wildcard anchor and excludes the other alias group');
+
+    // Corrupt anchor data with multiple distinct association keys must fail
+    // closed rather than merge both groups into a false multilingual set.
+    $sqlite->exec("INSERT INTO jos_categories (id, alias, extension, language, published, access) VALUES (60, 'ambiguous-market', 'com_content', 'en-GB', 1, 1), (61, 'ambiguous-market-zh-a', 'com_content', 'zh-CN', 1, 1), (62, 'ambiguous-market-zh-b', 'com_content', 'zh-CN', 1, 1)");
+    $sqlite->exec("INSERT INTO jos_associations (id, context, key) VALUES (60, 'com_categories.item', 'ambiguous-group-a'), (60, 'com_categories.item', 'ambiguous-group-b'), (61, 'com_categories.item', 'ambiguous-group-a'), (62, 'com_categories.item', 'ambiguous-group-b')");
+    $ambiguousDb = new FakeDatabase();
+    OurSpaceHomepageContent::resolveCategoryId($ambiguousDb, 'ambiguous-market', 'zh-CN', [1]);
+    $ambiguousSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $ambiguousDb->activeSql) . ' LIMIT 1';
+    $ambiguousIds = $sqlite->query($ambiguousSql)->fetchAll(PDO::FETCH_COLUMN);
+    $assert($ambiguousIds === [], 'real SQL fails closed when a canonical anchor has multiple distinct association keys');
+
+
 
     // Execute the generated article query against real SQLite tables as well.
     // This verifies that category binding, language, access and publication
