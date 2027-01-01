@@ -99,6 +99,7 @@ $assert(OurSpaceArticlePresentation::safeMediaPath('images\\private.jpg') === ''
 $assert(OurSpaceArticlePresentation::safeMediaPath('javascript:alert(1)') === '', 'Script-scheme media path rejected');
 
 $assert(OurSpaceArticlePresentation::excerpt('<p>Market&nbsp;context</p>') === 'Market context', 'Excerpt strips markup and decodes entities');
+$assert(OurSpaceArticlePresentation::excerpt('<p>Rates &amp; credit</p><script>secretToken()</script><style>.private{display:none}</style><noscript>fallback tracker</noscript><template>hidden card</template>') === 'Rates & credit', 'Excerpt excludes hidden element contents and decodes entities');
 $assert(OurSpaceArticlePresentation::excerpt(str_repeat('x', 80), 40) === str_repeat('x', 39) . '…', 'Excerpt truncates at configured length');
 $assert(OurSpaceArticlePresentation::excerpt(str_repeat('中', 50), 40) === str_repeat('中', 39) . '…', 'Excerpt truncation preserves UTF-8 characters without mbstring');
 

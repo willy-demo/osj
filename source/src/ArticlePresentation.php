@@ -201,7 +201,10 @@ final class OurSpaceArticlePresentation
 
     public static function excerpt(string $html, int $limit = 300): string
     {
-        $plain = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // Hidden executable, styling and fallback blocks are not article copy.
+        // strip_tags() removes their tags but otherwise leaks their contents.
+        $withoutHidden = preg_replace('~<(script|style|noscript|template)\\b[^>]*>.*?</\\1>~isu', ' ', $html);
+        $plain = html_entity_decode(strip_tags(is_string($withoutHidden) ? $withoutHidden : $html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $plain = trim((string) preg_replace('/\s+/u', ' ', $plain));
         if ($limit < 40) {
             $limit = 40;
