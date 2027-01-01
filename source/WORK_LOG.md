@@ -1151,3 +1151,12 @@ The local validator can establish source integrity and syntax only. It cannot pr
 ### Verification boundary
 - CI and package build for this follow-up are pending. The previous selective-loading CI success does not count as verification of this new change.
 - No live Joomla 6.1.2 runtime/database/browser verification is claimed.
+
+
+## 2027-01-01 — repair Cassiopeia parent Web Asset registry bootstrap
+- Production evidence: the live Joomla site returned HTTP 500 with `UnknownAssetException` for missing preset `template.cassiopeia.ltr`; the trace pointed to Joomla's `WebAssetRegistry::get()` and `WebAssetManager::usePreset()`.
+- Root cause confirmed against the official Joomla 6.1.2 source: `WebAssetRegistry::addTemplateRegistryFile(string $template, int $client)` exists, and the Cassiopeia 6.1.2 asset manifest defines both LTR/RTL presets. Our child template was calling the parent preset without first registering the parent template's asset manifest in the active registry.
+- Fixed both `index.php` and `component.php` to register the site Cassiopeia manifest through Joomla's registry API before calling `usePreset()`. This preserves the native Cassiopeia preset dependency graph rather than copying/duplicating parent assets or bypassing the preset.
+- Expanded the existing asset-loading regression contract and aggregate validator to require the parent registry bootstrap in both render shells and to enforce call order.
+- Related-scope audit: both template entry points that use the Cassiopeia preset are covered; the existing Our Space asset JSON remains responsible only for Our Space assets, while Joomla loads the actual parent manifest from `templates/cassiopeia/joomla.asset.json`.
+- CI and package publication pending. Static/CI verification is not equivalent to a live Joomla 6.1.2 installation or browser retest; production confirmation still requires reloading the site after installing the corrected ZIP.

@@ -4,6 +4,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 $app = Factory::getApplication();
 $wa = $this->getWebAssetManager();
+// A child template has its own asset registry; explicitly load the parent registry before using Cassiopeia presets.
+$wa->getRegistry()->addTemplateRegistryFile('cassiopeia', 0);
 $wa->usePreset('template.cassiopeia.' . ($this->direction === 'rtl' ? 'rtl' : 'ltr'))
     ->useStyle('template.active.language');
 $wa->useStyle('template.ourspace.base')->useStyle('template.ourspace.layout')->useStyle('template.ourspace.content')->useStyle('template.ourspace.responsive');

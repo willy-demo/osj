@@ -126,6 +126,14 @@ try:
 except Exception as exc:
     errors.append(f'Asset JSON/target check: {exc}')
 
+# Parent-template Web Asset Manager registry must be explicitly loaded before preset use.
+for shell_name in ('index.php', 'component.php'):
+    shell = (ROOT / shell_name).read_text()
+    bootstrap = "$wa->getRegistry()->addTemplateRegistryFile('cassiopeia', 0);"
+    preset = "usePreset('template.cassiopeia."
+    if bootstrap not in shell or preset not in shell or shell.index(bootstrap) > shell.index(preset):
+        errors.append(f'{shell_name} must register the Cassiopeia parent asset manifest before using its preset')
+
 for php in ROOT.rglob('*.php'):
     result = subprocess.run(['php','-l',str(php)],capture_output=True,text=True)
     if result.returncode:

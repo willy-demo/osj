@@ -9,6 +9,8 @@ foreach (($registry['assets'] ?? []) as $asset) {
 }
 $homepage = $assets['template.ourspace.homepage'] ?? [];
 $responsive = $assets['template.ourspace.responsive'] ?? [];
+$component = file_get_contents($root . '/component.php');
+$registryBootstrap = "\$wa->getRegistry()->addTemplateRegistryFile('cassiopeia', 0);";
 $checks = [
     'active/default menu resolution precedes asset decisions' => strpos($index, '$isHome = $active && $default') < strpos($index, '$wa = $this->getWebAssetManager()'),
     'homepage stylesheet is conditional on the homepage' => strpos($index, "if (\$isHome) {\n    \$wa->useStyle('template.ourspace.homepage');\n}") !== false,
@@ -16,6 +18,9 @@ $checks = [
     'responsive stylesheet does not depend on homepage-only CSS' => in_array('template.ourspace.content', $responsive['dependencies'] ?? [], true) && !in_array('template.ourspace.homepage', $responsive['dependencies'] ?? [], true),
     'homepage asset target remains valid' => ($homepage['uri'] ?? '') === 'homepage-content.css' && is_file($root . '/media/css/homepage-content.css'),
     'component-only shell does not load homepage CSS' => strpos(file_get_contents($root . '/component.php'), 'template.ourspace.homepage') === false,
+    'parent Cassiopeia registry is loaded before preset use in the full shell' => strpos($index, $registryBootstrap) !== false && strpos($index, $registryBootstrap) < strpos($index, "usePreset('template.cassiopeia."),
+    'parent Cassiopeia registry is loaded before preset use in component shell' => strpos($component, $registryBootstrap) !== false && strpos($component, $registryBootstrap) < strpos($component, "usePreset('template.cassiopeia."),
+    'both shells register the site Cassiopeia asset manifest through Joomla registry API' => substr_count($index . $component, "addTemplateRegistryFile('cassiopeia', 0)") === 2,
     'article assets remain conditionally loaded' => strpos($index, 'if ($isArticleView)') !== false,
     'Finder assets remain conditionally loaded' => strpos($index, 'if ($isFinderSearch)') !== false,
 ];

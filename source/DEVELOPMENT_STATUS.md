@@ -297,3 +297,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Added `docs/INSTALLATION_JOOMLA_6.md` covering pre-install checks, backend ZIP upload, setting the child style as default, all 23 module positions, menu/Hero setup, bilingual configuration, post-install acceptance and rollback.
 - The guide explicitly distinguishes Joomla template installation from site-content/module configuration and records the live-runtime verification boundary.
 - Documentation-only change; production template behavior is unchanged. The existing CI workflow must still pass and publish the refreshed cumulative source/archive before this documentation is considered persisted.
+
+
+## 2027-01-01 — production HTTP 500: Cassiopeia preset registry
+- Received the live error screenshot from `space.xo.je`: `UnknownAssetException` for `template.cassiopeia.ltr` preset.
+- Confirmed the missing parent-registry bootstrap in both the full page entry point and component-only entry point. The fix now calls Joomla 6.1.2's `WebAssetRegistry::addTemplateRegistryFile('cassiopeia', 0)` before `usePreset()`.
+- Added regression checks for both shells and aggregate validation. CI/package verification is pending; live-site confirmation remains pending installation of the corrected package.

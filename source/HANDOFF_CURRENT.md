@@ -203,3 +203,10 @@ TOC ID matching now distinguishes the actual `id` attribute from `data-id` and s
 
 ### Batch 56 handoff
 A final review caught and corrected a remaining legacy `\bid` presence-check in TOC rendering. Await CI for Batch 56 and inspect the full result.
+
+
+## 2027-01-01 — live HTTP 500 correction (pending CI)
+- Root cause: child template called Cassiopeia LTR/RTL preset before loading the parent template's Web Asset registry manifest.
+- Corrected both `index.php` and `component.php` using Joomla 6.1.2's `WebAssetRegistry::addTemplateRegistryFile('cassiopeia', 0)` before preset use.
+- Regression contract and aggregate validator now enforce this dependency and ordering.
+- Do not call the production issue resolved until the corrected installer is built, installed on `space.xo.je`, and the homepage plus component-only route are reloaded without HTTP 500.
