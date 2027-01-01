@@ -49,15 +49,15 @@ $homepageSections = [];
 // Module content takes precedence. Avoid a homepage database query when every
 // data-driven slot is already supplied by a published module.
 $homepageDataPositions = ['home-01', 'home-02', 'home-03', 'home-04', 'home-05', 'home-06'];
-$needsHomepageData = false;
+$missingHomepageDataPositions = [];
 if ($isHome) {
     foreach ($homepageDataPositions as $position) {
         if (!$this->countModules($position)) {
-            $needsHomepageData = true;
-            break;
+            $missingHomepageDataPositions[] = $position;
         }
     }
 }
+$needsHomepageData = $missingHomepageDataPositions !== [];
 if ($needsHomepageData) {
     require_once __DIR__ . '/src/HomepageContent.php';
     try {
@@ -66,7 +66,8 @@ if ($needsHomepageData) {
             (string) Factory::getLanguage()->getTag(),
             \Joomla\CMS\Access\Access::getAuthorisedViewLevels(),
             4,
-            OurSpaceDateTime::nowSql()
+            OurSpaceDateTime::nowSql(),
+            $missingHomepageDataPositions
         );
     } catch (\Throwable $exception) {
         // An unavailable data source must not prevent the site shell from rendering.

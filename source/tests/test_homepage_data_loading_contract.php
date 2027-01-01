@@ -5,10 +5,12 @@ $index = file_get_contents($root . '/index.php');
 $provider = file_get_contents($root . '/src/HomepageContent.php');
 $checks = [
     'data-driven slots are explicitly enumerated' => strpos($index, "['home-01', 'home-02', 'home-03', 'home-04', 'home-05', 'home-06']") !== false,
-    'homepage data loading is gated by missing module content' => strpos($index, 'if (!$this->countModules($position))') !== false,
+    'homepage data loading collects every missing data-driven position' => strpos($index, '$missingHomepageDataPositions[] = $position;') !== false,
+    'only missing data-driven positions are passed as the provider filter' => strpos($index, "OurSpaceDateTime::nowSql(),\n            \$missingHomepageDataPositions") !== false,
     'database provider loads only after the gate' => strpos($index, "if (\$needsHomepageData) {\n    require_once __DIR__ . '/src/HomepageContent.php';") !== false,
     'home-07 remains excluded from database-driven positions' => strpos($index, "['home-01', 'home-02', 'home-03', 'home-04', 'home-05', 'home-06']") !== false && strpos($index, "'home-07'") === false,
     'data-provider failure remains isolated from shell rendering' => strpos($index, 'catch (\\Throwable $exception)') !== false,
+    'provider filters definitions to requested positions' => strpos($provider, 'self::definitions($positions)') !== false,
     'homepage article links use shared Joomla-native route adapter' => strpos($provider, 'OurSpaceArticleRoutes::articleRoute') !== false,
 ];
 $failed = 0;

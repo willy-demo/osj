@@ -36,6 +36,7 @@ final class OurSpaceHomepageContent
      * @param string $language Active content language (for example en-GB).
      * @param int[] $viewLevels Authorised view levels for the current user.
      * @param int $defaultLimit Hard upper bound for per-section result count.
+     * @param string[]|null $positions Exact data-driven positions to retrieve; null means all.
      * @return array<int, array{key:string,alias:string,position:string,articles:array}>
      */
     public static function fetch($db, string $language, array $viewLevels, int $defaultLimit = 4, ?string $now = null): array

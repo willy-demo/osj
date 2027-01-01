@@ -32,6 +32,10 @@
 - Joomla-generated menu variations and real device focus behavior remain to be verified in a controlled test environment.
 - No deployment was performed.
 
+## 2027-01-01 — homepage selective data retrieval
+- The homepage template now passes only positions without published modules to the data provider; the provider filters its canonical definitions before any database access. This avoids category/article queries for module-supplied sections while preserving the default all-sections API for other callers.
+- Added a selective-loading regression test and registered it in the aggregate validator. CI/package verification is pending; no live Joomla 6.1.2 database or browser verification is claimed.
+
 ## Next development focus
 - Continue checking Joomla 6 native menu behavior, nested-level settings, language module placement and cross-page navigation.
 - Then complete installation-package integrity and compatibility review.

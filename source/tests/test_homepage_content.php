@@ -359,5 +359,21 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $actualArticleIds = $sqlite->query($articleSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert(array_map('intval', $actualArticleIds) === [101], 'real article SQL returns only published, accessible, in-window articles from the exact translated category');
 
+    // A module-backed homepage must query only the editorial sections whose
+    // positions are not supplied by modules. One section means one resolver
+    // query plus one article query, not twelve queries for all six sections.
+    $selectiveDb = new FakeDatabase();
+    $selectiveSections = OurSpaceHomepageContent::fetch(
+        $selectiveDb,
+        'en-GB',
+        [1],
+        4,
+        '2026-12-27 12:00:00',
+        ['home-03']
+    );
+    $assert(count($selectiveDb->executions) === 2, 'selective homepage retrieval executes exactly one category resolver and one article query for one missing position');
+    $assert(count($selectiveSections) === 1 && $selectiveSections[0]['position'] === 'home-03', 'selective homepage retrieval returns only the requested section');
+    $assert(strpos($selectiveDb->executions[0]['sql'], "'economy'") !== false && strpos($selectiveDb->executions[0]['sql'], "'markets'") === false, 'selective homepage retrieval resolves only the requested section category');
+
     echo "Homepage content tests: {$assertions} assertions passed.\n";
 }

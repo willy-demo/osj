@@ -1123,3 +1123,17 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Scope
 - Documentation consistency only; no production CSS, PHP, JavaScript, or template behavior changed.
+
+## 2027-01-01 — homepage selective data retrieval
+
+### Audit finding
+- The homepage template correctly skipped the provider when all six data-driven positions had published modules, but when even one position lacked a module it fetched all six editorial sections. This caused unnecessary category-resolution and article queries for sections already supplied by Joomla modules.
+- The audit followed the complete path across `index.php`, the provider API and definitions, the homepage loading contract, the aggregate validator and the shell test runner. Existing rendering precedence, category resolution, access/language/publication filters, routes, module chrome and CSS layout were checked for compatibility; no changes were needed in those downstream contracts.
+
+### Changes
+- The template now collects the exact missing data-driven positions and passes that list to `OurSpaceHomepageContent::fetch()`.
+- The provider filters its canonical six-section definitions to the requested positions before touching the database. The default `null` argument preserves the previous all-sections API behaviour for existing callers; an empty selection returns before database clock/sentinel access.
+- Added regression coverage for canonical order, deduplication, invalid positions, the module-only `home-07` position and empty selections. Added a database-adapter integration assertion proving one requested section triggers only one category-resolution query plus one article query, and that unrelated categories are not resolved. Registered the new test in both the standalone test glob and the aggregate validator.
+
+### Verification boundary
+- Awaiting the exact GitHub Actions run, installer build and published-source read-back. The change optimizes query scope; it does not claim live Joomla 6.1.2 database or browser verification.

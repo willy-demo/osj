@@ -8,7 +8,7 @@ The six configured aliases are `markets`, `investing`, `economy`, `companies`, `
 
 ## Rendering precedence
 
-For each configured position, a Joomla module assigned to that position takes precedence. If no module is assigned, the template renders the corresponding category article data. This preserves existing module-based homepage customization while allowing category-driven defaults. `home-07` continues to render modules only.
+For each configured position, a Joomla module assigned to that position takes precedence. If no module is assigned, the template renders the corresponding category article data. The template passes the exact set of missing data-driven positions to the provider, which resolves and queries only those sections; sections already supplied by modules do not incur category or article queries. The provider's default null position filter remains available to callers that need all six sections. This preserves existing module-based homepage customization while allowing category-driven defaults. `home-07` continues to render modules only.
 
 The card layout is `html/layouts/ourspace/homepage-sections.php`; its styles are registered as `template.ourspace.homepage` from `media/css/homepage-content.css`.
 
