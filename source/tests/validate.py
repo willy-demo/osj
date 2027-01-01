@@ -305,7 +305,10 @@ for position in expected:
         if position in module_renders:
             errors.append('Breadcrumbs position is declared but must not be rendered')
         continue
-    if module_renders.count(position) != 1:
+    if position.startswith('home-'):
+        if module_renders.count(position) < 1:
+            errors.append(f'Homepage module position {position} has no static jdoc render point')
+    elif module_renders.count(position) != 1:
         errors.append(f'Module position {position} must have exactly one render point; found {module_renders.count(position)}')
 if 'id="os-navigation-panel"' not in index or 'aria-controls="os-navigation-panel"' not in index:
     errors.append('Menu toggle aria-controls target is missing')

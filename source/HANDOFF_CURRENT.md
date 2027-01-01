@@ -221,3 +221,7 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 - User reported that empty `home-01` through `home-07` positions were absent from Joomla template position preview.
 - Source correction now detects `tp=1`, exposes empty home slots in preview only, and uses explicit static jdoc names for each of the seven positions. Ordinary homepage output remains conditional.
 - Added regression coverage and installation documentation. Await CI and installer publication; then verify the preview on the live Joomla site.
+
+
+## Homepage preview test follow-up
+- Test-only follow-up corrects PHP quote escaping and jdoc occurrence checks for the preview-only fallback tags. Production implementation unchanged.

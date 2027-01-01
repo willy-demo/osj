@@ -319,3 +319,7 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Fixed missing empty `home-01` to `home-07` markers in Joomla `tp=1` preview. Empty positions are now emitted only in preview mode; normal frontend layout remains unchanged.
 - Replaced PHP-generated jdoc position names with explicit static includes for all seven home positions so Joomla can discover them reliably.
 - Regression tests, validator and installation guide updated. CI/package verification pending.
+
+
+## CI test-contract correction — homepage preview positions
+- Corrected PHP quote escaping and aggregate jdoc occurrence checks for the preview-only fallback tags. Await the matching full CI run.

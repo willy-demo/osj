@@ -1181,3 +1181,8 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added explicit `tp=1` detection and preview-only empty-slot output for `home-01` through `home-07`; replaced the dynamic jdoc name loop with seven explicit static module includes. Normal frontend output remains conditional and empty slots are not rendered during ordinary visits.
 - Expanded homepage data-loading tests and the aggregate validator to require all seven static jdoc position names and preview-mode empty-slot behavior. Added Joomla backend steps to the installation guide.
 - CI/package verification pending. Production preview must be rechecked on `space.xo.je` after installing the refreshed package with Joomla's Preview Module Positions option enabled.
+
+
+## CI test-contract correction — homepage preview position assertions
+- Corrected PHP test string escaping and aligned the aggregate validator with preview-only fallback jdoc includes. Each home position must have at least one static jdoc render point; all other rendered positions retain the exact-one assertion.
+- The production template implementation is unchanged in this test-only correction. Re-run full CI before publishing the refreshed installer.
