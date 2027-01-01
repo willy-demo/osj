@@ -225,7 +225,7 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     }
     $sqlite = new PDO('sqlite::memory:');
     $sqlite->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $sqlite->exec('CREATE TABLE jos_categories (id INTEGER PRIMARY KEY, title TEXT NOT NULL DEFAULT '', alias TEXT NOT NULL, extension TEXT NOT NULL, language TEXT NOT NULL, published INTEGER NOT NULL, access INTEGER NOT NULL)');
+    $sqlite->exec("CREATE TABLE jos_categories (id INTEGER PRIMARY KEY, title TEXT NOT NULL DEFAULT '', alias TEXT NOT NULL, extension TEXT NOT NULL, language TEXT NOT NULL, published INTEGER NOT NULL, access INTEGER NOT NULL)");
     $sqlite->exec('CREATE TABLE jos_associations (id INTEGER NOT NULL, context TEXT NOT NULL, key TEXT NOT NULL)');
     $categoryRows = [
         [10, 'markets', 'com_content', 'en-GB', 1, 1],
