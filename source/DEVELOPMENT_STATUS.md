@@ -450,3 +450,15 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Added a scoped `pointer-events:none` rule for direct children of native submenu toggle buttons in the primary navigation, causing pointer events to target the button and allowing Joomla's existing `aria-expanded` guard and native state machine to run.
 - Added a static contract assertion for the compatibility rule. Joomla core is not modified; live browser/keyboard/screen-reader verification remains outstanding.
 - CI and package publication for this change are pending.
+
+
+## 2027-01-01 — mobile category-list layout correction
+- A-site scope only: `space.xo.je` / Our Space Cassiopeia child. During the Joomla-native category presentation audit, found that category-list items were explicitly configured as a two-column grid but had no mobile breakpoint override. Category-blog and Finder layouts already collapsed on narrow screens; category-list pages did not.
+- Added a mobile rule at the existing 700px breakpoint to collapse both supported Joomla category-list item containers (`.com-content-category-list__items` and `.category-list`) to one column.
+- Extended the existing content-presentation contract test to require the mobile category-list rule. No Joomla core, component override, menu, language, or database behavior was changed.
+- Source commits: CSS `06e146dcd2d2aa74420d94959673e067b81f710f`; test `c92a24d3c2f3593414e857eee92c10612aac2396`. GitHub Actions run `53165412335` was queued at the time of this note; CI/package publication and live browser verification are not yet confirmed.
+
+## Parallel B-site track — Purity III
+- B-site scope only: `ohyeah.gt.tc`, Joomla 6.0.0, installed Purity III + T3. The intended task is a front-end restyle using the installed Purity III/T3 architecture and the previously agreed Bain-inspired design; do not migrate or copy the A-site template source.
+- A separate working branch `purity-iii-bain-prototype` was created from the current repository baseline as a placeholder only. It contains no B-site implementation yet and must not be used to store A-site changes. B-site source inspection is blocked until the exact installed Purity III template/T3 files are available for inspection; do not infer installed positions or overrides from generic documentation.
+- Public JoomlArt documentation describes Purity III as a T3/Bootstrap 3 template and recommends customizations in the Purity III template rather than the T3 framework. The exact Quickstart package currently installed by the user remains the authoritative source for implementation decisions.
