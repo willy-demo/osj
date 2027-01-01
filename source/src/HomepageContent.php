@@ -183,7 +183,19 @@ final class OurSpaceHomepageContent
         $alias = $db->quote($canonicalAlias);
         $context = $db->quote('com_categories.item');
 
-        return '(' . $db->quoteName('c.alias') . ' = ' . $alias
+        // Resolve exactly one canonical anchor before expanding its association
+        // group. Matching every row with the same alias would merge unrelated
+        // multilingual groups when duplicate aliases exist.
+        $anchor = '('
+            . 'SELECT ' . $db->quoteName('canonical_anchor.id')
+            . ' FROM ' . $db->quoteName('#__categories', 'canonical_anchor')
+            . ' WHERE ' . $db->quoteName('canonical_anchor.alias') . ' = ' . $alias
+            . ' AND ' . $db->quoteName('canonical_anchor.extension') . ' = ' . $db->quote('com_content')
+            . ' AND ' . $db->quoteName('canonical_anchor.language') . ' IN (' . $db->quote('en-GB') . ', ' . $db->quote('*') . ')'
+            . ' ORDER BY CASE WHEN ' . $db->quoteName('canonical_anchor.language') . ' = ' . $db->quote('en-GB')
+            . ' THEN 0 ELSE 1 END, ' . $db->quoteName('canonical_anchor.id') . ' ASC LIMIT 1)';
+
+        return '(' . $db->quoteName('c.id') . ' = ' . $anchor
             . ' OR ' . $db->quoteName('c.id') . ' IN ('
             . 'SELECT ' . $db->quoteName('associated.id')
             . ' FROM ' . $db->quoteName('#__associations', 'base_assoc')
@@ -191,27 +203,8 @@ final class OurSpaceHomepageContent
             . ' ON ' . $db->quoteName('associated.key') . ' = ' . $db->quoteName('base_assoc.key')
             . ' WHERE ' . $db->quoteName('base_assoc.context') . ' = ' . $context
             . ' AND ' . $db->quoteName('associated.context') . ' = ' . $context
-            . ' AND ' . $db->quoteName('base_assoc.id') . ' IN ('
-            . 'SELECT ' . $db->quoteName('base_category.id')
-            . ' FROM ' . $db->quoteName('#__categories', 'base_category')
-            . ' WHERE ' . $db->quoteName('base_category.alias') . ' = ' . $alias
-            . ' AND ' . $db->quoteName('base_category.extension') . ' = ' . $db->quote('com_content')
-            // The stable aliases belong to the site's default English taxonomy.
-            // Restrict the association anchor so a coincidentally identical
-            // alias in another language cannot pull in an unrelated group.
-            . ' AND ' . $db->quoteName('base_category.language') . ' IN (' . $db->quote('en-GB') . ', ' . $db->quote('*') . ')'
-            // Duplicate canonical aliases must not merge unrelated association
-            // groups. Select one stable anchor: prefer en-GB, then wildcard,
-            // and finally the lowest category ID within that language tier.
-            . ' AND ' . $db->quoteName('base_category.id') . ' = ('
-            . 'SELECT ' . $db->quoteName('canonical_anchor.id')
-            . ' FROM ' . $db->quoteName('#__categories', 'canonical_anchor')
-            . ' WHERE ' . $db->quoteName('canonical_anchor.alias') . ' = ' . $alias
-            . ' AND ' . $db->quoteName('canonical_anchor.extension') . ' = ' . $db->quote('com_content')
-            . ' AND ' . $db->quoteName('canonical_anchor.language') . ' IN (' . $db->quote('en-GB') . ', ' . $db->quote('*') . ')'
-            . ' ORDER BY CASE WHEN ' . $db->quoteName('canonical_anchor.language') . ' = ' . $db->quote('en-GB')
-            . ' THEN 0 ELSE 1 END, ' . $db->quoteName('canonical_anchor.id') . ' ASC LIMIT 1)'
-            . ')))';
+            . ' AND ' . $db->quoteName('base_assoc.id') . ' = ' . $anchor
+            . '))';
     }
 
     /**
