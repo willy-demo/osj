@@ -61,9 +61,9 @@ final class OurSpaceDateTime
     }
 
     /** Use a valid supplied UTC SQL datetime, otherwise Joomla's current UTC time. */
-    public static function normaliseClock($value): string
+    public static function normaliseClock($value, ?string $nullDate = null): string
     {
-        return self::isValidSqlDateTime($value) ? trim((string) $value) : self::nowSql();
+        return self::isValidSqlDateTime($value, $nullDate) ? trim((string) $value) : self::nowSql();
     }
 
     /** Return a valid stored UTC SQL datetime as an ISO-8601 UTC timestamp. */

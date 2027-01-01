@@ -115,6 +115,10 @@ namespace {
     $customNullDateArticle = OurSpaceHomepageContent::normaliseArticle(['id'=>35,'catid'=>4,'title'=>'Custom null date','alias'=>'custom-null-date','created'=>'2026-12-19 08:00:00','publish_up'=>'1980-01-01 00:00:00'], '1980-01-01 00:00:00');
     $assert($customNullDateArticle['published'] === '2026-12-19 08:00:00', 'Homepage normalisation receives and rejects the active database driver null-date sentinel');
     $assert(OurSpaceHomepageContent::safeDateTime('1980-01-01 00:00:00', '1980-01-01 00:00:00') === '', 'Homepage date boundary rejects a caller-supplied driver null-date sentinel');
+    $homepageSource = file_get_contents(dirname(__DIR__) . '/src/HomepageContent.php');
+    $nullDateRead = strpos($homepageSource, '$nullDate = (string) $db->getNullDate();');
+    $clockValidation = strpos($homepageSource, 'OurSpaceDateTime::normaliseClock($now, $nullDate)');
+    $assert($nullDateRead !== false && $clockValidation !== false && $nullDateRead < $clockValidation, 'Homepage validates its clock against the null-date sentinel read from the same database connection before building publication SQL');
 
     foreach (['https://evil.example/tracker.jpg', 'javascript:alert(1)', '../private/file.jpg'] as $unsafePath) {
         $unsafe = OurSpaceHomepageContent::normaliseArticle([

@@ -33,6 +33,8 @@ $assert(!OurSpaceDateTime::isValidSqlDateTime('2026-01-01T12:00:00Z'), 'ISO-8601
 $assert(!OurSpaceDateTime::isValidSqlDateTime('2026-01-01 12:00:00', '2026-01-01 12:00:00'), 'Explicit driver null-date sentinel is rejected');
 $assert(OurSpaceDateTime::displaySqlDateTime('2026-01-01 12:00:00', '2026-01-01 12:00:00') === '', 'Explicit null-date sentinel is omitted from presentation');
 $assert(OurSpaceDateTime::normaliseClock(' 2026-12-27 09:30:00 ') === '2026-12-27 09:30:00', 'Valid supplied clock is trimmed without changing its SQL value');
+$assert(OurSpaceDateTime::normaliseClock('2026-12-27 09:30:00', '1980-01-01 00:00:00') === '2026-12-27 09:30:00', 'Clock validation accepts a real date when the caller supplies the active database null-date sentinel');
+$assert(OurSpaceDateTime::normaliseClock('1980-01-01 00:00:00', '1980-01-01 00:00:00') !== '1980-01-01 00:00:00', 'Clock validation rejects the null-date sentinel from the caller database connection');
 $assert((bool) preg_match('/^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$/', OurSpaceDateTime::normaliseClock('invalid')), 'Invalid supplied clock falls back to Joomla SQL clock');
 
 echo "Joomla date boundary: {$checks} assertions passed.\n";

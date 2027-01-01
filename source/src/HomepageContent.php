@@ -49,11 +49,13 @@ final class OurSpaceHomepageContent
         }
         // All clock generation and validation is delegated to Joomla's Date
         // implementation through the shared OurSpaceDateTime boundary.
-        $now = OurSpaceDateTime::normaliseClock($now);
-        $quotedNow = $db->quote($now);
-        // Use the active Joomla database driver's configured zero-date value
-        // rather than assuming every supported database uses the MySQL literal.
+        // Read the sentinel from this exact database connection first, then
+        // use it for both clock validation and SQL publication-window checks.
+        // This avoids consulting Factory::getDbo() when a different driver is
+        // supplied (for example during isolated integration tests).
         $nullDate = (string) $db->getNullDate();
+        $now = OurSpaceDateTime::normaliseClock($now, $nullDate);
+        $quotedNow = $db->quote($now);
         $quotedNullDate = $db->quote($nullDate);
 
         $sections = [];
