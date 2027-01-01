@@ -13,8 +13,9 @@ foreach ($required as $token) {
     if (!str_contains($index, $token)) { fwrite(STDERR, "Missing preview contract: {$token}\n"); exit(1); }
 }
 $start = strpos($index, '<?php if ($renderHomepage) : ?>');
-$end = strpos('<?php if ($this->countModules', $index, $start === false ? 0 : $start);
-if ($start === false || $end === false) { fwrite(STDERR, "Homepage preview wrapper missing\n"); exit(1); }
+if ($start === false) { fwrite(STDERR, "Homepage preview wrapper missing\n"); exit(1); }
+$end = strpos($index, "<?php if (\$this->countModules('top-a or top-b'))", $start + strlen('<?php if ($renderHomepage) : ?>'));
+if ($end === false || $end <= $start) { fwrite(STDERR, "Homepage preview wrapper boundary missing or invalid\n"); exit(1); }
 $block = substr($index, $start, $end - $start);
 for ($i = 1; $i <= 7; $i++) {
     $position = sprintf('home-%02d', $i);
