@@ -1314,3 +1314,12 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Source commit `403d5503bd532c9412c1c24e60318a984f4aec1b` was validated by GitHub Actions run `53135672502`; the complete validation suite, installer build, reproducible source archive build, source exposure and publication steps all succeeded.
 - Publication commit `29e7b3b4ab8b684c2bbc50660b18687724f30c87` refreshed the installer and source archive under their batch42 release paths. Their adjacent SHA-256 sidecars are the authoritative current digests; prior batch42 sidecar values were superseded by this refresh.
 - Live Joomla 6.1.2 installation, database association rows, browser navigation and deployment remain unverified.
+
+
+
+## 2027-01-01 — pin language-switcher audit to Joomla 6.1.2 and verify native module markup
+- Replaced the moving Joomla 6.1 development-branch reference in the language-switcher routing audit with the exact official 6.1.2 release tag. Reviewed the tagged `mod_languages` helper and default frontend layout alongside Joomla's menu and no-menu router rules.
+- Confirmed the native inline layout emits `.mod-languages__list.lang-inline`, a `.lang-active` list item, and `aria-current="true"` on the active language anchor. The active-language URL is the current URI; non-active URLs are generated from the helper's component/menu/wildcard/home fallback result. Dropdown mode has a distinct Bootstrap-dependent markup path, so the administrator guide now explicitly recommends inline list unless dropdown behavior is separately runtime-verified.
+- Expanded the language-switcher routing contract to assert the exact Joomla 6.1.2 source pin, helper/layout source references, inline markup class, and active-link ARIA semantics.
+- No production template routing or CSS was changed: the existing native-module integration is consistent with the 6.1.2 source. This is a documentation and source-contract improvement, not a live Joomla runtime/browser test.
+- Full cumulative tree integrity guard, CI, installer rebuild, source archive rebuild, and publication read-back remain required.
