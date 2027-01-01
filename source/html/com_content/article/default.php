@@ -157,7 +157,7 @@ $schema = [
 $schema = array_filter($schema, static fn($value) => $value !== null && $value !== '');
 $document->addCustomTag('<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>');
 
-$createdDate = OurSpaceArticlePresentation::safeDateTime($item->created ?? '');
+$publishedDate = OurSpaceArticlePresentation::safeDateTime($item->publish_up ?? '') ?: OurSpaceArticlePresentation::safeDateTime($item->created ?? '');
 $modifiedDate = OurSpaceArticlePresentation::safeDateTime($item->modified ?? '');
 $articleUrl = $canonical !== '' ? $canonical : Uri::current();
 $shareUrl = rawurlencode($articleUrl);
@@ -197,8 +197,8 @@ $articleRoute = static function ($row) use ($getArticleRoute): string {
     <h1 class="os-article__title" itemprop="headline"><?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?></h1>
     <div class="os-article__meta">
       <?php if ($showAuthor && $author !== '') : ?><span><?php echo Text::_('TPL_OURSPACE_ARTICLE_BY'); ?> <?php echo htmlspecialchars($author, ENT_QUOTES, 'UTF-8'); ?></span><?php endif; ?>
-      <?php if ($showCreateDate && $createdDate !== '') : ?><span><time datetime="<?php echo htmlspecialchars($createdDate, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(HTMLHelper::_('date', $createdDate, Text::_('DATE_FORMAT_LC3')), ENT_QUOTES, 'UTF-8'); ?></time></span><?php endif; ?>
-      <?php if ($showModifyDate && $modifiedDate !== '' && $modifiedDate !== $createdDate) : ?><span><?php echo Text::_('TPL_OURSPACE_ARTICLE_UPDATED'); ?> <time datetime="<?php echo htmlspecialchars($modifiedDate, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(HTMLHelper::_('date', $modifiedDate, Text::_('DATE_FORMAT_LC3')), ENT_QUOTES, 'UTF-8'); ?></time></span><?php endif; ?>
+      <?php if ($showCreateDate && $publishedDate !== '') : ?><span><time datetime="<?php echo htmlspecialchars($publishedDate, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(HTMLHelper::_('date', $publishedDate, Text::_('DATE_FORMAT_LC3')), ENT_QUOTES, 'UTF-8'); ?></time></span><?php endif; ?>
+      <?php if ($showModifyDate && $modifiedDate !== '' && $modifiedDate !== $publishedDate) : ?><span><?php echo Text::_('TPL_OURSPACE_ARTICLE_UPDATED'); ?> <time datetime="<?php echo htmlspecialchars($modifiedDate, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(HTMLHelper::_('date', $modifiedDate, Text::_('DATE_FORMAT_LC3')), ENT_QUOTES, 'UTF-8'); ?></time></span><?php endif; ?>
       <?php if ($sourceName !== '') : ?><span><?php echo Text::_('TPL_OURSPACE_ARTICLE_SOURCE'); ?> <?php if ($sourceUrl !== '') : ?><a href="<?php echo htmlspecialchars($sourceUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($sourceName, ENT_QUOTES, 'UTF-8'); ?></a><?php else : ?><?php echo htmlspecialchars($sourceName, ENT_QUOTES, 'UTF-8'); ?><?php endif; ?></span><?php endif; ?>
       <span><?php echo Text::sprintf('TPL_OURSPACE_ARTICLE_READ_TIME', $readMinutes); ?></span>
     </div>

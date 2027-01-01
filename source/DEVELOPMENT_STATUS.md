@@ -209,3 +209,11 @@ Corrected HTML attribute-name boundary handling so `data-id` cannot be confused 
 
 ### Batch 56 (in progress)
 Completed the attribute-boundary correction by aligning the `id` presence check with the extraction/replacement regex. The Batch 55 `data-id` regression test covers the defect. CI pending.
+
+
+## 2027-01-01 — article visible publication-date source alignment
+- Corrected the article detail override: the visible publication date now uses the same validated `publish_up` value as `article:published_time` and JSON-LD `datePublished`, with Joomla's `created` value retained only as fallback when `publish_up` is null/invalid.
+- Both the `<time datetime>` attribute and visible localized text use that exact `$publishedDate` value; rendering remains through `HTMLHelper::_('date', ..., DATE_FORMAT_LC3)`.
+- Modified-date comparison now compares against the publication date actually displayed, preventing duplicate or misleading update labels.
+- Added regression assertions that reject any independent `$createdDate` display source and bind the visible date formatter to `$publishedDate`.
+- Verification boundary: source/CI validation only; no live Joomla 6.1.2 browser rendering is claimed.

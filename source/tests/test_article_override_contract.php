@@ -26,7 +26,10 @@ $assert(strpos($layout, 'OurSpaceArticlePresentation::buildTableOfContents') !==
 $assert(substr_count($layout, 'OurSpaceArticlePresentation::safeDateTime') >= 4, 'All article metadata and visible date fields use strict datetime validation');
 $assert(strpos($layout, 'OurSpaceArticlePresentation::readingTime') !== false, 'Article layout calculates reading time');
 $assert(strpos($layout, 'use Joomla\\CMS\\HTML\\HTMLHelper;') !== false, 'Article visible dates use Joomla HTMLHelper');
-$assert(substr_count($layout, "HTMLHelper::_('date', ") === 2, 'Created and modified visible dates both use Joomla date formatting');
+$assert(substr_count($layout, "HTMLHelper::_('date', ") === 2, 'Published and modified visible dates both use Joomla date formatting');
+$assert(strpos($layout, "$publishedDate = OurSpaceArticlePresentation::safeDateTime($item->publish_up ?? '')") !== false, 'Visible article publication date uses the same publish_up source as published metadata, with created fallback');
+$assert(strpos($layout, '$createdDate') === false, 'Visible article date does not independently read the legacy created field');
+$assert(strpos($layout, "HTMLHelper::_('date', $publishedDate") !== false, 'Visible publication date text is formatted from the shared published value');
 $assert(strpos($layout, 'Factory::getDate($createdDate)') === false && strpos($layout, 'Factory::getDate($modifiedDate)') === false, 'Article visible dates do not use a separate direct formatter');
 $assert(strpos($layout, 'article:published_time') !== false && strpos($layout, 'article:modified_time') !== false, 'Published and modified metadata are emitted');
 $assert(strpos($layout, 'og:title') !== false && strpos($layout, 'twitter:card') !== false, 'Open Graph and Twitter metadata are emitted');
