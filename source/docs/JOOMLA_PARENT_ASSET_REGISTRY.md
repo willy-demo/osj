@@ -13,7 +13,7 @@ The stack trace entered `WebAssetRegistry::get()` while `WebAssetManager::usePre
 Our Space is a child template with its own `joomla.asset.json`. The child template called the parent Cassiopeia preset but had not explicitly registered the parent template's asset manifest in the active registry. Joomla 6.1.2 provides `WebAssetRegistry::addTemplateRegistryFile(string $template, int $client)` for this purpose. The Cassiopeia 6.1.2 manifest defines `template.cassiopeia.ltr` and `template.cassiopeia.rtl` presets.
 
 ## Correct integration
-Both `index.php` and `component.php` now execute the following before calling `usePreset()`:
+All four render entry points (`index.php`, `component.php`, `error.php` and `offline.php`) now execute the following before calling `usePreset()`:
 
 ```php
 $wa = $this->getWebAssetManager();
@@ -26,6 +26,8 @@ The parent manifest remains authoritative for Cassiopeia assets and dependencies
 ## Regression coverage
 - Full page shell registers the parent manifest before preset resolution.
 - Component-only shell registers the parent manifest before preset resolution.
+- Error shell registers the parent manifest before preset resolution.
+- Offline shell registers the parent manifest before preset resolution.
 - The aggregate validator checks the same call-order contract.
 
 ## Verification boundary

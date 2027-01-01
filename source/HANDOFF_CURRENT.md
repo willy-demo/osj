@@ -210,3 +210,8 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 - Corrected both `index.php` and `component.php` using Joomla 6.1.2's `WebAssetRegistry::addTemplateRegistryFile('cassiopeia', 0)` before preset use.
 - Regression contract and aggregate validator now enforce this dependency and ordering.
 - Do not call the production issue resolved until the corrected installer is built, installed on `space.xo.je`, and the homepage plus component-only route are reloaded without HTTP 500.
+
+
+## Parent asset registry call-site closure
+- All four render entry points now register the site Cassiopeia asset manifest before using the LTR/RTL preset: `index.php`, `component.php`, `error.php`, and `offline.php`.
+- Regression tests enforce all four call sites and call ordering. The earlier two-shell fix is superseded by this complete four-shell correction.

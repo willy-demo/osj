@@ -9,6 +9,8 @@ http_response_code($code);
 $title = $code === 404 ? Text::_('TPL_OURSPACE_ERROR_404_TITLE') : Text::_('TPL_OURSPACE_ERROR_TITLE');
 $message = $code === 404 ? Text::_('TPL_OURSPACE_ERROR_404_MESSAGE') : Text::_('TPL_OURSPACE_ERROR_MESSAGE');
 $wa = $this->getWebAssetManager();
+// A child template has its own asset registry; explicitly load the parent registry before using Cassiopeia presets.
+$wa->getRegistry()->addTemplateRegistryFile('cassiopeia', 0);
 $wa->usePreset('template.cassiopeia.' . ($this->direction === 'rtl' ? 'rtl' : 'ltr'))
     ->useStyle('template.active.language');
 $wa->useStyle('template.ourspace.base')->useStyle('template.ourspace.layout')->useStyle('template.ourspace.responsive');

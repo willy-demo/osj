@@ -1166,3 +1166,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - The first CI run after the production fix passed the new 11-assertion asset-loading contract but exposed that the isolated component-shell test double did not implement Joomla's `getRegistry()` API. This was a test adapter gap, not a production failure.
 - Updated the test adapter with a registry double that records `addTemplateRegistryFile('cassiopeia', 0)`, and asserted the component shell invokes it. The production change remains unchanged.
 - Re-run the complete suite and package build before release.
+
+
+## 2027-01-01 — complete the parent asset-registry call-site audit
+- A follow-up full render-entry-point audit found two additional Cassiopeia preset call sites beyond the main and component shells: `error.php` and `offline.php`. Leaving either unchanged could reproduce the same HTTP 500 on error/offline requests.
+- Applied the same Joomla 6.1.2 parent-registry bootstrap to both files before preset resolution.
+- Expanded the existing asset-loading contract and aggregate validator from two to all four render entry points. The regression contract now requires exactly four registrations and validates ordering in each shell.
+- This closes the call-site scope for the four template PHP render entry points. CI/package verification pending; production confirmation still requires installing the corrected ZIP and testing normal, component-only, error and offline rendering on the target site.

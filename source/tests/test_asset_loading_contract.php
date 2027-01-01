@@ -10,6 +10,8 @@ foreach (($registry['assets'] ?? []) as $asset) {
 $homepage = $assets['template.ourspace.homepage'] ?? [];
 $responsive = $assets['template.ourspace.responsive'] ?? [];
 $component = file_get_contents($root . '/component.php');
+$error = file_get_contents($root . '/error.php');
+$offline = file_get_contents($root . '/offline.php');
 $registryBootstrap = "\$wa->getRegistry()->addTemplateRegistryFile('cassiopeia', 0);";
 $checks = [
     'active/default menu resolution precedes asset decisions' => strpos($index, '$isHome = $active && $default') < strpos($index, '$wa = $this->getWebAssetManager()'),
@@ -20,7 +22,9 @@ $checks = [
     'component-only shell does not load homepage CSS' => strpos(file_get_contents($root . '/component.php'), 'template.ourspace.homepage') === false,
     'parent Cassiopeia registry is loaded before preset use in the full shell' => strpos($index, $registryBootstrap) !== false && strpos($index, $registryBootstrap) < strpos($index, "usePreset('template.cassiopeia."),
     'parent Cassiopeia registry is loaded before preset use in component shell' => strpos($component, $registryBootstrap) !== false && strpos($component, $registryBootstrap) < strpos($component, "usePreset('template.cassiopeia."),
-    'both shells register the site Cassiopeia asset manifest through Joomla registry API' => substr_count($index . $component, "addTemplateRegistryFile('cassiopeia', 0)") === 2,
+    'parent Cassiopeia registry is loaded before preset use in error shell' => strpos($error, $registryBootstrap) !== false && strpos($error, $registryBootstrap) < strpos($error, "usePreset('template.cassiopeia."),
+    'parent Cassiopeia registry is loaded before preset use in offline shell' => strpos($offline, $registryBootstrap) !== false && strpos($offline, $registryBootstrap) < strpos($offline, "usePreset('template.cassiopeia."),
+    'all four render shells register the site Cassiopeia asset manifest through Joomla registry API' => substr_count($index . $component . $error . $offline, "addTemplateRegistryFile('cassiopeia', 0)") === 4,
     'article assets remain conditionally loaded' => strpos($index, 'if ($isArticleView)') !== false,
     'Finder assets remain conditionally loaded' => strpos($index, 'if ($isFinderSearch)') !== false,
 ];

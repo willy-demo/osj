@@ -126,8 +126,8 @@ try:
 except Exception as exc:
     errors.append(f'Asset JSON/target check: {exc}')
 
-# Parent-template Web Asset Manager registry must be explicitly loaded before preset use.
-for shell_name in ('index.php', 'component.php'):
+# Parent-template Web Asset Manager registry must be explicitly loaded before preset use in every render shell.
+for shell_name in ('index.php', 'component.php', 'error.php', 'offline.php'):
     shell = (ROOT / shell_name).read_text()
     bootstrap = "$wa->getRegistry()->addTemplateRegistryFile('cassiopeia', 0);"
     preset = "usePreset('template.cassiopeia."

@@ -308,3 +308,8 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 ## CI correction — component-shell registry test adapter
 - Initial run 53116959449 failed because the component-shell test double lacked `getRegistry()`; the new production registry bootstrap itself passed its dedicated contract checks.
 - Updated the test double to model Joomla's registry API and assert the parent Cassiopeia manifest registration call. Corrected CI run pending.
+
+
+## 2027-01-01 — expanded parent asset fix to all render shells
+- Follow-up audit found the same Cassiopeia preset call in `error.php` and `offline.php`; both now register the parent manifest before calling `usePreset()`.
+- Asset regression checks now cover `index.php`, `component.php`, `error.php` and `offline.php`. Corrected CI/package run pending.
