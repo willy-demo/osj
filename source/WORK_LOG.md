@@ -1040,3 +1040,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - CI run `53095067426` caught a PHP string-interpolation defect in the newly added source-contract assertion; the production article override passed syntax validation, but the assertion interpolated variables in the test scope.
 - Corrected the assertion to use a single-quoted PHP search string with escaped inner quotes. Production date behavior is unchanged.
 - The previous CI run failed at `test_article_override_contract.php`; full validation must pass before this fix is considered complete.
+
+
+## 2027-01-01 — article date contract test hardening
+- The article override contract test contained a double-quoted PHP search string with `$publishedDate`, causing PHP variable interpolation inside the test itself. This could make the assertion search for a different string (and emit an undefined-variable notice) rather than verify the production template expression.
+- Replaced it with a single-quoted literal search string so the exact `$publishedDate` token is tested. This is a test-harness correction; it does not change the production article date renderer.
+- CI verification pending. No live Joomla runtime/browser validation is claimed.

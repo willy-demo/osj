@@ -221,3 +221,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 
 ## 2027-01-01 — date regression test follow-up
 - CI run `53095067426` identified PHP interpolation in one newly added contract assertion. Corrected the test string and recorded the failure transparently; rerun pending.
+
+
+## 2027-01-01 — article date test literal correction
+- Corrected a PHP interpolation defect in `test_article_override_contract.php`: the visible-date formatter assertion now searches for the literal `$publishedDate` token rather than interpolating it in the test process.
+- Production article markup is unchanged in this change. CI must pass before this test correction is considered verified.
+- Live Joomla 6.1.2 runtime and browser rendering remain unverified.
