@@ -9,7 +9,7 @@ $checks = [
     'only missing data-driven positions are passed as the provider filter' => strpos($index, "OurSpaceDateTime::nowSql(),\n            \$missingHomepageDataPositions") !== false,
     'database provider loads only after the gate' => strpos($index, "if (\$needsHomepageData) {\n    require_once __DIR__ . '/src/HomepageContent.php';") !== false,
     'home-07 remains excluded from database-driven positions' => strpos($index, "['home-01', 'home-02', 'home-03', 'home-04', 'home-05', 'home-06']") !== false && strpos($index, "'home-07'") === false,
-    'Joomla tp=1 preview flag is read explicitly' => strpos($index, '$app->input->getBool(\\'tp\\')') !== false,
+    'Joomla tp=1 preview flag is read explicitly' => strpos($index, '$app->input->getBool(\'tp\')') !== false,
     'empty home-01 and home-02 slots remain renderable in position preview' => strpos($index, '$showHomePrimary = $hasHomePrimary || ($isHome && $previewPositions);') !== false && strpos($index, '$showHomeSecondary = $hasHomeSecondary || ($isHome && $previewPositions);') !== false,
     'all seven homepage module positions have static jdoc include names' => (function () use ($index) { for ($i = 1; $i <= 7; $i++) { if (strpos($index, 'name="home-0' . $i . '"') === false) return false; } return true; })(),
     'homepage position preview does not rely on a dynamic jdoc position name' => strpos($index, 'name="<?php echo $position; ?>"') === false,
