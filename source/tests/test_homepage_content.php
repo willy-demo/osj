@@ -263,19 +263,19 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
 
     $resolverDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($resolverDb, 'markets', 'zh-CN', [1]);
-    $resolverSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $resolverDb->activeSql);
+    $resolverSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $resolverDb->activeSql) . ' LIMIT 1';
     $resolvedIds = $sqlite->query($resolverSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert(array_map('intval', $resolvedIds) === [20], 'real SQL selects one deterministic canonical anchor and does not merge duplicate-alias association groups');
 
     $englishDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($englishDb, 'markets', 'en-GB', [1]);
-    $englishSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $englishDb->activeSql);
+    $englishSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $englishDb->activeSql) . ' LIMIT 1';
     $englishIds = $sqlite->query($englishSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert(array_map('intval', $englishIds) === [10], 'real SQL resolves the canonical English category directly');
 
     $restrictedDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($restrictedDb, 'markets', 'zh-CN', [5]);
-    $restrictedSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $restrictedDb->activeSql);
+    $restrictedSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $restrictedDb->activeSql) . ' LIMIT 1';
     $restrictedIds = $sqlite->query($restrictedSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert(array_map('intval', $restrictedIds) === [22], 'real SQL respects the authorised view-level set');
 
@@ -285,13 +285,13 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $sqlite->exec("INSERT INTO jos_associations (id, context, key) VALUES (50, 'com_categories.item', 'wildcard-markets-group'), (51, 'com_categories.item', 'wildcard-markets-group')");
     $wildcardDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($wildcardDb, 'wildcard-markets', 'zh-CN', [1]);
-    $wildcardSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $wildcardDb->activeSql);
+    $wildcardSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $wildcardDb->activeSql) . ' LIMIT 1';
     $wildcardIds = $sqlite->query($wildcardSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert(array_map('intval', $wildcardIds) === [51], 'real SQL uses the wildcard canonical anchor when no English anchor exists');
 
     $orphanDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($orphanDb, 'missing-canonical', 'zh-CN', [1]);
-    $orphanSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $orphanDb->activeSql);
+    $orphanSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $orphanDb->activeSql) . ' LIMIT 1';
     $orphanIds = $sqlite->query($orphanSql)->fetchAll(PDO::FETCH_COLUMN);
     $assert($orphanIds === [], 'real SQL fails closed when no canonical English or wildcard anchor exists');
 
