@@ -1323,3 +1323,11 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Expanded the language-switcher routing contract to assert the exact Joomla 6.1.2 source pin, helper/layout source references, inline markup class, and active-link ARIA semantics.
 - No production template routing or CSS was changed: the existing native-module integration is consistent with the 6.1.2 source. This is a documentation and source-contract improvement, not a live Joomla runtime/browser test.
 - Full cumulative tree integrity guard, CI, installer rebuild, source archive rebuild, and publication read-back remain required.
+
+
+## 2027-01-01 — Joomla 6.1.2 native submenu toggle click-target compatibility
+- Reviewed the exact Joomla CMS 6.1.2 tag: `modules/mod_menu/tmpl/default.php`, `build/media_source/mod_menu/js/menu.es6.js`, and `modules/mod_menu/src/Helper/MenuHelper.php`.
+- Found that the native `Nav.onClick()` guard calls `closest('[aria-expanded')` when the click target is a child span, but the CSS selector is missing its closing bracket. A click on the chevron/label span inside `button.mod-menu__toggle-sub` can therefore throw a DOM `SyntaxError` before Joomla toggles the submenu.
+- Added a narrowly scoped CSS compatibility rule setting `pointer-events:none` on direct children of Joomla's native submenu toggle buttons inside the Our Space primary navigation. Pointer clicks now target the button itself and pass the native handler's existing `aria-expanded` guard. No Joomla core file or custom submenu state manager was added.
+- Extended the menu accessibility contract to guard the workaround. This is source-derived compatibility handling; live pointer, keyboard, ARIA and screen-reader behavior still require browser verification on Joomla 6.1.2.
+- Full tree integrity guard, CI, installer/source rebuild and publication read-back are required.

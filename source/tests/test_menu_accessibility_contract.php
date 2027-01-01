@@ -16,6 +16,7 @@ $checks = [
     'menu button must declare its initial collapsed state' => str_contains($index, 'type="button" aria-expanded="false" aria-controls="os-navigation-panel"'),
     'mobile menu breakpoint must match the JavaScript desktop reset breakpoint' => str_contains($responsive, '@media(max-width:900px)') && str_contains($responsive, '@media(min-width:901px)') && str_contains(file_get_contents($root . '/media/js/navigation.js'), "matchMedia('(min-width: 901px)')"),
     'mobile navigation panel must be hidden until explicitly opened' => str_contains($responsive, '.os-js .os-header__navigation{display:none;') && str_contains($responsive, '.os-js .os-header__navigation.is-open{display:block}'),
+    'Joomla submenu toggle child spans must not become click targets for the malformed core closest selector' => str_contains($layout, '.os-header__navigation .mod-menu__toggle-sub>*{pointer-events:none}'),
 ];
 $failed = [];
 foreach ($checks as $label => $passed) {

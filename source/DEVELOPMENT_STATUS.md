@@ -443,3 +443,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Updated the administrator integration guide to recommend the inline layout and to distinguish the Bootstrap-dependent dropdown markup.
 - Added static contract assertions for the exact source pin and native markup semantics. Production template routing and styling were not changed because no source-level defect was established.
 - CI/package publication and live Joomla 6.1.2 database/browser checks remain outstanding for this change.
+
+
+## 2027-01-01 — Joomla 6.1.2 native submenu toggle compatibility correction
+- Exact-tag review of Joomla 6.1.2 native `mod_menu` markup and script identified a malformed `Element.closest()` selector in `Nav.onClick()`: `'[aria-expanded'` lacks the closing bracket. Clicking a child span inside the native submenu toggle can throw before the submenu state changes.
+- Added a scoped `pointer-events:none` rule for direct children of native submenu toggle buttons in the primary navigation, causing pointer events to target the button and allowing Joomla's existing `aria-expanded` guard and native state machine to run.
+- Added a static contract assertion for the compatibility rule. Joomla core is not modified; live browser/keyboard/screen-reader verification remains outstanding.
+- CI and package publication for this change are pending.
