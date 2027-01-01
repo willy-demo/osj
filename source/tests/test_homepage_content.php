@@ -201,5 +201,60 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $assert(OurSpaceHomepageContent::safeMediaPath('//cdn.example.com/a.jpg') === '', 'Homepage media path rejects protocol-relative URLs');
     $assert(OurSpaceHomepageContent::safeMediaPath("images/\x01bad.jpg") === '', 'Homepage media path rejects control characters');
 
+    // Execute the real Joomla-generated category resolver SQL against SQLite.
+    // Fake query assertions cannot prove association joins or access filtering.
+    if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+        throw new RuntimeException('PDO SQLite is required for multilingual category association integration tests.');
+    }
+    $sqlite = new PDO('sqlite::memory:');
+    $sqlite->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $sqlite->exec('CREATE TABLE jos_categories (id INTEGER PRIMARY KEY, alias TEXT NOT NULL, extension TEXT NOT NULL, language TEXT NOT NULL, published INTEGER NOT NULL, access INTEGER NOT NULL)');
+    $sqlite->exec('CREATE TABLE jos_associations (id INTEGER NOT NULL, context TEXT NOT NULL, key TEXT NOT NULL)');
+    $categoryRows = [
+        [10, 'markets', 'com_content', 'en-GB', 1, 1],
+        [20, 'markets-zh', 'com_content', 'zh-CN', 1, 1],
+        [21, 'markets-hidden', 'com_content', 'zh-CN', 0, 1],
+        [22, 'markets-private', 'com_content', 'zh-CN', 1, 5],
+        [23, 'markets-wrong-extension', 'com_weblinks', 'zh-CN', 1, 1],
+        [24, 'markets-wrong-language', 'com_content', 'fr-FR', 1, 1],
+        [30, 'unrelated-category', 'com_content', 'zh-CN', 1, 1],
+    ];
+    $insertCategory = $sqlite->prepare('INSERT INTO jos_categories (id, alias, extension, language, published, access) VALUES (?, ?, ?, ?, ?, ?)');
+    foreach ($categoryRows as $categoryRow) {
+        $insertCategory->execute($categoryRow);
+    }
+    $associationRows = [
+        [10, 'com_categories.item', 'markets-group'],
+        [20, 'com_categories.item', 'markets-group'],
+        [21, 'com_categories.item', 'markets-group'],
+        [22, 'com_categories.item', 'markets-group'],
+        [23, 'com_categories.item', 'markets-group'],
+        [24, 'com_categories.item', 'markets-group'],
+        // A matching hash is insufficient: Joomla's association context must match.
+        [30, 'com_content.item', 'markets-group'],
+    ];
+    $insertAssociation = $sqlite->prepare('INSERT INTO jos_associations (id, context, key) VALUES (?, ?, ?)');
+    foreach ($associationRows as $associationRow) {
+        $insertAssociation->execute($associationRow);
+    }
+
+    $resolverDb = new FakeDatabase();
+    OurSpaceHomepageContent::resolveCategoryId($resolverDb, 'markets', 'zh-CN', [1]);
+    $resolverSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $resolverDb->activeSql);
+    $resolvedIds = $sqlite->query($resolverSql)->fetchAll(PDO::FETCH_COLUMN);
+    $assert(array_map('intval', $resolvedIds) === [20], 'real SQL resolves only the published, accessible zh-CN category in the Joomla association group');
+
+    $englishDb = new FakeDatabase();
+    OurSpaceHomepageContent::resolveCategoryId($englishDb, 'markets', 'en-GB', [1]);
+    $englishSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $englishDb->activeSql);
+    $englishIds = $sqlite->query($englishSql)->fetchAll(PDO::FETCH_COLUMN);
+    $assert(array_map('intval', $englishIds) === [10], 'real SQL resolves the canonical English category directly');
+
+    $restrictedDb = new FakeDatabase();
+    OurSpaceHomepageContent::resolveCategoryId($restrictedDb, 'markets', 'zh-CN', [5]);
+    $restrictedSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $restrictedDb->activeSql);
+    $restrictedIds = $sqlite->query($restrictedSql)->fetchAll(PDO::FETCH_COLUMN);
+    $assert(array_map('intval', $restrictedIds) === [22], 'real SQL respects the authorised view-level set');
+
     echo "Homepage content tests: {$assertions} assertions passed.\n";
 }
