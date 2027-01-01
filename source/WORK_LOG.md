@@ -1201,3 +1201,13 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added a scoped leading-container first-item rule, matching 21:9 desktop and 16:9 narrow-screen image behavior, while preserving the existing regular-grid rule.
 - Expanded the content presentation contract to cover both Joomla category blog output paths and documented the distinction.
 - CI verification and package refresh are required before this change is considered released. No live Joomla 6.1.2/browser rendering is claimed.
+
+
+## 2027-01-01 — full 23-position tp=1 preview coverage
+- Resumed the module-position issue in parallel with category/article presentation development after the user reported that the previous seven-home-slot-only correction still did not appear.
+- Re-audited the complete templateDetails.xml position contract against index.php. The earlier implementation exposed only home-01 through home-07 in preview; other positions remained behind countModules() gates, and the declared breadcrumbs position had no jdoc:include call at all.
+- Updated preview detection to an explicit integer check for tp=1. In preview mode, every declared position now bypasses its empty-module gate: topbar, menu, search, banner, paired top/bottom regions, below-top, all seven home slots, main-top/main-bottom, both sidebars, breadcrumbs, footer and debug.
+- Added the missing breadcrumbs module include. Normal non-preview requests retain the existing module-presence conditions and do not create empty layout regions.
+- Added a full manifest-to-template regression test that requires all 23 static jdoc includes and preview-only empty-slot gates; aggregate validation now requires this test. Updated Joomla 6 installation guidance to distinguish global Preview Module Positions from template-style preview.
+- The category lead-story correction is also in this same development stream; its previous CI run completed successfully and published a refreshed package. This 23-position correction is a new source change and awaits its own full CI/package validation.
+- Live Joomla 6.1.2 browser behavior is not claimed until this exact package is installed and verified.

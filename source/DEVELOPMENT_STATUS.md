@@ -334,3 +334,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 ## 2027-01-01 — category lead story coverage for Joomla leading-items output
 - Category editorial styling now covers both regular `.blog-items` and separate Joomla `.items-leading` output. The leading article spans its grid and receives the wide desktop image ratio with a mobile fallback.
 - Added regression coverage for the separate leading container. This is source/contract work; the live category markup still requires Joomla 6.1.2 browser confirmation.
+
+
+## 2027-01-01 — full 23-position tp=1 preview coverage
+- Reworked the tp=1 rendering contract from home-only coverage to all 23 manifest-declared positions. Empty positions are emitted only in preview mode; normal rendering remains conditional on published modules.
+- Added the previously missing breadcrumbs jdoc include and a dedicated regression test comparing the manifest position list with static template include points and preview gates.
+- Clarified in the Joomla 6 installation guide that Preview Module Positions is a Joomla global template option, distinct from the template-style preview link.
+- CI and refreshed installer pending; no live Joomla 6.1.2 result is claimed.

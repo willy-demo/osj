@@ -231,3 +231,9 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 - The prior preview change did not make empty home slots reachable in every template-preview request: their render points remained nested inside the strict active/default home-menu check.
 - Current source corrects this with `$renderHomepage = $isHome || $previewPositions` and a dedicated regression test for all seven slots.
 - Wait for CI and the new installer before production re-test. Live Joomla verification is still outstanding.
+
+
+## Parallel work update — full module-position preview
+- User requested that the unresolved tp=1 issue and the existing content/design work proceed concurrently. The previous category lead-story change is already CI-verified and published.
+- Current source now targets all 23 declared module positions, not only the seven homepage slots. A missing breadcrumbs jdoc insertion was found and added. The new regression test checks manifest parity, static include coverage and preview-only gates.
+- The current patch is pending full CI and package publication. The Joomla global Preview Module Positions option must also be enabled; the installation guide now states this dependency clearly.

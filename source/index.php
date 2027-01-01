@@ -12,7 +12,7 @@ $active = $menu->getActive();
 $default = $menu->getDefault();
 $isHome = $active && $default && (int) $active->id === (int) $default->id;
 // Joomla's tp=1 preview must be able to expose empty homepage module slots.
-$previewPositions = $app->input->getBool('tp');
+$previewPositions = $app->input->getInt('tp', 0) === 1;
 // Template-manager preview can force this template while active/default menu detection
 // does not identify the default home item. Expose all home slots in preview mode.
 $renderHomepage = $isHome || $previewPositions;
@@ -35,9 +35,9 @@ if ($isFinderSearch) {
 if ($isArticleView) {
     $wa->useStyle('template.ourspace.article.style')->useScript('template.ourspace.article.script');
 }
-$hasMenu = $this->countModules('menu');
-$hasLeft = $this->countModules('sidebar-left');
-$hasRight = $this->countModules('sidebar-right');
+$hasMenu = $this->countModules('menu') || $previewPositions;
+$hasLeft = $this->countModules('sidebar-left') || $previewPositions;
+$hasRight = $this->countModules('sidebar-right') || $previewPositions;
 $ratio = (string) $this->params->get('home_columns_ratio', '70:30');
 if (!in_array($ratio, ['70:30', '65:35', '75:25'], true)) { $ratio = '70:30'; }
 $ratioParts = array_map('intval', explode(':', $ratio));
@@ -51,7 +51,7 @@ if ($hasRight) { $bodyClasses[] = 'has-right-sidebar'; }
 if ($hasLeft && $hasRight) { $bodyClasses[] = 'has-two-sidebars'; }
 $pageClass = $active ? trim((string) $active->getParams()->get('pageclass_sfx', '')) : '';
 if ($pageClass !== '') { $bodyClasses[] = preg_replace('/[^a-zA-Z0-9_ -]/', '', $pageClass); }
-$hasHero = $isHome && $this->countModules('banner');
+$hasHero = ($isHome && $this->countModules('banner')) || $previewPositions;
 $homepageSections = [];
 // Module content takes precedence. Avoid a homepage database query when every
 // data-driven slot is already supplied by a published module.
@@ -102,7 +102,7 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
 </head>
 <body class="<?php echo htmlspecialchars(implode(' ', $bodyClasses), ENT_QUOTES, 'UTF-8'); ?>">
 <a class="os-skip-link" href="#os-main"><?php echo htmlspecialchars(Text::_('TPL_OURSPACE_SKIP_TO_CONTENT'), ENT_QUOTES, 'UTF-8'); ?></a>
-<?php if ($this->countModules('topbar')) : ?>
+<?php if ($this->countModules('topbar') || $previewPositions) : ?>
   <div class="os-topbar"><jdoc:include type="modules" name="topbar" style="ourspace" /></div>
 <?php endif; ?>
 <header class="os-header<?php echo $hasHero ? ' os-header--overlay' : ''; ?>" data-os-header>
@@ -113,7 +113,7 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
         <jdoc:include type="modules" name="menu" style="none" />
       </nav>
     <?php endif; ?>
-    <?php if ($this->countModules('search')) : ?><div class="os-header__search"><jdoc:include type="modules" name="search" style="none" /></div><?php endif; ?>
+    <?php if ($this->countModules('search') || $previewPositions) : ?><div class="os-header__search"><jdoc:include type="modules" name="search" style="none" /></div><?php endif; ?>
     <?php if ($hasMenu) : ?>
       <button class="os-menu-toggle" type="button" aria-expanded="false" aria-controls="os-navigation-panel" data-os-menu-toggle>
         <span class="os-menu-toggle__label"><?php echo htmlspecialchars(Text::_('TPL_OURSPACE_MENU'), ENT_QUOTES, 'UTF-8'); ?></span><span class="os-menu-toggle__icon" aria-hidden="true"></span>
@@ -122,7 +122,7 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
   </div>
 </header>
 <?php if ($hasHero) : ?><section class="os-hero" aria-label="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_FEATURED'), ENT_QUOTES, 'UTF-8'); ?>"><jdoc:include type="modules" name="banner" style="ourspace" /></section><?php endif; ?>
-<?php if ($this->countModules('below-top')) : ?><div class="os-below-top"><jdoc:include type="modules" name="below-top" style="ourspace" /></div><?php endif; ?>
+<?php if ($this->countModules('below-top') || $previewPositions) : ?><div class="os-below-top"><jdoc:include type="modules" name="below-top" style="ourspace" /></div><?php endif; ?>
 <?php if ($renderHomepage) : ?>
   <?php if ($showHomePrimary || $showHomeSecondary) : ?>
     <section class="os-home-feature<?php echo $homeFeatureClass; ?>" style="--os-home-primary:<?php echo $ratioPrimary; ?>;--os-home-secondary:<?php echo $ratioSecondary; ?>">
@@ -136,26 +136,27 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
   <?php if ($this->countModules('home-06')) : ?><section class="os-home-section os-home-section--6"><jdoc:include type="modules" name="home-06" style="ourspace" /></section><?php elseif (!empty($homepageSectionsByPosition['home-06']['articles'])) : $sections = [$homepageSectionsByPosition['home-06']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><section class="os-home-section os-home-section--6"><jdoc:include type="modules" name="home-06" style="ourspace" /></section><?php endif; ?>
   <?php if ($this->countModules('home-07') || $previewPositions) : ?><section class="os-home-section os-home-section--7"><jdoc:include type="modules" name="home-07" style="ourspace" /></section><?php endif; ?>
 <?php endif; ?>
-<?php if ($this->countModules('top-a or top-b')) : ?><div class="os-paired-region os-paired-region--top">
-  <?php if ($this->countModules('top-a')) : ?><div><jdoc:include type="modules" name="top-a" style="ourspace" /></div><?php endif; ?>
-  <?php if ($this->countModules('top-b')) : ?><div><jdoc:include type="modules" name="top-b" style="ourspace" /></div><?php endif; ?>
+<?php if ($this->countModules('top-a or top-b') || $previewPositions) : ?><div class="os-paired-region os-paired-region--top">
+  <?php if ($this->countModules('top-a') || $previewPositions) : ?><div><jdoc:include type="modules" name="top-a" style="ourspace" /></div><?php endif; ?>
+  <?php if ($this->countModules('top-b') || $previewPositions) : ?><div><jdoc:include type="modules" name="top-b" style="ourspace" /></div><?php endif; ?>
 </div><?php endif; ?>
-<?php if ($this->countModules('main-top')) : ?><div class="os-main-top"><jdoc:include type="modules" name="main-top" style="ourspace" /></div><?php endif; ?>
+<?php if ($this->countModules('main-top') || $previewPositions) : ?><div class="os-main-top"><jdoc:include type="modules" name="main-top" style="ourspace" /></div><?php endif; ?>
 <div class="os-page-layout">
   <?php if ($hasLeft) : ?><aside class="os-sidebar os-sidebar--left"><jdoc:include type="modules" name="sidebar-left" style="ourspace" /></aside><?php endif; ?>
   <main id="os-main" class="os-main" tabindex="-1">
+    <?php if ($this->countModules('breadcrumbs') || $previewPositions) : ?><div class="os-breadcrumbs"><jdoc:include type="modules" name="breadcrumbs" style="ourspace" /></div><?php endif; ?>
     <jdoc:include type="message" />
     <jdoc:include type="component" />
   </main>
   <?php if ($hasRight) : ?><aside class="os-sidebar os-sidebar--right"><jdoc:include type="modules" name="sidebar-right" style="ourspace" /></aside><?php endif; ?>
 </div>
-<?php if ($this->countModules('main-bottom')) : ?><div class="os-main-bottom"><jdoc:include type="modules" name="main-bottom" style="ourspace" /></div><?php endif; ?>
-<?php if ($this->countModules('bottom-a or bottom-b')) : ?><div class="os-paired-region os-paired-region--bottom">
-  <?php if ($this->countModules('bottom-a')) : ?><div><jdoc:include type="modules" name="bottom-a" style="ourspace" /></div><?php endif; ?>
-  <?php if ($this->countModules('bottom-b')) : ?><div><jdoc:include type="modules" name="bottom-b" style="ourspace" /></div><?php endif; ?>
+<?php if ($this->countModules('main-bottom') || $previewPositions) : ?><div class="os-main-bottom"><jdoc:include type="modules" name="main-bottom" style="ourspace" /></div><?php endif; ?>
+<?php if ($this->countModules('bottom-a or bottom-b') || $previewPositions) : ?><div class="os-paired-region os-paired-region--bottom">
+  <?php if ($this->countModules('bottom-a') || $previewPositions) : ?><div><jdoc:include type="modules" name="bottom-a" style="ourspace" /></div><?php endif; ?>
+  <?php if ($this->countModules('bottom-b') || $previewPositions) : ?><div><jdoc:include type="modules" name="bottom-b" style="ourspace" /></div><?php endif; ?>
 </div><?php endif; ?>
-<?php if ($this->countModules('footer')) : ?><footer class="os-footer"><jdoc:include type="modules" name="footer" style="ourspace" /></footer><?php endif; ?>
+<?php if ($this->countModules('footer') || $previewPositions) : ?><footer class="os-footer"><jdoc:include type="modules" name="footer" style="ourspace" /></footer><?php endif; ?>
 <?php if ($showBackToTop) : ?><button class="os-back-to-top" type="button" data-os-back-to-top aria-label="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_BACK_TO_TOP'), ENT_QUOTES, 'UTF-8'); ?>" hidden>↑</button><?php endif; ?>
-<?php if ($this->countModules('debug')) : ?><jdoc:include type="modules" name="debug" style="none" /><?php endif; ?>
+<?php if ($this->countModules('debug') || $previewPositions) : ?><jdoc:include type="modules" name="debug" style="none" /><?php endif; ?>
 </body>
 </html>
