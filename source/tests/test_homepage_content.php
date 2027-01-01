@@ -139,7 +139,8 @@ namespace {
     $assert($sections[0]['category_url'] !== '', 'section category link uses Joomla category route helper');
     $assert(count($db->executions) === 12, 'fetch performs separate category-resolution and bounded article queries per section');
     $assert($db->executions[1]['limit'] === 4, 'article query applies the section result limit');
-    $assert(strpos($db->executions[1]['sql'], "'markets'") !== false, 'article query filters by section category alias');
+    $assert(strpos($db->executions[1]['sql'], '`c`.`id` = 4') !== false, 'article query is bound to the exact resolved category row');
+    $assert(strpos($db->executions[1]['sql'], '#__associations') === false, 'article query does not re-resolve or broaden the category association group');
     $assert(strpos($db->executions[0]['sql'], '#__associations') !== false, 'category resolver uses explicit multilingual category associations');
     $assert(strpos($db->executions[0]['sql'], "'com_categories.item'") !== false, 'category resolver uses Joomla category association context');
     $assert(strpos($db->executions[0]['sql'], "`c`.`language` IN ('en-GB', '*')") !== false, 'resolved category must match active language or all-language fallback');
@@ -176,6 +177,7 @@ namespace {
     $assert($zhSections[0]['articles'][0]['category_id'] === 44 && strpos($zhSections[0]['articles'][0]['url'], 'catid=44') !== false, 'Chinese article cards also route with their actual translated category ID');
     $assert(strpos($zhDb->executions[0]['sql'], "'zh-CN'") !== false, 'Chinese resolver queries the active language');
     $assert(strpos($zhDb->executions[0]['sql'], "'markets'") !== false, 'Chinese resolver locates the canonical category through its association group');
+    $assert(strpos($zhDb->executions[1]['sql'], '`c`.`id` = 44') !== false, 'Chinese article query is restricted to the exact translated category used by its route');
 
     $emptyCategoryDb = new FakeDatabase();
     $emptyCategoryDb->articleRows = [];

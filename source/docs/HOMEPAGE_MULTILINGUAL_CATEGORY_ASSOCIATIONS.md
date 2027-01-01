@@ -15,7 +15,7 @@ The homepage editorial sections retain stable canonical English aliases (`market
 - Invalid aliases/languages, missing associations, unpublished categories, wrong extensions, and inaccessible categories fail closed to category ID `0` and no category route.
 - The category route is generated from the resolved category ID with Joomla's native `ContentRouteHelper::getCategoryRoute()` and `Route::_()`. The template does not invent menu `Itemid` values.
 
-Article retrieval continues to enforce article and category publication, extension, access, active-language/`*`, and publication-window constraints. The resolved category ID no longer depends on whether any articles exist, so an empty but valid translated category still has a working “View all” destination.
+Article retrieval is bound to the exact resolved category ID used by the section's “View all” route. It also enforces article and category publication, extension, access, active-language/`*`, and publication-window constraints. It does not repeat the alias/association-group predicate: doing so could mix articles from duplicate canonical-alias groups while the category route targets only one resolved row. The resolved category ID does not depend on whether any articles exist, so an empty but valid translated category still has a working “View all” destination.
 
 ## Verification
 

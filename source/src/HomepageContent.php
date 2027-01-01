@@ -87,7 +87,11 @@ final class OurSpaceHomepageContent
                 ->where($db->quoteName('a.state') . ' = 1')
                 ->where($db->quoteName('c.published') . ' = 1')
                 ->where($db->quoteName('c.extension') . ' = ' . $db->quote('com_content'))
-                ->where(self::categoryAssociationFilter($db, $definition['alias']))
+                // Bind article retrieval to the exact category row already
+                // resolved for the section. Re-running the alias/association
+                // predicate here could mix rows from duplicate alias groups
+                // while the View all link points at only one category.
+                ->where($db->quoteName('c.id') . ' = ' . (int) $categoryId)
                 ->where($db->quoteName('a.access') . ' IN (' . implode(',', $levels) . ')')
                 ->where($db->quoteName('c.access') . ' IN (' . implode(',', $levels) . ')')
                 ->where($db->quoteName('a.language') . ' IN (' . $db->quote($language) . ', ' . $db->quote('*') . ')')
