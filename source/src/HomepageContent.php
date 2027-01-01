@@ -17,9 +17,9 @@ use Joomla\Component\Content\Site\Helper\RouteHelper as ContentRouteHelper;
 final class OurSpaceHomepageContent
 {
     /** The six editorial sections and their template positions. */
-    public static function definitions(): array
+    public static function definitions(?array $positions = null): array
     {
-        return [
+        $definitions = [
             ['key' => 'MARKETS', 'alias' => 'markets', 'position' => 'home-01', 'limit' => 4],
             ['key' => 'INVESTING', 'alias' => 'investing', 'position' => 'home-02', 'limit' => 4],
             ['key' => 'ECONOMY', 'alias' => 'economy', 'position' => 'home-03', 'limit' => 3],
@@ -27,10 +27,26 @@ final class OurSpaceHomepageContent
             ['key' => 'TECHNOLOGY', 'alias' => 'technology', 'position' => 'home-05', 'limit' => 3],
             ['key' => 'INSIGHTS', 'alias' => 'insights', 'position' => 'home-06', 'limit' => 4],
         ];
+
+        if ($positions === null) {
+            return $definitions;
+        }
+
+        $positions = array_values(array_unique(array_filter(
+            $positions,
+            static fn ($position): bool => is_string($position)
+                && preg_match('/^home-0[1-6]$/', $position) === 1
+        )));
+
+        return array_values(array_filter(
+            $definitions,
+            static fn (array $definition): bool => in_array($definition['position'], $positions, true)
+        ));
     }
 
     /**
-     * Fetch all configured sections.
+     * Fetch only the requested configured sections; null preserves the full
+     * six-section behaviour for callers that need the complete editorial set.
      *
      * @param object $db Joomla database driver.
      * @param string $language Active content language (for example en-GB).
@@ -39,13 +55,14 @@ final class OurSpaceHomepageContent
      * @param string[]|null $positions Exact data-driven positions to retrieve; null means all.
      * @return array<int, array{key:string,alias:string,position:string,articles:array}>
      */
-    public static function fetch($db, string $language, array $viewLevels, int $defaultLimit = 4, ?string $now = null): array
+    public static function fetch($db, string $language, array $viewLevels, int $defaultLimit = 4, ?string $now = null, ?array $positions = null): array
     {
         $levels = array_values(array_unique(array_filter(array_map('intval', $viewLevels), static function ($level) {
             return $level > 0;
         })));
 
-        if (!$levels || !preg_match('/^[a-z]{2}-[A-Z]{2}$/', $language)) {
+        $definitions = self::definitions($positions);
+        if (!$levels || !$definitions || !preg_match('/^[a-z]{2}-[A-Z]{2}$/', $language)) {
             return [];
         }
         // All clock generation and validation is delegated to Joomla's Date
@@ -60,7 +77,7 @@ final class OurSpaceHomepageContent
         $quotedNullDate = $db->quote($nullDate);
 
         $sections = [];
-        foreach (self::definitions() as $definition) {
+        foreach ($definitions as $definition) {
             $limit = min(12, max(1, (int) ($definition['limit'] ?: $defaultLimit)));
             // Resolve the translated category independently of article results.
             // A valid category must still have a working "View all" route when
