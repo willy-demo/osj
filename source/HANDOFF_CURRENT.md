@@ -1,11 +1,13 @@
-# Our Space — current handoff (installer batch42; CI passed 2027-01-01)
+# Our Space — current handoff (installer batch42 refreshed; CI passed 2027-01-01)
 
-## Current verified checkpoint — installer batch42 (2027-01-01)
-- Latest source correction: `7918df8f560fd88178da4e457b92d4d553cee63a`; complete CI run `53134451068` passed. Publication commit: `938c9003d5a4f12fd0aaad2ba5ee6912fb3710cd`.
-- Installer: `releases/tpl_ourspace_0.2.6_batch42.zip` (47,632 bytes), SHA-256 sidecar `491dcba2760c41754b948d42817fc30c51d60e1c2c1554620c807ca15f7af09a`.
-- Source snapshot: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz` (167,764 bytes), SHA-256 sidecar `ccfe7636e14f128bb349311f58b3e6a541cd83c4c8bfac58eb61a0178c138e28`.
-- Sidecar values were read back from GitHub; binary archive bytes were not independently downloaded and re-hashed. Live Joomla 6.1.2 installation, database, browser, and production acceptance remain unverified.
-
+## Current verified checkpoint — installer batch42 refreshed (2027-01-01)
+- Latest source commit: `403d5503bd532c9412c1c24e60318a984f4aec1b`. GitHub Actions run `53135672502` completed successfully, including cumulative source validation, installer ZIP build, source archive build, and publication.
+- Publication commit: `29e7b3b4ab8b684c2bbc50660b18687724f30c87`.
+- Current installer: `releases/tpl_ourspace_0.2.6_batch42.zip`; current source snapshot: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`. Read each adjacent `.sha256` sidecar for the current generated digest; the CI refresh changes the artifact bytes and sidecar values.
+- Article navigation now accepts the same conservative BCP-47 language-tag pattern as the article route adapter. Regression coverage exercises `zh-Hans`, `sr-Latn-RS`, `es-419`, `en-GB`, and malformed tags. The original tag is passed unchanged into article and category language predicates.
+- The Joomla 6.1.2 native category pagination/language routing audit found no reason to replace Joomla's own pagination or add a manually forced `lang` parameter.
+- Git Tree guard before the language-tag correction: 118 entries / 99 blobs; only five explicitly reviewed source, test, work-log, status and documentation paths changed. CI then validated the committed cumulative source tree and generated installer/archive.
+- Not verified: live Joomla 6.1.2 installation, production database association rows, real browser URL/Itemid behavior, visual/assistive-technology acceptance, and production deployment. CI success does not replace these checks.
 
 ## Restore point
 - Authoritative baseline: committed repository `source/` directory. The latest verified cumulative archive is in `releases/`.

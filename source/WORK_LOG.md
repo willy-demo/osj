@@ -1308,3 +1308,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Widened only the language-tag validation to the same conservative BCP-47 token pattern used by the article route adapter. The original language tag is passed unchanged into article and category language predicates; malformed values still fail closed before database access.
 - Added regression coverage for `zh-Hans`, `sr-Latn-RS`, `es-419`, and `en-GB`, plus malformed tags. No SQL route construction, access-level filtering, publication filtering, category scoping, or route helper behavior was changed.
 - Source-level tests run through CI are required; live Joomla 6.1.2 language-tag records and rendered navigation links remain a runtime verification item.
+
+
+## 2027-01-01 — CI verification for article navigation language-tag correction
+- Source commit `403d5503bd532c9412c1c24e60318a984f4aec1b` was validated by GitHub Actions run `53135672502`; the complete validation suite, installer build, reproducible source archive build, source exposure and publication steps all succeeded.
+- Publication commit `29e7b3b4ab8b684c2bbc50660b18687724f30c87` refreshed the installer and source archive under their batch42 release paths. Their adjacent SHA-256 sidecars are the authoritative current digests; prior batch42 sidecar values were superseded by this refresh.
+- Live Joomla 6.1.2 installation, database association rows, browser navigation and deployment remain unverified.
