@@ -34,7 +34,8 @@
 
 ## 2027-01-01 — homepage selective data retrieval
 - The homepage template now passes only positions without published modules to the data provider; the provider filters its canonical definitions before any database access. This avoids category/article queries for module-supplied sections while preserving the default all-sections API for other callers.
-- Added a selective-loading regression test and registered it in the aggregate validator. CI/package verification is pending; no live Joomla 6.1.2 database or browser verification is claimed.
+- Added selective-loading coverage for canonical order, invalid/module-only positions, empty selections and exact category/article query counts. CI run 53108744711 passed complete source validation, installer build and source archive build; CI-generated publication was read back on main.
+- No live Joomla 6.1.2 database or browser verification is claimed.
 
 ## Next development focus
 - Continue checking Joomla 6 native menu behavior, nested-level settings, language module placement and cross-page navigation.
@@ -269,3 +270,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Audited the homepage-specific status note against the current source tree. Its 2026-12-26 checkpoint incorrectly stated that no complete template `index.php` existed and that homepage rendering was not integrated, although the active entry point now renders module and data-driven homepage positions.
 - Replaced the obsolete implementation claims with a historical-checkpoint notice and pointers to the canonical current status and chronological work log. This avoids maintaining two competing homepage status reports.
 - No production template behavior changed. Real Joomla 6.1.2 installation, database, browser and assistive-technology acceptance remain unverified unless separately recorded as performed.
+
+
+## 2027-01-01 — skip empty article query when homepage category is unresolved
+- Extended the homepage provider audit beyond the newly fixed position filter. A requested section whose category resolver returns no visible category still proceeded to execute an article query constrained to `c.id = 0`; that query is guaranteed to return no rows.
+- The provider now preserves the full section result shape (`key`, `alias`, `position`, zero category ID, empty category URL, empty articles) and continues without building/executing the article query.
+- Added an integration assertion that records database executions and proves an unresolved category performs only the category-resolution query, while preserving the expected empty section contract.
+- CI and package verification for this follow-up are pending. This does not claim live Joomla 6.1.2 database/browser verification.

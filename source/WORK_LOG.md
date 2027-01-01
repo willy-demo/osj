@@ -1136,4 +1136,18 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added regression coverage for canonical order, deduplication, invalid positions, the module-only `home-07` position and empty selections. Added a database-adapter integration assertion proving one requested section triggers only one category-resolution query plus one article query, and that unrelated categories are not resolved. Registered the new test in both the standalone test glob and the aggregate validator.
 
 ### Verification boundary
-- Awaiting the exact GitHub Actions run, installer build and published-source read-back. The change optimizes query scope; it does not claim live Joomla 6.1.2 database or browser verification.
+- CI run 53108744711 completed successfully: full source validation, installer ZIP build and reproducible source archive build passed; the CI-generated publication was read back from main.
+- The test database adapter and SQLite integration checks are not a live Joomla 6.1.2 database or browser verification.
+
+## 2027-01-01 — skip homepage article query for unresolved categories
+
+### Audit finding
+- The selective-loading change correctly restricted work to missing data-driven positions, but the provider still issued an article query when category resolution returned ID 0. Since the article query is constrained by `c.id = 0`, it cannot return a row and is unnecessary database work.
+
+### Change
+- Preserve the normal empty section record and skip article query construction/execution whenever the requested category is unresolved or not visible to the current language/access context.
+- Added an integration test that checks the exact query count and validates the empty-section output shape.
+
+### Verification boundary
+- CI and package build for this follow-up are pending. The previous selective-loading CI success does not count as verification of this new change.
+- No live Joomla 6.1.2 runtime/database/browser verification is claimed.

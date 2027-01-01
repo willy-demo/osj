@@ -88,6 +88,19 @@ final class OurSpaceHomepageContent
             if ($categoryId > 0) {
                 $categoryRoute = ContentRouteHelper::getCategoryRoute($categoryId, $language);
                 $categoryUrl = Route::_($categoryRoute);
+            } else {
+                // A missing/unpublished/inaccessible category cannot produce
+                // article rows. Preserve the section contract without issuing
+                // a guaranteed-empty content query.
+                $sections[] = [
+                    'key' => $definition['key'],
+                    'alias' => $definition['alias'],
+                    'position' => $definition['position'],
+                    'category_id' => 0,
+                    'category_url' => '',
+                    'articles' => [],
+                ];
+                continue;
             }
 
             $query = $db->getQuery(true)

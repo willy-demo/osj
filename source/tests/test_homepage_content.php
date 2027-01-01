@@ -375,5 +375,28 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
     $assert(count($selectiveSections) === 1 && $selectiveSections[0]['position'] === 'home-03', 'selective homepage retrieval returns only the requested section');
     $assert(strpos($selectiveDb->executions[0]['sql'], "'economy'") !== false && strpos($selectiveDb->executions[0]['sql'], "'markets'") === false, 'selective homepage retrieval resolves only the requested section category');
 
+    // If the category cannot be resolved (unpublished, inaccessible, or
+    // missing), querying articles with c.id = 0 is guaranteed to return none.
+    // The provider must preserve the empty section contract and stop after
+    // the resolver query.
+    $missingCategoryDb = new FakeDatabase();
+    $missingCategoryDb->categoryResult = 0;
+    $missingCategorySections = OurSpaceHomepageContent::fetch(
+        $missingCategoryDb,
+        'en-GB',
+        [1],
+        4,
+        '2026-12-27 12:00:00',
+        ['home-03']
+    );
+    $assert(count($missingCategoryDb->executions) === 1, 'unresolved homepage category skips the guaranteed-empty article query');
+    $assert(
+        count($missingCategorySections) === 1
+            && $missingCategorySections[0]['category_id'] === 0
+            && $missingCategorySections[0]['category_url'] === ''
+            && $missingCategorySections[0]['articles'] === [],
+        'unresolved category preserves the complete empty-section data contract'
+    );
+
     echo "Homepage content tests: {$assertions} assertions passed.\n";
 }
