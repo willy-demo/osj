@@ -1173,3 +1173,11 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Applied the same Joomla 6.1.2 parent-registry bootstrap to both files before preset resolution.
 - Expanded the existing asset-loading contract and aggregate validator from two to all four render entry points. The regression contract now requires exactly four registrations and validates ordering in each shell.
 - This closes the call-site scope for the four template PHP render entry points. CI/package verification pending; production confirmation still requires installing the corrected ZIP and testing normal, component-only, error and offline rendering on the target site.
+
+
+## 2027-01-01 — expose empty homepage module positions in Joomla preview
+- User reported that the Joomla template module-position preview did not show the seven homepage slots when no modules had been assigned.
+- Root cause: homepage output was guarded by `countModules()`/data availability, so empty slots never reached Joomla's `tp=1` position-preview renderer. The `home-03` through `home-07` jdoc names were also generated dynamically inside a PHP loop, preventing reliable static discovery of each position.
+- Added explicit `tp=1` detection and preview-only empty-slot output for `home-01` through `home-07`; replaced the dynamic jdoc name loop with seven explicit static module includes. Normal frontend output remains conditional and empty slots are not rendered during ordinary visits.
+- Expanded homepage data-loading tests and the aggregate validator to require all seven static jdoc position names and preview-mode empty-slot behavior. Added Joomla backend steps to the installation guide.
+- CI/package verification pending. Production preview must be rechecked on `space.xo.je` after installing the refreshed package with Joomla's Preview Module Positions option enabled.

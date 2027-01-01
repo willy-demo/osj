@@ -11,6 +11,8 @@ $menu = $app->getMenu();
 $active = $menu->getActive();
 $default = $menu->getDefault();
 $isHome = $active && $default && (int) $active->id === (int) $default->id;
+// Joomla's tp=1 preview must be able to expose empty homepage module slots.
+$previewPositions = $app->input->getBool('tp');
 
 $wa = $this->getWebAssetManager();
 // A child template has its own asset registry; explicitly load the parent registry before using Cassiopeia presets.
@@ -82,6 +84,8 @@ foreach ($homepageSections as $homepageSection) {
 }
 $hasHomePrimary = $isHome && ($this->countModules('home-01') || !empty($homepageSectionsByPosition['home-01']['articles']));
 $hasHomeSecondary = $isHome && ($this->countModules('home-02') || !empty($homepageSectionsByPosition['home-02']['articles']));
+$showHomePrimary = $hasHomePrimary || ($isHome && $previewPositions);
+$showHomeSecondary = $hasHomeSecondary || ($isHome && $previewPositions);
 $homeFeatureClass = $hasHomePrimary && !$hasHomeSecondary ? ' os-home-feature--primary-only' : ((!$hasHomePrimary && $hasHomeSecondary) ? ' os-home-feature--secondary-only' : '');
 $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
 ?>
@@ -117,16 +121,17 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
 <?php if ($hasHero) : ?><section class="os-hero" aria-label="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_FEATURED'), ENT_QUOTES, 'UTF-8'); ?>"><jdoc:include type="modules" name="banner" style="ourspace" /></section><?php endif; ?>
 <?php if ($this->countModules('below-top')) : ?><div class="os-below-top"><jdoc:include type="modules" name="below-top" style="ourspace" /></div><?php endif; ?>
 <?php if ($isHome) : ?>
-  <?php if ($hasHomePrimary || $hasHomeSecondary) : ?>
+  <?php if ($showHomePrimary || $showHomeSecondary) : ?>
     <section class="os-home-feature<?php echo $homeFeatureClass; ?>" style="--os-home-primary:<?php echo $ratioPrimary; ?>;--os-home-secondary:<?php echo $ratioSecondary; ?>">
-      <?php if ($hasHomePrimary) : ?><div class="os-home-feature__primary"><?php if ($this->countModules('home-01')) : ?><jdoc:include type="modules" name="home-01" style="ourspace" /><?php elseif (!empty($homepageSectionsByPosition['home-01']['articles'])) : $sections = [$homepageSectionsByPosition['home-01']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; endif; ?></div><?php endif; ?>
-      <?php if ($hasHomeSecondary) : ?><div class="os-home-feature__secondary"><?php if ($this->countModules('home-02')) : ?><jdoc:include type="modules" name="home-02" style="ourspace" /><?php elseif (!empty($homepageSectionsByPosition['home-02']['articles'])) : $sections = [$homepageSectionsByPosition['home-02']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; endif; ?></div><?php endif; ?>
+      <?php if ($showHomePrimary) : ?><div class="os-home-feature__primary"><?php if ($this->countModules('home-01')) : ?><jdoc:include type="modules" name="home-01" style="ourspace" /><?php elseif (!empty($homepageSectionsByPosition['home-01']['articles'])) : $sections = [$homepageSectionsByPosition['home-01']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><jdoc:include type="modules" name="home-01" style="ourspace" /><?php endif; ?></div><?php endif; ?>
+      <?php if ($showHomeSecondary) : ?><div class="os-home-feature__secondary"><?php if ($this->countModules('home-02')) : ?><jdoc:include type="modules" name="home-02" style="ourspace" /><?php elseif (!empty($homepageSectionsByPosition['home-02']['articles'])) : $sections = [$homepageSectionsByPosition['home-02']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><jdoc:include type="modules" name="home-02" style="ourspace" /><?php endif; ?></div><?php endif; ?>
     </section>
   <?php endif; ?>
-  <?php for ($i = 3; $i <= 7; $i++) : $position = 'home-0' . $i; ?>
-    <?php if ($this->countModules($position)) : ?><section class="os-home-section os-home-section--<?php echo $i; ?>"><jdoc:include type="modules" name="<?php echo $position; ?>" style="ourspace" /></section>
-    <?php elseif ($i <= 6 && !empty($homepageSectionsByPosition[$position]['articles'])) : $sections = [$homepageSectionsByPosition[$position]]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; endif; ?>
-  <?php endfor; ?>
+  <?php if ($this->countModules('home-03')) : ?><section class="os-home-section os-home-section--3"><jdoc:include type="modules" name="home-03" style="ourspace" /></section><?php elseif (!empty($homepageSectionsByPosition['home-03']['articles'])) : $sections = [$homepageSectionsByPosition['home-03']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><section class="os-home-section os-home-section--3"><jdoc:include type="modules" name="home-03" style="ourspace" /></section><?php endif; ?>
+  <?php if ($this->countModules('home-04')) : ?><section class="os-home-section os-home-section--4"><jdoc:include type="modules" name="home-04" style="ourspace" /></section><?php elseif (!empty($homepageSectionsByPosition['home-04']['articles'])) : $sections = [$homepageSectionsByPosition['home-04']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><section class="os-home-section os-home-section--4"><jdoc:include type="modules" name="home-04" style="ourspace" /></section><?php endif; ?>
+  <?php if ($this->countModules('home-05')) : ?><section class="os-home-section os-home-section--5"><jdoc:include type="modules" name="home-05" style="ourspace" /></section><?php elseif (!empty($homepageSectionsByPosition['home-05']['articles'])) : $sections = [$homepageSectionsByPosition['home-05']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><section class="os-home-section os-home-section--5"><jdoc:include type="modules" name="home-05" style="ourspace" /></section><?php endif; ?>
+  <?php if ($this->countModules('home-06')) : ?><section class="os-home-section os-home-section--6"><jdoc:include type="modules" name="home-06" style="ourspace" /></section><?php elseif (!empty($homepageSectionsByPosition['home-06']['articles'])) : $sections = [$homepageSectionsByPosition['home-06']]; include __DIR__ . '/html/layouts/ourspace/homepage-sections.php'; ?><?php elseif ($previewPositions) : ?><section class="os-home-section os-home-section--6"><jdoc:include type="modules" name="home-06" style="ourspace" /></section><?php endif; ?>
+  <?php if ($this->countModules('home-07') || $previewPositions) : ?><section class="os-home-section os-home-section--7"><jdoc:include type="modules" name="home-07" style="ourspace" /></section><?php endif; ?>
 <?php endif; ?>
 <?php if ($this->countModules('top-a or top-b')) : ?><div class="os-paired-region os-paired-region--top">
   <?php if ($this->countModules('top-a')) : ?><div><jdoc:include type="modules" name="top-a" style="ourspace" /></div><?php endif; ?>

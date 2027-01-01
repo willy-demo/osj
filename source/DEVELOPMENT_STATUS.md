@@ -313,3 +313,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 ## 2027-01-01 — expanded parent asset fix to all render shells
 - Follow-up audit found the same Cassiopeia preset call in `error.php` and `offline.php`; both now register the parent manifest before calling `usePreset()`.
 - Asset regression checks now cover `index.php`, `component.php`, `error.php` and `offline.php`. Corrected CI/package run pending.
+
+
+## 2027-01-01 — homepage module-position preview correction
+- Fixed missing empty `home-01` to `home-07` markers in Joomla `tp=1` preview. Empty positions are now emitted only in preview mode; normal frontend layout remains unchanged.
+- Replaced PHP-generated jdoc position names with explicit static includes for all seven home positions so Joomla can discover them reliably.
+- Regression tests, validator and installation guide updated. CI/package verification pending.

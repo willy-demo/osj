@@ -215,3 +215,9 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 ## Parent asset registry call-site closure
 - All four render entry points now register the site Cassiopeia asset manifest before using the LTR/RTL preset: `index.php`, `component.php`, `error.php`, and `offline.php`.
 - Regression tests enforce all four call sites and call ordering. The earlier two-shell fix is superseded by this complete four-shell correction.
+
+
+## Homepage module-position preview follow-up
+- User reported that empty `home-01` through `home-07` positions were absent from Joomla template position preview.
+- Source correction now detects `tp=1`, exposes empty home slots in preview only, and uses explicit static jdoc names for each of the seven positions. Ordinary homepage output remains conditional.
+- Added regression coverage and installation documentation. Await CI and installer publication; then verify the preview on the live Joomla site.

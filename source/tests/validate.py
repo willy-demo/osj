@@ -271,12 +271,20 @@ if 'os-home-cards' not in homepage_layout or 'loading=\"lazy\"' not in homepage_
 if 'tabindex=\"-1\" aria-hidden=\"true\"' not in homepage_layout or 'alt=\"\" loading=\"lazy\"' not in homepage_layout:
     errors.append('Decorative linked homepage thumbnails must be removed from the accessibility tree and use empty alt text')
 for position in expected:
-    if position in ('home-03','home-04','home-05','home-06','home-07'):
-        continue
     if position != 'breadcrumbs' and position not in index:
         errors.append(f'Declared position not referenced in template: {position}')
-if 'for ($i = 3; $i <= 7; $i++)' not in index:
-    errors.append('Homepage position loop home-03..home-07 missing')
+# All seven homepage positions must have static jdoc names so Joomla's tp=1
+# preview renderer can identify empty positions; a PHP-generated name is opaque.
+for position_number in range(1, 8):
+    position = f'home-0{position_number}'
+    if f'name="{position}"' not in index:
+        errors.append(f'Homepage position preview requires a static jdoc include for {position}')
+if 'name="<?php echo $position; ?>"' in index:
+    errors.append('Homepage positions must not use a dynamic jdoc name; Joomla preview cannot discover it reliably')
+if "$previewPositions = $app->input->getBool('tp');" not in index:
+    errors.append('Homepage module positions must detect Joomla tp=1 preview mode')
+if '$showHomePrimary = $hasHomePrimary || ($isHome && $previewPositions);' not in index or '$showHomeSecondary = $hasHomeSecondary || ($isHome && $previewPositions);' not in index:
+    errors.append('Empty home-01/home-02 slots must remain renderable in Joomla position preview mode')
 if 'name="banner" style="ourspace"' not in index:
     errors.append('Hero banner must use the registered Our Space module chrome')
 if 'style="html5"' in index:
@@ -297,8 +305,6 @@ for position in expected:
         if position in module_renders:
             errors.append('Breadcrumbs position is declared but must not be rendered')
         continue
-    if position in ('home-03', 'home-04', 'home-05', 'home-06', 'home-07'):
-        continue  # These five positions are emitted by the single bounded PHP loop.
     if module_renders.count(position) != 1:
         errors.append(f'Module position {position} must have exactly one render point; found {module_renders.count(position)}')
 if 'id="os-navigation-panel"' not in index or 'aria-controls="os-navigation-panel"' not in index:
