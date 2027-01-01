@@ -37,6 +37,13 @@ $unquotedCollision = OurSpaceArticlePresentation::buildTableOfContents('<p id=ma
 $assert($unquotedCollision['items'][0]['id'] === 'macro-risk-2', 'Unquoted heading ID collision with body anchor is resolved');
 $assert(strpos($unquotedCollision['html'], 'id="macro-risk-2"') !== false, 'Resolved unquoted heading ID is written to rendered HTML');
 
+$dataIdOnly = OurSpaceArticlePresentation::buildTableOfContents('<p data-id=macro-risk></p><h2>Macro Risk</h2>');
+$assert($dataIdOnly['items'][0]['id'] === 'macro-risk', 'data-id is not incorrectly reserved as a document ID');
+$assert(strpos($dataIdOnly['html'], '<p data-id=macro-risk></p>') !== false, 'Non-id data attribute remains unchanged');
+$dataIdHeading = OurSpaceArticlePresentation::buildTableOfContents('<h2 data-id=macro-risk>Macro Risk</h2>');
+$assert($dataIdHeading['items'][0]['id'] === 'macro-risk', 'data-id on a heading does not masquerade as an author id');
+$assert(strpos($dataIdHeading['html'], '<h2 data-id=macro-risk id="macro-risk">') !== false, 'Generated id is added without overwriting data-id');
+
 $short = str_repeat('market ', 100);
 $assert(OurSpaceArticlePresentation::readingTime($short) === 1, 'Reading time rounds up for short content');
 $assert(OurSpaceArticlePresentation::readingTime(str_repeat('word ', 221)) === 2, 'Reading time rounds up after WPM threshold');

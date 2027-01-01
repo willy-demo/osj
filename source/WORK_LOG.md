@@ -1013,3 +1013,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Heading ID extraction and replacement now accept double-quoted, single-quoted, and unquoted HTML attribute values; replacement normalises the attribute to a safely escaped double-quoted value.
 - Added regression coverage for retaining an unquoted heading ID, normalising its HTML output, and resolving a collision with an unquoted body anchor.
 - Validation is pending GitHub Actions; no Joomla runtime/browser validation is claimed.
+
+
+## Batch 55 — Distinguish `id` from `data-id` in article TOC
+- Fixed an attribute-boundary defect in the document-wide ID reservation scan and heading ID extraction/replacement. A `data-id` attribute could previously be mistaken for an actual HTML `id`, causing false collisions or replacement of the wrong attribute.
+- The ID matcher now rejects attribute-name prefixes such as `data-id` and `aria:id` while retaining quoted and unquoted real `id` attributes.
+- Added regression tests proving `data-id` is neither reserved as an anchor nor overwritten, and that a real generated `id` is added separately.
+- CI validation pending; no Joomla runtime/browser validation is claimed.

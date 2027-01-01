@@ -21,7 +21,7 @@ final class OurSpaceArticlePresentation
         $withoutHeadings = preg_replace('~<h[23]\\b[^>]*>.*?</h[23]>~isu', ' ', $html);
         $used = [];
         if (is_string($withoutHeadings)
-            && preg_match_all("/\\bid\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+))/i", $withoutHeadings, $reservedIds)) {
+            && preg_match_all("/(?<![A-Za-z0-9_:-])id\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+))/i", $withoutHeadings, $reservedIds)) {
             foreach ($reservedIds[0] as $index => $reservedMatch) {
                 $reservedId = $reservedIds[1][$index] !== '' ? $reservedIds[1][$index] : ($reservedIds[2][$index] !== '' ? $reservedIds[2][$index] : $reservedIds[3][$index]);
                 $reservedId = trim(html_entity_decode($reservedId, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
@@ -43,7 +43,7 @@ final class OurSpaceArticlePresentation
                 }
 
                 $id = '';
-                if (preg_match("/\\bid\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+))/i", $attributes, $idMatch)) {
+                if (preg_match("/(?<![A-Za-z0-9_:-])id\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+))/i", $attributes, $idMatch)) {
                     $rawId = $idMatch[1] !== '' ? $idMatch[1] : ($idMatch[2] !== '' ? $idMatch[2] : ($idMatch[3] ?? ''));
                     $id = trim(html_entity_decode($rawId, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
                 }
@@ -59,7 +59,7 @@ final class OurSpaceArticlePresentation
                 $used[$id] = true;
 
                 if (preg_match('/\bid\s*=/i', $attributes)) {
-                    $attributes = preg_replace("/\\bid\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"'=<>\\x60]+)/i", 'id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"', $attributes, 1);
+                    $attributes = preg_replace("/(?<![A-Za-z0-9_:-])id\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"'=<>\\x60]+)/i", 'id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"', $attributes, 1);
                 } else {
                     $attributes .= ' id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"';
                 }

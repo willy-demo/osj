@@ -99,3 +99,7 @@
 
 ## Batch 54
 Pending CI validation: TOC heading ID parser/replacement now supports quoted and unquoted HTML id attributes; regression tests cover normalization and body-anchor collisions. Do not mark as released until the workflow succeeds.
+
+
+## Batch 55
+Pending CI validation: correct HTML attribute boundary matching for TOC IDs; regression tests added for `data-id` preservation and generated ID insertion.

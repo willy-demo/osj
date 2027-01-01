@@ -201,3 +201,7 @@
 
 ### Batch 54 (in progress)
 Addressed unquoted HTML `id` attributes on H2/H3 headings in TOC generation. Added regression tests for preservation, output normalisation, and collisions against unquoted body IDs. CI result pending; this batch is not yet considered validated.
+
+
+### Batch 55 (in progress)
+Corrected HTML attribute-name boundary handling so `data-id` cannot be confused with `id`; added regression coverage. CI pending.

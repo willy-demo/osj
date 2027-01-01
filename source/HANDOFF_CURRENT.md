@@ -195,3 +195,7 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 
 ### Current handoff — Batch 54
 Latest change fixes TOC handling for unquoted heading IDs and adds regression tests. Wait for the matching GitHub Actions run and inspect all job steps before treating this batch as validated. Real Joomla installation/browser visual verification remains outstanding.
+
+
+### Batch 55 handoff
+TOC ID matching now distinguishes the actual `id` attribute from `data-id` and similar names. Verify the associated GitHub Actions run before treating the batch as validated.
