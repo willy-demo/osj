@@ -281,13 +281,13 @@ $assert(OurSpaceHomepageContent::safeMediaPath('images/%25252525252525252e%25252
 
     // A wildcard-language category is a valid canonical anchor only when no
     // en-GB canonical category exists for the section alias.
-    $sqlite->exec("INSERT INTO jos_categories (id, alias, extension, language, published, access) VALUES (40, 'wildcard-markets', 'com_content', '*', 1, 1), (41, 'wildcard-markets-zh', 'com_content', 'zh-CN', 1, 1)");
-    $sqlite->exec("INSERT INTO jos_associations (id, context, key) VALUES (40, 'com_categories.item', 'wildcard-markets-group'), (41, 'com_categories.item', 'wildcard-markets-group')");
+    $sqlite->exec("INSERT INTO jos_categories (id, alias, extension, language, published, access) VALUES (50, 'wildcard-markets', 'com_content', '*', 1, 1), (51, 'wildcard-markets-zh', 'com_content', 'zh-CN', 1, 1)");
+    $sqlite->exec("INSERT INTO jos_associations (id, context, key) VALUES (50, 'com_categories.item', 'wildcard-markets-group'), (51, 'com_categories.item', 'wildcard-markets-group')");
     $wildcardDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($wildcardDb, 'wildcard-markets', 'zh-CN', [1]);
     $wildcardSql = str_replace(['#__categories', '#__associations'], ['jos_categories', 'jos_associations'], $wildcardDb->activeSql);
     $wildcardIds = $sqlite->query($wildcardSql)->fetchAll(PDO::FETCH_COLUMN);
-    $assert(array_map('intval', $wildcardIds) === [41], 'real SQL uses the wildcard canonical anchor when no English anchor exists');
+    $assert(array_map('intval', $wildcardIds) === [51], 'real SQL uses the wildcard canonical anchor when no English anchor exists');
 
     $orphanDb = new FakeDatabase();
     OurSpaceHomepageContent::resolveCategoryId($orphanDb, 'missing-canonical', 'zh-CN', [1]);
