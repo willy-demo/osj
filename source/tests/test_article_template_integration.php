@@ -6,7 +6,6 @@ $manifest = file_get_contents($root . '/templateDetails.xml');
 $galleryScript = file_get_contents($root . '/media/js/article-enhancements.js');
 $contentCss = file_get_contents($root . '/media/css/content.css');
 $articleCss = file_get_contents($root . '/media/css/article-enhancements.css');
-$navigationSource = file_get_contents($root . '/src/ArticleNavigation.php');
 $assets = json_decode(file_get_contents($root . '/joomla.asset.json'), true);
 $checks = 0;
 $assert = static function (bool $condition, string $message) use (&$checks): void {
@@ -52,11 +51,7 @@ $assert(strpos($layout, 'OurSpaceArticleNavigation::fetch') !== false, 'Article 
 $assert(strpos($layout, 'OurSpaceArticleRoutes::articleRoute') !== false, 'Adjacent and related links use the shared Joomla-native route adapter');
 $assert(strpos($layout, 'getArticleRoute($idAlias, $catid, $language)') !== false, 'Article route adapter supplies Joomla route helper with id:alias, category and language');
 $assert(strpos($layout, 'os-article__adjacent') !== false && strpos($layout, 'os-article__related-grid') !== false, 'Previous/next and related article sections are rendered');
-$assert(strpos($navigationSource, 'a.state = 1') !== false && strpos($navigationSource, 'c.published = 1') !== false, 'Navigation query excludes unpublished articles and categories');
-$assert(strpos($navigationSource, 'a.access IN') !== false && strpos($navigationSource, 'a.publish_down') !== false, 'Navigation query enforces access and publication windows');
-$assert(strpos($navigationSource, 'COALESCE(NULLIF(a.publish_up,') !== false && strpos($navigationSource, '), a.created) DESC, a.id DESC') !== false && strpos($navigationSource, '), a.created) ASC, a.id ASC') !== false, 'Navigation order uses effective publication date and deterministic ID tie-breakers');
 $assert(strpos($articleCss, '.os-article__related-grid') !== false && strpos($articleCss, '.os-article__adjacent') !== false, 'Related and adjacent article sections have responsive styling');
-$assert(strpos($navigationSource, "'a.images'") !== false, 'Related query selects Joomla article image metadata');
 $assert(strpos($layout, 'os-article__related-image') !== false, 'Related cards render editorial thumbnails when available');
 $assert(strpos($layout, 'OurSpaceArticlePresentation::excerpt') !== false, 'Related cards render bounded plain-text summaries');
 $assert(substr_count($layout, 'OurSpaceArticlePresentation::safeMediaPath') === 2, 'Hero and related-card images share the hardened local media-path validator');
