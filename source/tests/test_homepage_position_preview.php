@@ -14,7 +14,7 @@ foreach ($required as $token) {
 }
 $start = strpos($index, '<?php if ($renderHomepage) : ?>');
 if ($start === false) { fwrite(STDERR, "Homepage preview wrapper missing\n"); exit(1); }
-$end = strpos($index, "<?php if (\$this->countModules('top-a or top-b'))", $start + strlen('<?php if ($renderHomepage) : ?>'));
+$end = strpos($index, "<?php if (\$this->countModules('top-a or top-b') || \$previewPositions)", $start + strlen('<?php if ($renderHomepage) : ?>'));
 if ($end === false || $end <= $start) { fwrite(STDERR, "Homepage preview wrapper boundary missing or invalid\n"); exit(1); }
 $block = substr($index, $start, $end - $start);
 for ($i = 1; $i <= 7; $i++) {

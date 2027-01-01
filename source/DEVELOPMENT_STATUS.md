@@ -346,3 +346,8 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 ## 2027-01-01 — preview contract test correction
 - Updated the pre-existing homepage data-loading contract to match the explicit Joomla input getInt('tp', 0) === 1 check introduced by the full 23-position preview implementation.
 - The new all-23-position regression test passed in CI; this correction addresses the one stale test expectation that stopped the first run. Full CI/package rerun pending.
+
+
+## 2027-01-01 — preview boundary test alignment
+- Updated the legacy homepage-only preview test to recognize the preview-aware top-a/top-b boundary introduced when all 23 module positions were made visible in tp=1 mode.
+- The all-position preview test and homepage data-loading contract both passed in the preceding run; the remaining failure was only the stale boundary token. Full rerun pending.

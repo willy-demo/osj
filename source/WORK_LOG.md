@@ -1217,3 +1217,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - The first full CI run for the 23-position preview patch correctly caught one stale assertion in the existing homepage data-loading contract, which still expected the previous getBool('tp') implementation.
 - Updated that test to assert the explicit integer tp=1 contract. The new 23-position test itself passed, and the existing homepage preview tests passed; the suite stopped only on this stale assertion.
 - Re-run the complete CI suite and package build before treating this patch as validated.
+
+
+## 2027-01-01 — preview boundary regression-test alignment
+- The next full CI run passed the new 23-position test and the updated homepage data-loading contract, then caught a second stale test boundary that still searched for the old top-a/top-b condition.
+- Updated the existing seven-home-slot test boundary to stop at the new preview-aware top-a/top-b wrapper. No production code change was required for this test-only correction.
+- Run the complete suite again before packaging.

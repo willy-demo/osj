@@ -242,3 +242,8 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 ## tp=1 full-position preview — CI follow-up
 - First run for commit b52bef1a60adc8c420e7f93ee77fe1f04aaf4f8e confirmed the new all-23-position preview test passed. The suite failed on an older homepage data-loading test that still expected getBool('tp').
 - Updated that stale assertion to expect the new explicit getInt('tp', 0) === 1 contract. Await the next complete CI run and package publication.
+
+
+## tp=1 preview test follow-up
+- CI run after the getInt assertion correction passed the new 23-position test and homepage data-loading test, then stopped on an old boundary search in test_homepage_position_preview.php.
+- Updated that boundary to the preview-aware top-a/top-b wrapper. This is a test-only alignment; re-run full CI and package generation.
