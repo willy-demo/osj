@@ -94,7 +94,7 @@ $showBackToTop = (bool) $this->params->get('show_back_to_top', 1);
 <body class="<?php echo htmlspecialchars(implode(' ', $bodyClasses), ENT_QUOTES, 'UTF-8'); ?>">
 <a class="os-skip-link" href="#os-main"><?php echo htmlspecialchars(Text::_('TPL_OURSPACE_SKIP_TO_CONTENT'), ENT_QUOTES, 'UTF-8'); ?></a>
 <?php if ($this->countModules('topbar')) : ?>
-  <div class="os-topbar"><jdoc:include type="modules" name="topbar" style="none" /></div>
+  <div class="os-topbar"><jdoc:include type="modules" name="topbar" style="ourspace" /></div>
 <?php endif; ?>
 <header class="os-header<?php echo $hasHero ? ' os-header--overlay' : ''; ?>" data-os-header>
   <div class="os-header__inner">

@@ -279,6 +279,8 @@ for token in ['function modChrome_ourspace', 'class=\"moduletable', 'htmlspecial
         errors.append(f'Custom module chrome contract missing: {token}')
 if not re.search(r"style=\"ourspace\"", index):
     errors.append('Our Space module chrome is not used by module positions')
+if 'name="topbar" style="ourspace"' not in index:
+    errors.append('Topbar must use Our Space module chrome so its shared module containment styles have a matching wrapper')
 if len(re.findall(r'<jdoc:include\s+type="modules"\s+name="menu"', index)) != 1:
     errors.append('Menu module must be rendered exactly once')
 module_renders = re.findall(r'<jdoc:include\s+type="modules"\s+name="([^"]+)"', index)

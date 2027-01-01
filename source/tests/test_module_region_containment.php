@@ -3,6 +3,7 @@ $root = dirname(__DIR__);
 $layout = file_get_contents($root . '/media/css/layout.css');
 $checks = [
     'topbar module wrappers are width-contained' => str_contains($layout, '.os-topbar .moduletable'),
+    'topbar modules use the chrome wrapper required by containment rules' => str_contains(file_get_contents($root . '/index.php'), 'name="topbar" style="ourspace"'),
     'below-top module wrappers are width-contained' => str_contains($layout, '.os-below-top .moduletable'),
     'independent home section module wrappers are width-contained' => str_contains($layout, '.os-home-section .moduletable'),
     'main-top and main-bottom module wrappers are width-contained' => str_contains($layout, '.os-main-top .moduletable') && str_contains($layout, '.os-main-bottom .moduletable'),

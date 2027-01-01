@@ -283,3 +283,11 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Added scoped min-width:0 / max-width:100% / overflow-wrap:anywhere constraints to those module wrappers and capped common embedded media at the module width. Existing homepage feature and paired-region rules remain unchanged.
 - Added an eight-assertion contract test and registered it in the complete PHP test glob and aggregate validator.
 - CI and package publication are pending. This is source-level containment coverage, not live Joomla/browser layout acceptance.
+
+
+## 2027-01-01 — make topbar containment rules effective
+- Cross-checked the shared module-region CSS against every Joomla module render point in `index.php`.
+- Found that the topbar was the only region styled with `style="none"`, which bypasses the custom `.moduletable` chrome wrapper. The recently added topbar wrapper constraints therefore had no matching DOM element and could not constrain topbar module content.
+- Switched the topbar render point to the registered `ourspace` chrome, preserving Joomla-generated module content while supplying the stable wrapper required by the CSS.
+- Extended the existing shared module-region regression test and aggregate validator to bind the topbar render point to that chrome. This closes the selector-to-renderer contract rather than merely asserting that a CSS selector exists.
+- CI verification pending. No live Joomla 6.1.2/browser rendering is claimed.
