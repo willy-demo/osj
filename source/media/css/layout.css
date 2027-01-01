@@ -9,3 +9,6 @@
 .os-main .moduletable>h2,.os-main .moduletable>h3,.os-sidebar .moduletable>h2,.os-sidebar .moduletable>h3{margin:0 0 14px;font-size:1.15rem}
 .os-sidebar .moduletable{margin-block:0 28px}
 .os-sidebar .moduletable:last-child{margin-block-end:0}
+
+/* Grid children must not impose intrinsic widths on the home feature columns. */
+.os-home-feature .moduletable{min-width:0;max-width:100%}

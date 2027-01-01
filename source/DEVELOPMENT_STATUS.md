@@ -246,3 +246,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - CI run `53097326991` correctly rejected the navigation change because an older article-override contract assertion still required `a.created`-only ordering. The production navigation test itself passed (25 assertions); this was a stale cross-file contract expectation.
 - Updated the article-override contract to require the effective publication-date expression (`publish_up`, with Joomla null-date fallback to `created`) and deterministic ID tie-breakers in both sort directions. No production code was changed in this follow-up.
 - CI rerun required; no live Joomla 6.1.2 runtime/browser validation is claimed.
+
+
+## 2027-01-01 — homepage feature module intrinsic-width containment
+- Scoped `.os-home-feature .moduletable` to `min-width:0;max-width:100%` so Joomla's actual module chrome wrappers cannot impose intrinsic minimum widths or exceed their assigned homepage feature column.
+- Added an aggregate-validator regression assertion. CI result and published package status are recorded after the workflow completes.
+- This is a source/CSS contract correction; it does not claim live browser or Joomla 6.1.2 visual verification.

@@ -1096,3 +1096,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - Await CI. This is source-level accessibility contract coverage; no real screen-reader or browser audit is claimed.
+
+
+## 2027-01-01 — homepage feature module intrinsic-width containment
+- Audited the current homepage feature grid and the custom Joomla module chrome. The grid columns and feature containers already declare `min-width:0`, but the actual `.moduletable` wrappers emitted inside those columns had no corresponding intrinsic-width constraint.
+- Added a scoped rule for `.os-home-feature .moduletable` with `min-width:0` and `max-width:100%`. This prevents a wide module wrapper (for example, a module containing a long unbreakable child or fixed-width embed) from forcing the 70:30/65:35/75:25 feature grid wider than its available column.
+- Added an aggregate-validator assertion for the wrapper constraint. No generic global module rule was introduced, so unrelated Joomla module regions retain their existing sizing behavior.
+- Validation must pass in CI before this change is treated as complete. Browser/device layout and live Joomla module rendering remain unverified.
