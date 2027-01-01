@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<extension type="template" client="site" method="upgrade">
+  <name>ourspace</name>
+  <version>0.2.6</version>
+  <creationDate>2026-12</creationDate>
+  <author>Our Space</author>
+  <description>Our Space Cassiopeia child template</description>
+  <inheritable>0</inheritable>
+  <parent>cassiopeia</parent>
+  <files>
+    <filename>component.php</filename><filename>error.php</filename><filename>index.php</filename><filename>offline.php</filename><filename>templateDetails.xml</filename><filename>joomla.asset.json</filename><folder>html</folder><folder>src</folder></files>
+  <media destination="templates/site/ourspace" folder="media">
+    <folder>css</folder><folder>js</folder>
+  </media>
+  <languages folder="language">
+    <language tag="en-GB">en-GB/tpl_ourspace.ini</language>
+    <language tag="en-GB">en-GB/tpl_ourspace.sys.ini</language>
+    <language tag="zh-CN">zh-CN/tpl_ourspace.ini</language>
+    <language tag="zh-CN">zh-CN/tpl_ourspace.sys.ini</language>
+  </languages>
+  <positions>
+    <position>topbar</position><position>menu</position><position>search</position><position>banner</position>
+    <position>top-a</position><position>top-b</position><position>below-top</position>
+    <position>home-01</position><position>home-02</position><position>home-03</position><position>home-04</position><position>home-05</position><position>home-06</position><position>home-07</position>
+    <position>main-top</position><position>main-bottom</position><position>sidebar-left</position><position>sidebar-right</position>
+    <position>breadcrumbs</position><position>bottom-a</position><position>bottom-b</position><position>footer</position><position>debug</position>
+  </positions>
+  <config>
+    <fields name="params">
+      <fieldset name="basic" label="TPL_OURSPACE_FIELDSET_BASIC">
+        <field name="home_columns_ratio" type="list" default="70:30" label="TPL_OURSPACE_HOME_RATIO_LABEL" description="TPL_OURSPACE_HOME_RATIO_DESC">
+          <option value="70:30">70:30</option><option value="65:35">65:35</option><option value="75:25">75:25</option>
+        </field>
+        <field name="show_back_to_top" type="radio" default="1" label="TPL_OURSPACE_BACK_TO_TOP_LABEL"><option value="1">JYES</option><option value="0">JNO</option></field>
+      </fieldset>
+    </fields>
+  </config>
+</extension>

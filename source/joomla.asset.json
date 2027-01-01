@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "ourspace",
+  "version": "0.2.6",
+  "assets": [
+    {
+      "name": "template.ourspace.base",
+      "type": "style",
+      "uri": "base.css",
+      "dependencies": [
+        "template.active.language"
+      ]
+    },
+    {
+      "name": "template.ourspace.layout",
+      "type": "style",
+      "uri": "layout.css",
+      "dependencies": [
+        "template.ourspace.base"
+      ]
+    },
+    {
+      "name": "template.ourspace.content",
+      "type": "style",
+      "uri": "content.css",
+      "dependencies": [
+        "template.ourspace.layout"
+      ]
+    },
+    {
+      "name": "template.ourspace.responsive",
+      "type": "style",
+      "uri": "responsive.css",
+      "dependencies": [
+        "template.ourspace.content"
+      ]
+    },
+    {
+      "name": "template.ourspace.homepage",
+      "type": "style",
+      "uri": "homepage-content.css",
+      "dependencies": [
+        "template.ourspace.content"
+      ]
+    },
+    {
+      "name": "template.ourspace.navigation",
+      "type": "script",
+      "uri": "navigation.js",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "template.ourspace.behavior",
+      "type": "script",
+      "uri": "behavior.js",
+      "dependencies": [
+        "template.ourspace.navigation"
+      ],
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "template.ourspace.finder",
+      "type": "script",
+      "uri": "content-enhancements.js",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "template.ourspace.article.style",
+      "type": "style",
+      "uri": "article-enhancements.css",
+      "dependencies": [
+        "template.ourspace.content"
+      ]
+    },
+    {
+      "name": "template.ourspace.article.script",
+      "type": "script",
+      "uri": "article-enhancements.js",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}

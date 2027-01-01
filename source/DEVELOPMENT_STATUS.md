@@ -1,0 +1,211 @@
+# Our Space — audited development status (2027-01-01, batch46; CI passed)
+
+## Authoritative source
+- Current cumulative source of truth: repository `source/` directory; CI-generated batch32 source archive is published under `releases/`.
+- Parent: local batch26 source snapshot; archive SHA-256 `a1e846070f579f992ca560ff4c1a2c650a8ef71e71c7414baaf3d3954d8f1426`. batch26 is the verified immediate parent, but its Library upload was throttled.
+- Template/Web Asset Manager version: `0.2.6`.
+
+## batch26 through batch28 changes
+- batch26: fixed keyboard focus-leave behavior for the responsive primary navigation. Focus movement among menu, toggle and search is preserved; leaving the header closes the mobile disclosure.
+- batch27: corrected a mismatch between Joomla 6.1 native submenu `aria-hidden` state and template CSS. Closed native submenus remain hidden on desktop/mobile; open submenus follow Joomla's native `aria-hidden="false"` state.
+- Added seven assertions in `tests/test_menu_accessibility_contract.php` and `docs/JOOMLA_MENU_SUBMENU_ACCESSIBILITY.md`.
+- Template and Web Asset Manager version: `0.2.4`.
+
+## Verification
+- `node tests/test_navigation.js`: PASS.
+- `python3 tests/validate.py`: PASS.
+- Clean extraction validation: PASS; inventory checksum verification and full validator passed from the extracted archive.
+- batch28 menu accessibility contract: PASS (7 assertions).
+- batch26 baseline and navigation tests passed before batch27 changes.
+- `php tests/test_menu_accessibility_contract.php` — PASS, 7 assertions.
+- `node tests/test_navigation.js` — PASS.
+- `python3 tests/validate.py` — PASS, including recursive syntax and all registered contracts.
+
+## Persistence
+- batch28 archive: generated and clean-extracted; SHA-256 is recorded in the adjacent sidecar file. GitHub repository persistence: blocked because the connected account currently exposes zero repositories.
+- batch27 archive SHA-256: `32052e2de6687db01a6846f958575e1a99d222d821e00482595f88e056ece098`.
+- Local archive was cleanly extracted; all 70 inventory entries passed and the full validator passed after extraction.
+- Library upload was rejected with the explicit upload-limit/throttling response. This batch is not yet Library-persistent.
+
+## Not verified
+- No real Joomla 6.1.2 runtime, live site, production database, browser, or assistive-technology test was performed.
+- Joomla-generated menu variations and real device focus behavior remain to be verified in a controlled test environment.
+- No deployment was performed.
+
+## Next development focus
+- Continue checking Joomla 6 native menu behavior, nested-level settings, language module placement and cross-page navigation.
+- Then complete installation-package integrity and compatibility review.
+- Preserve Joomla-native routing and do not guess `Itemid` values.
+## batch31 — secure reproducible Joomla package builder
+- Added `tools/build_template_package.py` to build the template ZIP from the Joomla manifest-controlled payload.
+- Added `tests/test_package_builder.py` covering package contents, path traversal rejection, symlink rejection, case-collision rejection, and deterministic output.
+- The package builder emits a reproducible ZIP with normalized timestamps and permissions.
+- GitHub Actions validates the complete PHP/JavaScript suites, aggregate validator, package-builder tests, then builds and publishes the installer and source archive.
+- Verification is source/CI-level only; no live Joomla 6.1.2 installation, production database, browser, or deployment test is claimed.
+
+
+## batch32 — cumulative source baseline and version parity (2026-12-31)
+- Promoted the committed `source/` directory to the authoritative cumulative development baseline. CI now restores from this tree instead of repeatedly rebuilding from batch28 plus the batch31 patch.
+- Corrected a release metadata defect: `templateDetails.xml` and `joomla.asset.json` now both declare version `0.2.6`; the prior source tree still declared `0.2.5` despite the batch31 installer being named `0.2.6`.
+- CI removes stale `.orig` backup files and Python bytecode from the cumulative source snapshot before inventory generation and packaging.
+- This batch is not considered verified until the complete CI run, source inventory check, package reproducibility tests, and GitHub read-back succeed.
+
+## batch33 — date-boundary regression expansion
+- Added 12 edge-case assertions for invalid input types, invalid month/time fields, ISO-8601 input rejection at the SQL boundary, explicit null-date sentinel handling, and clock normalization/fallback.
+- GitHub Actions run 52994951832 completed successfully: all source tests, aggregate validation, package-builder tests, and installer construction passed.
+
+## batch34 — ISO-8601 UTC article SEO timestamps
+- Added `OurSpaceDateTime::displayIso8601Utc()`; conversion is performed through Joomla Factory Date only after strict SQL datetime and active-driver null-date validation.
+- Article Open Graph published/modified timestamps and JSON-LD datePublished/dateModified now emit `YYYY-MM-DDTHH:MM:SSZ`. Visible article dates still use Joomla's localized formatting.
+- Added two date-boundary regression assertions. GitHub Actions run `52996552356` passed the complete source validation, package build, source archive and publication workflow. No live Joomla runtime claim is made.
+
+
+## batch35 — homepage publication date correctness
+- Corrected a data/presentation mismatch: homepage cards previously displayed `created` even though query ordering used `publish_up`.
+- Cards now display validated `publish_up`, falling back to validated `created` for Joomla null/invalid publish dates.
+- Added two regression assertions. CI and release artifact verification pending.
+
+
+## batch36 — homepage date renderer binding
+- Fixed a template regression left by batch35: both the `<time datetime>` attribute and visible localized date now read the normalised `published` field, not the removed `created` key.
+- This aligns the renderer with `HomepageContent::normaliseArticle()` and prevents undefined-key/blank-date output.
+- CI and artifact read-back pending; no live Joomla 6.1.2 runtime test is claimed.
+
+
+## batch37 — homepage renderer contract
+- Completed the date migration: both machine-readable and visible homepage dates now use `published`.
+- Added renderer-level regression checks against the actual PHP layout, specifically guarding against stale `created` references.
+- The batch36 patch had only changed the first occurrence; this follow-up corrects the second and adds a test to prevent recurrence.
+- CI pending; live Joomla 6.1.2 runtime remains unverified.
+
+
+## batch38 — Joomla-native visible date formatting
+- Article detail created/modified visible dates now use Joomla `HTMLHelper::_('date', ...)`, matching homepage cards.
+- Strict timestamp validation remains at the database boundary; Joomla Date remains responsible for parsing/UTC metadata conversion. No separate display formatter is added.
+- Added template-contract assertions for both visible article date expressions.
+- CI and artifact read-back pending; no live Joomla 6.1.2 runtime/browser test is claimed.
+
+
+## batch39 — homepage secondary feature rail
+- Fixed the narrow `home-02` column: its article cards now remain a single vertical column across breakpoints, rather than inheriting the generic three/two-column card grid.
+- The section heading and View All link can wrap within the secondary rail.
+- Added a validator assertion for the single-column contract.
+- CI and artifact/checksum read-back pending; no live Joomla 6.1.2/browser visual test is claimed.
+
+
+## batch40 — article toolbar touch targets
+- Article share links and toolbar buttons now have a consistent 40px minimum hit area and explicit padding/border treatment.
+- Added a source contract assertion for the touch-target rule.
+- CI and artifact/checksum read-back pending; no real mobile-device/browser validation is claimed.
+
+
+## batch41 — idempotent release publication
+- Diagnosed the batch40 retry failure: all tests and package/archive builds passed, but Git commit failed because regenerated deterministic files were unchanged (`nothing added to commit`).
+- Updated the publication workflow to clean its temporary work directory and skip the commit/push when the staged diff is empty. A changed source/artifact set is still committed and pushed.
+- Workflow CI verification is pending; do not mark the release artifact as refreshed until the new run and GitHub read-back confirm it.
+
+
+## batch42 — current artifact naming
+- Corrected the release workflow so the cumulative installer/source snapshot use batch42 filenames rather than overwriting batch31-named historical deliverables.
+- Joomla template version remains 0.2.6. Batch42 identifies the source snapshot only.
+- Awaiting CI and GitHub read-back of both generated files and SHA-256 sidecars.
+
+
+## batch42 — release publication verified
+- GitHub Actions run 53003963494 completed successfully; all source validation, installer build, source archive build and publish steps passed.
+- GitHub `main` read-back confirms both batch42 release files and both checksum sidecars exist. Installer ZIP size: 44,876 bytes; source archive size: 116,749 bytes.
+- The checksum values are read back from CI-generated sidecars. The connected GitHub file reader does not expose binary payload bytes for independent local SHA-256 recomputation; this limitation is explicit in `releases/ARCHIVE_STATUS.md`.
+- No Joomla 6.1.2 live installation or browser validation is implied.
+
+## batch43 — homepage feature gutter correction
+- Removed duplicate horizontal padding from data-driven content rendered inside the already padded home-01/home-02 feature wrapper.
+- Standalone home-03 through home-06 content sections keep their own horizontal gutter.
+- Added a validator assertion for the scoped CSS contract. CI pending.
+
+
+## batch43 — homepage feature gutters verified
+- GitHub Actions run 53004603956 completed successfully; all 11 workflow steps passed, including complete source validation, installer ZIP build, source archive build, and publication.
+- The scoped nested-gutter CSS and regression assertion are included in the verified source tree.
+- No live Joomla/browser visual test is claimed.
+
+## batch44 — hero height consistency
+- Unified desktop, mobile, and small-phone hero wrapper/image minimum heights to prevent image overflow being cropped by the hero container at short viewport heights.
+- Added static assertions for each responsive breakpoint.
+- CI pending; do not mark batch44 verified until the workflow completes.
+## batch45 — executable header behavior tests
+- Added a Node-based simulated DOM test that executes the actual `behavior.js` and checks overlay topbar offset lifecycle, ResizeObserver updates, hidden/missing topbar, scroll state, back-to-top accessibility state, smooth scrolling, and reduced-motion behavior.
+- Added the test to the aggregate validator. CI and release artifact refresh are pending; no real-browser/Joomla rendering is claimed.
+
+
+## batch44 — hero height consistency verified
+- GitHub Actions run 53004920840 passed all 11 workflow steps, including full source validation, installer build, source archive build, and publication.
+- Installer sidecar SHA-256: `dcc7e40ecf5d1383acb28899659bf41ef7a6488b546620c47131e8d5472709f1`.
+- Source archive sidecar SHA-256: `2a3d2d4aa6659f2ddd5eddcd5bf386e29fb66e4fbf509ef4301b20de9c70140c`.
+- Hashes were read back from CI-generated sidecars; binary payload bytes were not independently downloaded/re-hashed. No live browser/Joomla test is claimed.
+
+## batch45 CI correction
+- First batch45 CI run `53005467149` exposed a test-harness defect: the fake `classList` lacked the DOM `toggle()` method used by production code. This was not a production `behavior.js` failure.
+- Added `classList.toggle()` support to the simulated DOM. The corrected test is awaiting the next CI run.
+## batch45 — header behavior regression test verified
+- GitHub Actions run `53005530752` passed the complete 11-step workflow, including the new `tests/test_behavior.js` runtime test, aggregate validation, package build, source archive build, and publication.
+- Runtime test passed: topbar offset initialization/resize, hidden and missing topbar, overlay scroll state, back-to-top keyboard visibility, smooth scrolling, and reduced-motion behavior.
+- Installer sidecar SHA-256: `dcc7e40ecf5d1383acb28899659bf41ef7a6488b546620c47131e8d5472709f1`.
+- Source archive sidecar SHA-256: `57c1abe913f48b66aae18decc4e6e081b281eadfd781366b889284550b4dc617`.
+- Hashes were read back from CI-generated sidecars; binary payload bytes were not independently downloaded/re-hashed. No live Joomla/browser test is claimed.
+- A later queued run failed only during publication because it checked out an older event SHA and conflicted on generated binary archives. batch46 changes checkout to the current `main` tip before building.
+## batch46 — Hero image scope and queued workflow checkout verified
+- GitHub Actions run `53006487699` passed all 11 workflow steps, including full aggregate validation, package builder, installer publication, and source archive publication.
+- Broad `.os-hero img` sizing was removed. Only a direct image child of the banner module or an explicitly marked `.os-hero__image` receives Hero geometry. This prevents inline logos/icons/content images from being expanded to viewport-height.
+- Desktop, mobile and small-phone height contracts are covered by validator assertions.
+- GitHub Actions now checks out `main` when a queued run starts, avoiding stale event-SHA builds that could collide with generated binary archives.
+- Installer SHA-256: `32b8d9816f106a70a817faa82fc60c88d9cb008e1b1eef187b8bdec1c899860f`.
+- Source archive SHA-256: `2b14b871aced0b1c423f468a56ae38c8f1c18e02e870420696ffda184547a98c`.
+- Hashes are CI-generated and sidecar-read-back verified; binary payload bytes were not independently downloaded/re-hashed. No live Joomla/browser test is claimed.
+
+## batch47 — mobile navigation wiring audit
+- Expanded the menu accessibility contract test to cover the navigation panel ID / toggle `aria-controls` relationship, initial `aria-expanded=false`, mobile closed/open visibility, and CSS/JavaScript breakpoint agreement (900px / 901px).
+- Production navigation markup and behavior were inspected; no production change was justified by this audit.
+- CI and cumulative release refresh pending. No live Joomla/browser accessibility test is claimed.
+
+## batch48 — Hero module/image structure contract
+- Added six assertions binding the Hero selector assumptions to the Joomla banner module position and Our Space module chrome wrapper.
+- Checks direct banner image / explicit `.os-hero__image` support, exclusion of broad nested image sizing, and desktop/mobile/small-phone height alignment.
+- Registered in aggregate validation. No production code changed; CI pending. Real Joomla module-content variants remain to be visually tested.
+
+
+## 2027-01-01 — batch49: preserve tag relevance in related-article ordering
+- Audit found a real query-construction defect in `src/ArticleNavigation.php`: the related-article query called Joomla `DatabaseQuery::order()` once for tag relevance and again for recency. Joomla's default `order()` behavior replaces the previous ORDER BY clause, so the second call discarded tag relevance. The existing fake query test incorrectly accumulated both calls and therefore masked the defect.
+- Corrected the query to build one ORDER BY clause: `tag_match_count DESC, a.created DESC, a.id DESC` when tag matches are available; without tags it remains `a.created DESC, a.id DESC`.
+- Corrected the fake query adapter to model Joomla's default replacement behavior and updated the regression assertion. This test now fails if a later `order()` call overwrites relevance ordering.
+- Verification pending GitHub Actions. No live Joomla database or browser test is claimed.
+
+## batch50 — article TOC document-wide ID uniqueness
+- Fixed an anchor collision in the article table-of-contents builder: uniqueness was previously tracked only among H2/H3 headings, so a generated slug or preserved heading ID could duplicate an ID already used by a paragraph, link, figure, embedded widget or other non-heading element.
+- The builder now reserves IDs found outside H2/H3 headings before assigning heading IDs. Existing non-heading IDs are preserved; colliding heading IDs receive deterministic numeric suffixes.
+- Added regression assertions for both generated-slug and author-provided-heading-ID collisions with existing non-heading anchors.
+- CI verification pending; no live Joomla/browser test is claimed.
+
+## batch51 — repair TOC ID scan regex and verify
+- batch50 CI caught a PHP parse error in the new ID-reservation regex: a single-quoted PHP string contained an incorrectly escaped apostrophe. The implementation change did not pass validation and was not packaged.
+- Replaced the expression with a double-quoted PHP regex string, preserving the intended matching of both single- and double-quoted HTML id attributes.
+- batch51 CI must validate the PHP parser, TOC collision regressions, complete suite and installer build before this change is considered verified.
+
+## batch52 — repair document-wide TOC ID reservation scan
+- batch51 was not verified: CI run 53009147769 failed in test_article_presentation.php because the over-escaped regex did not reserve existing non-heading IDs.
+- batch52 corrects the PCRE word-boundary/whitespace escapes and scans double-quoted, single-quoted and unquoted id attributes. Two targeted regression assertions were added. CI pending.
+
+## batch53 — close TOC reservation guard block
+- batch52 did not pass: CI run 53009436224 stopped at a PHP parse error caused by a missing opening brace after the ID-scan condition.
+- batch53 adds the missing brace only; full suite and package build remain pending.
+
+
+### Batch 54 (in progress)
+Addressed unquoted HTML `id` attributes on H2/H3 headings in TOC generation. Added regression tests for preservation, output normalisation, and collisions against unquoted body IDs. CI result pending; this batch is not yet considered validated.
+
+
+### Batch 55 (in progress)
+Corrected HTML attribute-name boundary handling so `data-id` cannot be confused with `id`; added regression coverage. CI pending.
+
+
+### Batch 56 (in progress)
+Completed the attribute-boundary correction by aligning the `id` presence check with the extraction/replacement regex. The Batch 55 `data-id` regression test covers the defect. CI pending.
