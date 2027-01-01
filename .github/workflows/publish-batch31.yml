@@ -24,6 +24,19 @@ jobs:
         with:
           # Queued runs must build from the current branch tip, not the older push-event SHA.
           ref: main
+      - name: Guard cumulative source-tree integrity
+        run: |
+          set -euo pipefail
+          test -f source/templateDetails.xml
+          test -f source/index.php
+          test -f source/src/DateTime.php
+          test -f source/src/HomepageContent.php
+          test -f source/html/com_content/article/default.php
+          test -f source/tools/build_template_package.py
+          test -f source/tests/run_all.sh
+          count="$(find source -type f -not -path '*/__pycache__/*' | wc -l)"
+          echo "Cumulative source file count: $count"
+          test "$count" -ge 80
       - name: Restore current cumulative source tree
         run: |
           mkdir -p work/source
