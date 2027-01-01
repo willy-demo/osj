@@ -46,3 +46,10 @@ This layer improves Joomla-native category and Smart Search presentation without
 - Joomla category blog output can place leading articles in a separate `.items-leading` container, distinct from the regular `.blog-items` grid.
 - The lead-story presentation now explicitly spans the leading container's grid, uses the wide 21:9 editorial image ratio, and returns to 16:9 on narrow screens. The regular first-card treatment remains intact.
 - The category presentation contract checks both Joomla output paths so a future CSS change cannot silently style only the regular article grid.
+
+
+## Joomla 6.1 native leading-item markup correction
+
+- Verified the category blog layout against the Joomla 6.1 core contract: the leading-items container is `blog-items items-leading`, and each leading article wrapper is `com-content-category-blog__item blog-item` (not `.leading`). The same core layout uses `.blog-items` for the intro-item container.
+- The existing generic `.blog-items > .blog-item:first-child` editorial rules already style the first leading article correctly because the Joomla leading container also carries `blog-items`. Removed a later, non-matching `.items-leading > .leading:first-child` selector block rather than layering duplicate rules on top.
+- The presentation regression test now asserts the actual Joomla wrapper classes and rejects the invalid `.leading` assumption. This is source-contract verification; the live Joomla 6.1.2 browser rendering remains outstanding.

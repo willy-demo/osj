@@ -1243,3 +1243,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Installer and archive sizes and their CI-published SHA-256 sidecars are recorded in DEVELOPMENT_STATUS.md and HANDOFF_CURRENT.md. Sidecar values were read back from GitHub; independent binary re-hashing was not performed in this session.
 - The article image fix is source/CI verified only. No live Joomla 6.1.2 installation or browser acceptance is claimed.
 - Next audit: Joomla native category/blog and category-list output, leading items, images, child categories, pagination, access/language filtering and responsive CSS; continue broader module-position and navigation integration review.
+
+
+## 2027-01-01 — Joomla 6.1 category leading-item selector correction
+- Compared the category blog presentation selectors with the Joomla core category blog layout. Joomla renders the leading container as `blog-items items-leading` and each article as `com-content-category-blog__item blog-item`; it does not wrap the leading article in `.leading`.
+- Found that a later CSS block targeted `.items-leading > .leading:first-child`, so that block never matched the actual Joomla 6 markup. The earlier `.blog-items > .blog-item:first-child` lead-story rules already cover leading items because the core leading container also has `blog-items`.
+- Removed the dead selector block, corrected the presentation contract to assert the actual core class relationship and prevent regression, and documented the verified markup. No component override was added; Joomla native rendering and its article/pagination/access/language behavior remain intact.
+- Validation still required: full CI on this exact source commit, installer rebuild/read-back, then live Joomla 6.1.2 browser verification. Do not claim live acceptance.

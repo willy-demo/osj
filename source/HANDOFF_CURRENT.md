@@ -265,3 +265,10 @@ A final review caught and corrected a remaining legacy `\bid` presence-check in 
 - Article hero image fallback, alt and caption source alignment is CI-verified. It is not yet live-site verified.
 - Next: audit Joomla 6 category/blog and category-list native layouts, pagination/children/access/language behavior and their CSS contracts. Then continue module-position, navigation and install compatibility audit.
 - Hard boundary: no live Joomla 6.1.2 install/browser acceptance is claimed. Do not mark final delivery complete until full scope and real install acceptance are done.
+
+
+## Current handoff — Joomla 6.1 category leading markup correction
+- Current parent before this correction: `bd572c22120624d5134bd3a9cda2525f33cdae6f`.
+- Joomla category blog core markup uses a `blog-items items-leading` container and `blog-item` article wrappers. A previous supplementary selector targeted `.items-leading > .leading:first-child`, which does not match Joomla 6 output. The main `.blog-items > .blog-item:first-child` lead-story selector already covers leading items.
+- Removed the ineffective selector block; corrected the presentation regression test to assert the actual class contract and reject the stale `.leading` assumption; documented the source comparison.
+- Await exact-commit CI and installer publication. Live Joomla 6.1.2 visual/browser verification is not complete.

@@ -401,31 +401,3 @@
   .os-main .pagination .page-link { scroll-behavior: auto; }
 }
 
-/* Joomla may render leading articles in a separate .items-leading container. */
-.os-main .com-content-category-blog .items-leading > .leading:first-child {
-  grid-column: 1 / -1;
-  padding-block-end: 30px;
-  border-block-end: 1px solid var(--os-line);
-}
-.os-main .com-content-category-blog .items-leading > .leading:first-child .item-image img {
-  aspect-ratio: 21 / 9;
-}
-.os-main .com-content-category-blog .items-leading > .leading:first-child .item-title {
-  max-width: 900px;
-  margin-block-start: 10px;
-  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
-  line-height: 1.16;
-  letter-spacing: -.025em;
-}
-.os-main .com-content-category-blog .items-leading > .leading:first-child .introtext {
-  max-width: 780px;
-  font-size: 1.02rem;
-}
-@media (max-width: 700px) {
-  .os-main .com-content-category-blog .items-leading > .leading:first-child {
-    grid-column: auto;
-  }
-  .os-main .com-content-category-blog .items-leading > .leading:first-child .item-image img {
-    aspect-ratio: 16 / 9;
-  }
-}

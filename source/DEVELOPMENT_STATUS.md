@@ -372,3 +372,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Audit Joomla-native category/blog and category-list rendering against the actual Joomla 6.1 output contract, including leading items, intro images, empty descriptions, pagination, child categories, language/access filtering and responsive behavior.
 - Audit all 23 module positions and every jdoc include against the installation manifest and module chrome, then re-check menu/language routing and article interaction lifecycle.
 - Continue full source validation and package reproducibility checks after each change. Live Joomla 6.1.2 acceptance remains outstanding.
+
+
+## 2027-01-01 — Joomla 6.1 category leading-item selector correction
+- Compared the category blog presentation selectors with the Joomla core category blog layout. Joomla renders the leading container as `blog-items items-leading` and each article as `com-content-category-blog__item blog-item`; it does not wrap the leading article in `.leading`.
+- Found that a later CSS block targeted `.items-leading > .leading:first-child`, so that block never matched the actual Joomla 6 markup. The earlier `.blog-items > .blog-item:first-child` lead-story rules already cover leading items because the core leading container also has `blog-items`.
+- Removed the dead selector block, corrected the presentation contract to assert the actual core class relationship and prevent regression, and documented the verified markup. No component override was added; Joomla native rendering and its article/pagination/access/language behavior remain intact.
+- Validation still required: full CI on this exact source commit, installer rebuild/read-back, then live Joomla 6.1.2 browser verification. Do not claim live acceptance.
