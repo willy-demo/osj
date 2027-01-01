@@ -99,7 +99,7 @@ final class OurSpaceHomepageContent
             $articles = [];
 
             foreach ($rows as $row) {
-                $article = self::normaliseArticle($row);
+                $article = self::normaliseArticle($row, $nullDate);
                 if (!$article) {
                     continue;
                 }
@@ -228,13 +228,13 @@ final class OurSpaceHomepageContent
     }
 
     /** Return only valid Joomla SQL datetimes; hide null/zero/malformed dates. */
-    public static function safeDateTime($value): string
+    public static function safeDateTime($value, ?string $nullDate = null): string
     {
-        return OurSpaceDateTime::displaySqlDateTime($value);
+        return OurSpaceDateTime::displaySqlDateTime($value, $nullDate);
     }
 
     /** Convert a database row to a safe, presentation-ready article record. */
-    public static function normaliseArticle(array $row): ?array
+    public static function normaliseArticle(array $row, ?string $nullDate = null): ?array
     {
         $id = (int) ($row['id'] ?? 0);
         $catid = (int) ($row['catid'] ?? 0);
@@ -281,7 +281,7 @@ final class OurSpaceHomepageContent
             'category_id' => (int) ($row['category_id'] ?? 0),
             'category_title' => (string) ($row['category_title'] ?? ''),
             'author_name' => (string) ($row['author_name'] ?? ''),
-            'published' => self::safeDateTime($row['publish_up'] ?? '') ?: self::safeDateTime($row['created'] ?? ''),
+            'published' => self::safeDateTime($row['publish_up'] ?? '', $nullDate) ?: self::safeDateTime($row['created'] ?? '', $nullDate),
             'introtext' => $text,
             'image' => $image,
             'image_alt' => trim((string) ($images['image_intro_alt'] ?? '')),

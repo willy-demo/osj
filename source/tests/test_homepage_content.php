@@ -99,6 +99,9 @@ namespace {
     $assert($publishedDateArticle['published'] === '2026-12-27 10:00:00', 'Homepage card date prefers the actual publication timestamp over row creation time');
     $nullPublishDateArticle = OurSpaceHomepageContent::normaliseArticle(['id'=>33,'catid'=>4,'title'=>'Fallback date','alias'=>'fallback-date','created'=>'2026-12-20 08:00:00','publish_up'=>'1900-01-01 00:00:00']);
     $assert($nullPublishDateArticle['published'] === '2026-12-20 08:00:00', 'Homepage card date falls back to creation time when publish_up is Joomla null date');
+    $customNullDateArticle = OurSpaceHomepageContent::normaliseArticle(['id'=>35,'catid'=>4,'title'=>'Custom null date','alias'=>'custom-null-date','created'=>'2026-12-19 08:00:00','publish_up'=>'1980-01-01 00:00:00'], '1980-01-01 00:00:00');
+    $assert($customNullDateArticle['published'] === '2026-12-19 08:00:00', 'Homepage normalisation receives and rejects the active database driver null-date sentinel');
+    $assert(OurSpaceHomepageContent::safeDateTime('1980-01-01 00:00:00', '1980-01-01 00:00:00') === '', 'Homepage date boundary rejects a caller-supplied driver null-date sentinel');
 
     foreach (['https://evil.example/tracker.jpg', 'javascript:alert(1)', '../private/file.jpg'] as $unsafePath) {
         $unsafe = OurSpaceHomepageContent::normaliseArticle([
