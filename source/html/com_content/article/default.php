@@ -69,7 +69,7 @@ $currentLanguage = trim((string) ($item->language ?? '*'));
 if ($canonical !== '' && preg_match('/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i', $currentLanguage) && $currentLanguage !== '*') {
     $document->addHeadLink($canonical, 'alternate', 'rel', ['hreflang' => $currentLanguage]);
     try {
-        $associationClass = '\\Joomla\\Component\\Content\\Site\\Helper\\AssociationHelper';
+        $associationClass = '\Joomla\Component\Content\Site\Helper\AssociationHelper';
         $associationRoutes = class_exists($associationClass) && method_exists($associationClass, 'getAssociations')
             ? (array) $associationClass::getAssociations((int) $item->id, 'article')
             : [];

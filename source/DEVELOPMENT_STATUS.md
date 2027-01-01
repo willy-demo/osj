@@ -407,3 +407,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Added `overflow-wrap:anywhere` to adjacent-story strong titles and related-card headings. This is deliberately scoped to those title surfaces; it does not change normal word wrapping or global article body typography.
 - Extended the existing content presentation contract to read the article-enhancement stylesheet and assert both title selectors carry the overflow protection.
 - Full CI and installer rebuild required; live Joomla 6.1.2 browser checks remain outstanding.
+
+
+## 2027-01-01 — repair Joomla article association helper class resolution
+- The article-language alternate audit found a runtime namespace-string defect that static coverage had missed: the `AssociationHelper` class name was stored with two leading namespace separators. PHP's class lookup therefore could not reliably resolve Joomla's `Joomla\\Component\\Content\\Site\\Helper\\AssociationHelper`, causing associated translations to be silently omitted while the exception-safe article page continued rendering.
+- Corrected the class-name string to exactly one leading namespace separator. Added a regression assertion against the exact assignment in the article-template integration contract so the issue cannot regress behind a generic `AssociationHelper` substring check.
+- The shared article route adapter, Joomla association route map, hreflang URL validation, and article rendering behavior are otherwise unchanged. This is a source-level correction; Joomla 6.1.2 live association data and browser output still require installation/runtime verification.
+- Full cumulative tree guard, CI validation, installer rebuild and publication read-back are required for this source change.

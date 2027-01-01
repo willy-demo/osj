@@ -20,6 +20,7 @@ $assert(strpos($layout, '$getArticleRoute = static function') !== false && strpo
 $assert(strpos($layout, 'getArticleRoute($idAlias, $catid, $language)') !== false, 'Canonical route adapter supplies id:alias, category and language consistently');
 $assert(strpos($layout, 'OurSpaceArticleLanguageAlternates::buildFromRoutes') !== false, 'Article layout resolves validated translated article alternates');
 $assert(strpos($layout, 'AssociationHelper') !== false, 'Article alternate lookup uses Joomla native article associations');
+$assert(strpos($layout, '$associationClass = \'\\Joomla\\Component\\Content\\Site\\Helper\\AssociationHelper\';') !== false, 'AssociationHelper is resolved with exactly one leading namespace separator');
 $assert(strpos($layout, "'hreflang' => \$languageTag") !== false, 'Validated alternate URLs are emitted as hreflang links');
 $assert(strpos($layout, 'OurSpaceArticlePresentation::buildTableOfContents') !== false, 'Article layout applies stable heading anchors and TOC');
 $assert(substr_count($layout, 'OurSpaceArticlePresentation::safeDateTime') >= 4, 'All article metadata and visible date fields use strict datetime validation');
