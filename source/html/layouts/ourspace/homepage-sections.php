@@ -21,7 +21,7 @@ foreach ($sections as $section) :
             <article class="os-home-card">
               <?php if ($article['image'] !== '') : ?>
                 <a class="os-home-card__image" href="<?php echo htmlspecialchars($article['url'], ENT_QUOTES, 'UTF-8'); ?>" tabindex="-1" aria-hidden="true">
-                  <img src="<?php echo htmlspecialchars(rtrim(Joomla\CMS\Uri\Uri::root(true), '/') . '/' . ltrim($article['image'], '/'), ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($article['image_alt'], ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
+                  <img src="<?php echo htmlspecialchars(rtrim(Joomla\CMS\Uri\Uri::root(true), '/') . '/' . ltrim($article['image'], '/'), ENT_QUOTES, 'UTF-8'); ?>" alt="" loading="lazy">
                 </a>
               <?php endif; ?>
               <div class="os-home-card__body">

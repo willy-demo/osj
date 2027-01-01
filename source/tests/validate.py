@@ -260,6 +260,8 @@ if 'Access::getAuthorisedViewLevels' not in index:
     errors.append('Homepage query must receive the current authorised view levels')
 if 'os-home-cards' not in homepage_layout or 'loading=\"lazy\"' not in homepage_layout:
     errors.append('Homepage card layout or lazy image loading contract missing')
+if 'tabindex=\"-1\" aria-hidden=\"true\"' not in homepage_layout or 'alt=\"\" loading=\"lazy\"' not in homepage_layout:
+    errors.append('Decorative linked homepage thumbnails must be removed from the accessibility tree and use empty alt text')
 for position in expected:
     if position in ('home-03','home-04','home-05','home-06','home-07'):
         continue

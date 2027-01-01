@@ -1081,3 +1081,18 @@ The local validator can establish source integrity and syntax only. It cannot pr
 
 ### Verification boundary
 - Awaiting CI. SQLite integration is not a substitute for the live Joomla 6.1.2 database and SEF-routing test.
+
+
+## 2027-01-01 — batch60: align decorative homepage thumbnail accessibility semantics
+
+### Audit finding
+- Homepage card thumbnails were intentionally hidden from assistive technology and removed from keyboard tab order because the adjacent article heading already provides the actionable link.
+- Despite that decorative treatment, the image still emitted the article's authored `image_intro_alt` text. That created contradictory semantics: non-empty alternative text was being hidden by the ancestor link's `aria-hidden="true"`.
+
+### Change
+- Kept the thumbnail link decorative and non-focusable to avoid a duplicate keyboard/screen-reader link to the same article.
+- Changed the nested image alternative text to `alt=""`, matching the explicit `aria-hidden="true"` treatment. The visible article title remains the accessible navigation link.
+- Added a validator assertion so the hidden decorative thumbnail cannot silently regain a non-empty alt value.
+
+### Verification boundary
+- Await CI. This is source-level accessibility contract coverage; no real screen-reader or browser audit is claimed.
