@@ -1110,3 +1110,16 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Added a narrowly scoped `.os-paired-region .moduletable` rule with `min-width:0;max-width:100%`. This prevents long unbreakable content, wide tables, or fixed-width embeds inside a paired module from forcing the two-column region beyond its container. The rule does not affect unrelated module positions.
 - Extended the existing aggregate validator rather than creating a duplicate test file; the assertion binds the new CSS rule to both paired regions through their shared wrapper class.
 - CI and package publication are pending. This is source-level CSS contract verification, not a live Joomla/browser layout test.
+
+
+## 2027-01-01 — retire contradictory homepage checkpoint
+
+### Audit finding
+- `DEVELOPMENT_STATUS_HOMEPAGE.md` still contained 2026-12-26 statements that the active template `index.php` did not exist and homepage positions were not integrated. Those claims contradicted the current source tree and canonical development status.
+
+### Change
+- Converted the file into a short historical-checkpoint notice. Current status now has one canonical home in `DEVELOPMENT_STATUS.md`, while `WORK_LOG.md` remains the chronological record.
+- Preserved explicit verification boundaries: source/CI validation is not live Joomla 6.1.2, database, browser, or assistive-technology acceptance.
+
+### Scope
+- Documentation consistency only; no production CSS, PHP, JavaScript, or template behavior changed.

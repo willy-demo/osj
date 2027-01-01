@@ -259,3 +259,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Added a narrowly scoped `.os-paired-region .moduletable` rule with `min-width:0;max-width:100%`. This prevents long unbreakable content, wide tables, or fixed-width embeds inside a paired module from forcing the two-column region beyond its container. The rule does not affect unrelated module positions.
 - Extended the existing aggregate validator rather than creating a duplicate test file; the assertion binds the new CSS rule to both paired regions through their shared wrapper class.
 - CI and package publication are pending. This is source-level CSS contract verification, not a live Joomla/browser layout test.
+
+
+## 2027-01-01 — remove stale homepage status contradictions
+- Audited the homepage-specific status note against the current source tree. Its 2026-12-26 checkpoint incorrectly stated that no complete template `index.php` existed and that homepage rendering was not integrated, although the active entry point now renders module and data-driven homepage positions.
+- Replaced the obsolete implementation claims with a historical-checkpoint notice and pointers to the canonical current status and chronological work log. This avoids maintaining two competing homepage status reports.
+- No production template behavior changed. Real Joomla 6.1.2 installation, database, browser and assistive-technology acceptance remain unverified unless separately recorded as performed.
