@@ -1020,3 +1020,9 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - The ID matcher now rejects attribute-name prefixes such as `data-id` and `aria:id` while retaining quoted and unquoted real `id` attributes.
 - Added regression tests proving `data-id` is neither reserved as an anchor nor overwritten, and that a real generated `id` is added separately.
 - CI validation pending; no Joomla runtime/browser validation is claimed.
+
+
+## Batch 56 — Complete `data-id` boundary correction
+- Follow-up review found one remaining presence-check that still used the old word-boundary expression, even though extraction and replacement had been narrowed. That check could still misclassify `data-id` as a real `id` and skip inserting the generated ID.
+- Updated the presence-check to use the same attribute-name boundary as extraction and replacement. Batch 55 regression tests now exercise this path.
+- CI pending.

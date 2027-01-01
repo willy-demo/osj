@@ -58,7 +58,7 @@ final class OurSpaceArticlePresentation
                 }
                 $used[$id] = true;
 
-                if (preg_match('/\bid\s*=/i', $attributes)) {
+                if (preg_match('/(?<![A-Za-z0-9_:-])id\s*=/i', $attributes)) {
                     $attributes = preg_replace("/(?<![A-Za-z0-9_:-])id\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"'=<>\\x60]+)/i", 'id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"', $attributes, 1);
                 } else {
                     $attributes .= ' id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"';

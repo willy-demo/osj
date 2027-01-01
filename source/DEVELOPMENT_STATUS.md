@@ -205,3 +205,7 @@ Addressed unquoted HTML `id` attributes on H2/H3 headings in TOC generation. Add
 
 ### Batch 55 (in progress)
 Corrected HTML attribute-name boundary handling so `data-id` cannot be confused with `id`; added regression coverage. CI pending.
+
+
+### Batch 56 (in progress)
+Completed the attribute-boundary correction by aligning the `id` presence check with the extraction/replacement regex. The Batch 55 `data-id` regression test covers the defect. CI pending.

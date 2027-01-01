@@ -199,3 +199,7 @@ Latest change fixes TOC handling for unquoted heading IDs and adds regression te
 
 ### Batch 55 handoff
 TOC ID matching now distinguishes the actual `id` attribute from `data-id` and similar names. Verify the associated GitHub Actions run before treating the batch as validated.
+
+
+### Batch 56 handoff
+A final review caught and corrected a remaining legacy `\bid` presence-check in TOC rendering. Await CI for Batch 56 and inspect the full result.

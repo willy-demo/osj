@@ -103,3 +103,7 @@ Pending CI validation: TOC heading ID parser/replacement now supports quoted and
 
 ## Batch 55
 Pending CI validation: correct HTML attribute boundary matching for TOC IDs; regression tests added for `data-id` preservation and generated ID insertion.
+
+
+## Batch 56
+Pending CI validation: aligned the final TOC heading-ID presence check with the stricter HTML attribute boundary, completing the `data-id` correction.
