@@ -414,3 +414,11 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Corrected the class-name string to exactly one leading namespace separator. Added a regression assertion against the exact assignment in the article-template integration contract so the issue cannot regress behind a generic `AssociationHelper` substring check.
 - The shared article route adapter, Joomla association route map, hreflang URL validation, and article rendering behavior are otherwise unchanged. This is a source-level correction; Joomla 6.1.2 live association data and browser output still require installation/runtime verification.
 - Full cumulative tree guard, CI validation, installer rebuild and publication read-back are required for this source change.
+
+
+## Latest verified checkpoint — 2027-01-01 (installer batch42)
+- Source correction commit: `7918df8f560fd88178da4e457b92d4d553cee63a`; Actions run `53134451068` passed all source validation and installer/source archive build steps. Publication commit: `938c9003d5a4f12fd0aaad2ba5ee6912fb3710cd`.
+- Current installer artifact: `releases/tpl_ourspace_0.2.6_batch42.zip`, 47,632 bytes. SHA-256 sidecar value: `491dcba2760c41754b948d42817fc30c51d60e1c2c1554620c807ca15f7af09a` (sidecar read back; binary not independently re-hashed).
+- Current source snapshot: `releases/OurSpace_Cassiopeia_Child_Source_Snapshot_2027-01-01_batch42.tar.gz`, 167,764 bytes. SHA-256 sidecar value: `ccfe7636e14f128bb349311f58b3e6a541cd83c4c8bfac58eb61a0178c138e28` (sidecar read back; archive not independently re-hashed).
+- The Joomla 6.1.2 native category pagination/language routing source audit found no reason to override Joomla's category or pagination implementation. Live URL and content-filter verification remains outstanding.
+- No live Joomla 6.1.2 installation, production database, browser, visual, assistive-technology, or deployment acceptance is claimed.
