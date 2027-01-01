@@ -380,6 +380,10 @@
   text-align: center;
 }
 @media (max-width: 700px) {
+  .os-main .com-content-category-list .com-content-category-list__items,
+  .os-main .com-content-category-list .category-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .os-main .com-finder-search .com-finder__advanced,
   .os-main .com-finder-search .com-finder__filters,
   .os-main .com-finder-search .filter-branch {
