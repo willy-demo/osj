@@ -1231,3 +1231,7 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - The renderer now tries full-text then intro image, validates each candidate through the shared safeMediaPath boundary, and selects alt text/caption from the same winning image source. Empty alt text falls back to the article title; caption is emitted only when non-empty.
 - Added four article-template integration assertions covering fallback ordering, source-matched alt text, source-matched caption, and conditional caption rendering.
 - CI validation and installer refresh are pending. This source-level correction is not a claim of live Joomla 6.1.2/browser verification.
+
+
+## CI-preflight correction — article image test literal escaping
+- Corrected PHP test literals to prevent `$imageType` / `$images` interpolation while checking the production source text. Production article rendering is unchanged. Full CI remains the acceptance gate.
