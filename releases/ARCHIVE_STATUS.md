@@ -95,3 +95,7 @@
 ## batch53 — close TOC reservation guard block
 - batch52 CI run 53009436224 failed at PHP parsing; no installer/source archive was produced.
 - batch53 is the brace correction. Publication pending CI.
+
+
+## Batch 54
+Pending CI validation: TOC heading ID parser/replacement now supports quoted and unquoted HTML id attributes; regression tests cover normalization and body-anchor collisions. Do not mark as released until the workflow succeeds.

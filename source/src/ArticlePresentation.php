@@ -43,8 +43,9 @@ final class OurSpaceArticlePresentation
                 }
 
                 $id = '';
-                if (preg_match('/\bid\s*=\s*(["\'])(.*?)\1/is', $attributes, $idMatch)) {
-                    $id = trim(html_entity_decode($idMatch[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                if (preg_match("/\\bid\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+))/i", $attributes, $idMatch)) {
+                    $rawId = $idMatch[1] !== '' ? $idMatch[1] : ($idMatch[2] !== '' ? $idMatch[2] : ($idMatch[3] ?? ''));
+                    $id = trim(html_entity_decode($rawId, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
                 }
                 if ($id === '') {
                     $slug = strtolower(trim((string) preg_replace('/[^\pL\pN]+/u', '-', $title), '-'));
@@ -58,7 +59,7 @@ final class OurSpaceArticlePresentation
                 $used[$id] = true;
 
                 if (preg_match('/\bid\s*=/i', $attributes)) {
-                    $attributes = preg_replace('/\bid\s*=\s*(["\']).*?\1/is', 'id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"', $attributes, 1);
+                    $attributes = preg_replace("/\\bid\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"'=<>\\x60]+)/i", 'id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"', $attributes, 1);
                 } else {
                     $attributes .= ' id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"';
                 }

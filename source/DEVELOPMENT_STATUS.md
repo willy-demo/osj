@@ -197,3 +197,7 @@
 ## batch53 — close TOC reservation guard block
 - batch52 did not pass: CI run 53009436224 stopped at a PHP parse error caused by a missing opening brace after the ID-scan condition.
 - batch53 adds the missing brace only; full suite and package build remain pending.
+
+
+### Batch 54 (in progress)
+Addressed unquoted HTML `id` attributes on H2/H3 headings in TOC generation. Added regression tests for preservation, output normalisation, and collisions against unquoted body IDs. CI result pending; this batch is not yet considered validated.

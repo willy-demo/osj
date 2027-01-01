@@ -1006,3 +1006,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 ## batch53 — close TOC reservation guard block
 - batch52 CI run 53009436224 caught a missing opening brace after the new preg_match_all() condition. This was a PHP parse error; no package was built.
 - Added the missing block delimiter. The quoted/unquoted ID matcher and its expanded regression tests remain in place. Await full CI and package publication; no live Joomla/browser test claimed.
+
+
+## Batch 54 — Table-of-contents unquoted heading IDs
+- Fixed a concrete TOC defect: an author-provided heading `id` without quotes was not read by the heading parser, and the later replacement only handled quoted attributes. This could leave the rendered heading ID inconsistent with the TOC link after collision resolution.
+- Heading ID extraction and replacement now accept double-quoted, single-quoted, and unquoted HTML attribute values; replacement normalises the attribute to a safely escaped double-quoted value.
+- Added regression coverage for retaining an unquoted heading ID, normalising its HTML output, and resolving a collision with an unquoted body anchor.
+- Validation is pending GitHub Actions; no Joomla runtime/browser validation is claimed.

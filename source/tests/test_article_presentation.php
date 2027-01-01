@@ -30,6 +30,13 @@ $singleQuoted = OurSpaceArticlePresentation::buildTableOfContents("<p id='single
 $assert($singleQuoted['items'][0]['id'] === 'single-anchor-2', 'Single-quoted non-heading ID is reserved before preserving heading ID');
 $assert(strpos($toc['html'], '<script>ignore heading</script>') !== false, 'Non-heading content is preserved');
 
+$unquotedHeading = OurSpaceArticlePresentation::buildTableOfContents('<h2 id=macro-risk>Macro Risk</h2>');
+$assert($unquotedHeading['items'][0]['id'] === 'macro-risk', 'Unquoted heading ID is retained in the TOC model');
+$assert(strpos($unquotedHeading['html'], 'id="macro-risk"') !== false, 'Unquoted heading ID is normalised in rendered HTML');
+$unquotedCollision = OurSpaceArticlePresentation::buildTableOfContents('<p id=macro-risk></p><h2 id=macro-risk>Macro Risk</h2>');
+$assert($unquotedCollision['items'][0]['id'] === 'macro-risk-2', 'Unquoted heading ID collision with body anchor is resolved');
+$assert(strpos($unquotedCollision['html'], 'id="macro-risk-2"') !== false, 'Resolved unquoted heading ID is written to rendered HTML');
+
 $short = str_repeat('market ', 100);
 $assert(OurSpaceArticlePresentation::readingTime($short) === 1, 'Reading time rounds up for short content');
 $assert(OurSpaceArticlePresentation::readingTime(str_repeat('word ', 221)) === 2, 'Reading time rounds up after WPM threshold');

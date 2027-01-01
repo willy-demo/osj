@@ -191,3 +191,7 @@ Use batch27 as the sole baseline. Continue auditing route generation, Joomla mod
 
 ## batch53 — close TOC reservation guard block
 - batch52 remains unverified because its CI run failed at PHP parsing. batch53 adds the missing opening brace in the TOC ID reservation guard. Do not treat either batch as released until CI passes and artifacts are read back.
+
+
+### Current handoff — Batch 54
+Latest change fixes TOC handling for unquoted heading IDs and adds regression tests. Wait for the matching GitHub Actions run and inspect all job steps before treating this batch as validated. Real Joomla installation/browser visual verification remains outstanding.
