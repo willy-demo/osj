@@ -277,3 +277,9 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - The provider now preserves the full section result shape (`key`, `alias`, `position`, zero category ID, empty category URL, empty articles) and continues without building/executing the article query.
 - Added an integration assertion that records database executions and proves an unresolved category performs only the category-resolution query, while preserving the expected empty section contract.
 - CI and package verification for this follow-up are pending. This does not claim live Joomla 6.1.2 database/browser verification.
+
+## 2027-01-01 — shared module-region intrinsic-width containment
+- Extended the intrinsic-width audit beyond the homepage feature and paired grids. The shared Joomla module chrome in topbar, below-top, home-03..home-07, main-top/main-bottom, sidebars and footer could still contain long unbroken text or fixed-width embedded media without a region-level width cap.
+- Added scoped min-width:0 / max-width:100% / overflow-wrap:anywhere constraints to those module wrappers and capped common embedded media at the module width. Existing homepage feature and paired-region rules remain unchanged.
+- Added an eight-assertion contract test and registered it in the complete PHP test glob and aggregate validator.
+- CI and package publication are pending. This is source-level containment coverage, not live Joomla/browser layout acceptance.

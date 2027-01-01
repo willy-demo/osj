@@ -11,7 +11,7 @@ required = [
     'language/zh-CN/tpl_ourspace.ini', 'language/zh-CN/tpl_ourspace.sys.ini',
     'media/css/base.css', 'media/css/layout.css', 'media/css/content.css',
     'media/css/responsive.css', 'media/js/navigation.js', 'media/js/behavior.js',
-    'tests/test_navigation.js', 'tests/test_hero_contract.php', 'tests/test_menu_accessibility_contract.php', 'tests/test_asset_loading_contract.php', 'tests/test_behavior_contract.php', 'tests/test_homepage_data_loading_contract.php', 'tests/test_language_switcher_contract.php', 'tests/test_module_chrome.php', 'tests/test_component_shell.php', 'tests/test_homepage_content.php', 'tests/test_homepage_selective_loading.php', 'tests/test_article_presentation.php', 'tests/test_article_template_integration.php', 'tests/test_article_enhancements_contract.php', 'html/modules.php', 'src/HomepageContent.php', 'src/ArticlePresentation.php', 'src/ArticleNavigation.php', 'src/ArticleLanguageAlternates.php', 'src/ArticleRoutes.php', 'tests/test_article_routes.php', 'tests/test_article_navigation.php', 'tests/test_article_language_alternates.php', 'html/com_content/article/default.php', 'html/layouts/ourspace/homepage-sections.php', 'media/css/homepage-content.css', 'media/css/article-enhancements.css', 'media/js/article-enhancements.js', 'media/js/content-enhancements.js', 'tests/test_content_enhancements.js'
+    'tests/test_navigation.js', 'tests/test_module_region_containment.php', 'tests/test_hero_contract.php', 'tests/test_menu_accessibility_contract.php', 'tests/test_asset_loading_contract.php', 'tests/test_behavior_contract.php', 'tests/test_homepage_data_loading_contract.php', 'tests/test_language_switcher_contract.php', 'tests/test_module_chrome.php', 'tests/test_component_shell.php', 'tests/test_homepage_content.php', 'tests/test_homepage_selective_loading.php', 'tests/test_article_presentation.php', 'tests/test_article_template_integration.php', 'tests/test_article_enhancements_contract.php', 'html/modules.php', 'src/HomepageContent.php', 'src/ArticlePresentation.php', 'src/ArticleNavigation.php', 'src/ArticleLanguageAlternates.php', 'src/ArticleRoutes.php', 'tests/test_article_routes.php', 'tests/test_article_navigation.php', 'tests/test_article_language_alternates.php', 'html/com_content/article/default.php', 'html/layouts/ourspace/homepage-sections.php', 'media/css/homepage-content.css', 'media/css/article-enhancements.css', 'media/js/article-enhancements.js', 'media/js/content-enhancements.js', 'tests/test_content_enhancements.js'
 ]
 for name in required:
     if not (ROOT / name).is_file():
@@ -351,6 +351,9 @@ if '.os-home-feature .moduletable{min-width:0;max-width:100%}' not in layout:
 if '.os-paired-region .moduletable{min-width:0;max-width:100%}' not in layout:
     errors.append('top-a/top-b and bottom-a/bottom-b module chrome must not impose intrinsic widths or exceed their paired grid columns')
 layout_css = (ROOT / 'media/css/layout.css').read_text()
+module_region_test = subprocess.run(['php', str(ROOT / 'tests/test_module_region_containment.php')],capture_output=True,text=True)
+if module_region_test.returncode:
+    errors.append('Shared module-region containment contract failed: ' + module_region_test.stdout + module_region_test.stderr)
 if '.os-hero{position:relative;min-height:max(66vh,420px)' not in layout_css or '.os-hero>.moduletable>img,.os-hero .os-hero__image{display:block;width:100%;height:max(66vh,420px)' not in layout_css:
     errors.append('Desktop hero container and explicitly designated hero image must share a 420px/66vh minimum height')
 if '.os-hero img{' in layout_css or '.os-hero img{' in responsive:
