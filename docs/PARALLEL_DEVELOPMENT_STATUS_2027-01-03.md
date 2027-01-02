@@ -9,7 +9,7 @@
 ## 当前源码基线
 - 当前 authoritative source：仓库 `source/`。
 - 模板版本：`0.2.6`。
-- 最新可见 main 提交：`e3ee1f25f833d9ec300ff1ebc54c0b0399c0269d`（刷新源码 SHA-256 inventory）。
+- 本轮开始前的 source inventory 基线提交：`e3ee1f25f833d9ec300ff1ebc54c0b0399c0269d`（刷新源码 SHA-256 inventory）；本状态记录另行提交到 main。
 - 最近的代码回归基线：Joomla 6.1.2 category-list DOM/CSS 修正，涉及 category default、article table、child-category wrapper、`media/css/content.css` 和 `test_content_presentation_contract.php`。
 - 已记录的验证：对应 GitHub Actions run `53165412335` completed / success。该结果是仓库 CI 验证，不代表线上站点验收。
 
