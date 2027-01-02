@@ -72,4 +72,16 @@ $assert(substr_count($layout, 'class="os-article__pagination os-article__paginat
 $assert(substr_count($layout, 'class="os-article__pagination os-article__pagination--inline os-article__pagination--bottom"') === 1, 'Inline bottom pagination has one dedicated output branch after the article body');
 $assert(substr_count($layout, 'class="os-article__pagination os-article__pagination--relative os-article__pagination--bottom"') === 1, 'Relative bottom pagination has one dedicated output branch after the article');
 $assert(strpos($layout, 'class="os-article__pagination os-article__pagination--relative os-article__bottom') === false, 'Pagination markup does not contain a malformed relative-bottom class token');
+
+$relativeTopPosition = strpos($layout, 'os-article__pagination os-article__pagination--relative os-article__pagination--top');
+$articleStartPosition = strpos($layout, '<article class="os-article"');
+$inlineTopPosition = strpos($layout, 'os-article__pagination os-article__pagination--inline os-article__pagination--top');
+$articleBodyPosition = strpos($layout, '<div class="os-article__body"');
+$inlineBottomPosition = strpos($layout, 'os-article__pagination os-article__pagination--inline os-article__pagination--bottom');
+$articleEndPosition = strrpos($layout, '</article>');
+$relativeBottomPosition = strpos($layout, 'os-article__pagination os-article__pagination--relative os-article__pagination--bottom');
+$assert($relativeTopPosition !== false && $articleStartPosition !== false && $relativeTopPosition < $articleStartPosition, 'Relative top pagination is emitted before the article wrapper');
+$assert($inlineTopPosition !== false && $articleBodyPosition !== false && $articleStartPosition < $inlineTopPosition && $inlineTopPosition < $articleBodyPosition, 'Inline top pagination is emitted inside the article before its body');
+$assert($inlineBottomPosition !== false && $articleEndPosition !== false && $inlineBottomPosition < $articleEndPosition, 'Inline bottom pagination remains inside the article wrapper');
+$assert($relativeBottomPosition !== false && $articleEndPosition !== false && $relativeBottomPosition > $articleEndPosition, 'Relative bottom pagination is emitted after the article wrapper');
 echo "Article override contract: {$checks} assertions passed.\\n";
