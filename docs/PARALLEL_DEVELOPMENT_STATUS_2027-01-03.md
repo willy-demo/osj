@@ -36,3 +36,11 @@
 1. 继续检查 Joomla 6.1.2 原生文章分页、分类分页及语言切换的实际 DOM 与键盘行为。
 2. 任何必要修改都必须同时更新针对性回归测试、完整 validator、安装包和 source inventory。
 3. 继续维持 A/B 双站独立研发、同步记录。
+
+
+## 2027-01-03 增量审查：Joomla 原生语言切换与内容分页
+- 复核 `source/tests/test_language_switcher_contract.php`、`test_language_switcher_routing_contract.php`、`docs/MOD_LANGUAGES_ROUTING_AUDIT.md` 与 `docs/LANGUAGE_SWITCHER_INTEGRATION.md`。
+- 当前设计由 Joomla 原生 `mod_languages` 负责关联和路由；模板不拼接语言 URL、不伪造 Itemid。静态契约覆盖唯一菜单位置、导航 landmark、响应式样式及 Joomla 6.1.2 原生回退顺序。
+- 复核 `source/media/css/content.css` 与 `test_content_presentation_contract.php`：分类博客 leading/regular items 的移动端单列、分类列表语义 table 的横向滚动、子分类卡片折叠、分页 active/disabled/touch target 和 Finder 过滤器响应式规则均有对应断言。
+- 本轮未发现足以证明需要修改 A站生产源码的确定性缺陷，因此没有改动 A站模板代码；不以添加无必要代码制造进度。
+- 上述内容是源码/静态契约复核，不等于实际执行完整 validator，也不等于 Joomla 6.1.2 线上浏览器、真实菜单关联、数据库或辅助技术验收。需要后续在完整源码环境运行全部测试，并在部署后执行语言关联和分页验证。
