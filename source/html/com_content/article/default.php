@@ -202,6 +202,16 @@ $articleRoute = static function ($row) use ($getArticleRoute): string {
     return $route !== '' ? Route::_($route) : '';
 };
 ?>
+<?php
+// Preserve Joomla's native multi-page article navigation and its configured
+// top/bottom + relative/inline placement semantics.
+$articlePagination = (string) ($item->pagination ?? '');
+$paginationAtTop = empty($item->paginationposition);
+$paginationRelative = !empty($item->paginationrelative);
+?>
+<?php if ($articlePagination !== '' && $paginationAtTop && $paginationRelative) : ?>
+  <div class="os-article__pagination os-article__pagination--relative os-article__pagination--top"><?php echo $articlePagination; ?></div>
+<?php endif; ?>
 <article class="os-article" itemscope itemtype="https://schema.org/Article">
   <?php if ($events && !empty($events->afterDisplayTitle)) : ?>
     <div class="os-article__plugin os-article__plugin--after-title"><?php echo $events->afterDisplayTitle; ?></div>
@@ -240,11 +250,19 @@ $articleRoute = static function ($row) use ($getArticleRoute): string {
     </nav>
   <?php endif; ?>
 
+  <?php if ($articlePagination !== '' && $paginationAtTop && !$paginationRelative) : ?>
+    <div class="os-article__pagination os-article__pagination--inline os-article__pagination--top"><?php echo $articlePagination; ?></div>
+  <?php endif; ?>
+
   <div class="os-article__body" itemprop="articleBody"
        data-os-gallery-label="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_GALLERY_LABEL'), ENT_QUOTES, 'UTF-8'); ?>"
        data-os-gallery-close="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_GALLERY_CLOSE'), ENT_QUOTES, 'UTF-8'); ?>"
        data-os-gallery-previous="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_GALLERY_PREVIOUS'), ENT_QUOTES, 'UTF-8'); ?>"
        data-os-gallery-next="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_GALLERY_NEXT'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo $body; ?></div>
+
+  <?php if ($articlePagination !== '' && !$paginationAtTop && !$paginationRelative) : ?>
+    <div class="os-article__pagination os-article__pagination--inline os-article__pagination--bottom"><?php echo $articlePagination; ?></div>
+  <?php endif; ?>
 
   <?php if (!empty($item->tags->itemTags)) : ?>
     <div class="os-article__tags" aria-label="<?php echo htmlspecialchars(Text::_('TPL_OURSPACE_ARTICLE_TAGS'), ENT_QUOTES, 'UTF-8'); ?>">
@@ -290,3 +308,6 @@ $articleRoute = static function ($row) use ($getArticleRoute): string {
     </section>
   <?php endif; ?>
 </article>
+<?php if ($articlePagination !== '' && !$paginationAtTop && $paginationRelative) : ?>
+  <div class="os-article__pagination os-article__pagination--relative os-article__pagination--bottom"><?php echo $articlePagination; ?></div>
+<?php endif; ?>
