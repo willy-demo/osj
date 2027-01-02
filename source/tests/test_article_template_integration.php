@@ -67,4 +67,9 @@ $assert(strpos($layout, '$paginationAtTop = empty($item->paginationposition)') !
 $assert(strpos($layout, 'os-article__pagination--relative os-article__pagination--top') !== false && strpos($layout, 'os-article__pagination--inline os-article__pagination--top') !== false, 'Top pagination supports both Joomla placement modes');
 $assert(strpos($layout, 'os-article__pagination--inline os-article__pagination--bottom') !== false && strpos($layout, 'os-article__pagination--relative os-article__pagination--bottom') !== false, 'Bottom pagination supports both Joomla placement modes');
 $assert(strpos($articleCss, '.os-article__pagination a,.os-article__pagination span') !== false && strpos($articleCss, 'min-height:42px') !== false, 'Article page-break controls have touch-sized responsive styling');
+$assert(substr_count($layout, 'class="os-article__pagination os-article__pagination--relative os-article__pagination--top"') === 1, 'Relative top pagination has one dedicated output branch before the article');
+$assert(substr_count($layout, 'class="os-article__pagination os-article__pagination--inline os-article__pagination--top"') === 1, 'Inline top pagination has one dedicated output branch inside the article');
+$assert(substr_count($layout, 'class="os-article__pagination os-article__pagination--inline os-article__pagination--bottom"') === 1, 'Inline bottom pagination has one dedicated output branch after the article body');
+$assert(substr_count($layout, 'class="os-article__pagination os-article__pagination--relative os-article__pagination--bottom"') === 1, 'Relative bottom pagination has one dedicated output branch after the article');
+$assert(strpos($layout, 'class="os-article__pagination os-article__pagination--relative os-article__bottom') === false, 'Pagination markup does not contain a malformed relative-bottom class token');
 echo "Article override contract: {$checks} assertions passed.\\n";
