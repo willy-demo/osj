@@ -62,4 +62,9 @@ $assert(strpos($layout, 'foreach ([\'fulltext\', \'intro\'] as $imageType)') !==
 $assert(strpos($layout, '$images->{\'image_\' . $imageType . \'_alt\'}') !== false, 'Hero image alt text is selected from the same source as the chosen image');
 $assert(strpos($layout, '$images->{\'image_\' . $imageType . \'_caption\'}') !== false, 'Hero image caption is selected from the same source as the chosen image');
 $assert(strpos($layout, '$imageCaption !== \'\'') !== false, 'Hero image caption is rendered only when the selected image has a caption');
-echo "Article override contract: {$checks} assertions passed.\n";
+$assert(strpos($layout, '$articlePagination = (string) ($item->pagination ?? \'\')') !== false, 'Joomla-generated article page-break pagination is read without rebuilding its links');
+$assert(strpos($layout, '$paginationAtTop = empty($item->paginationposition)') !== false && strpos($layout, '$paginationRelative = !empty($item->paginationrelative)') !== false, 'Native top/bottom and relative/inline placement flags are retained');
+$assert(strpos($layout, 'os-article__pagination--relative os-article__pagination--top') !== false && strpos($layout, 'os-article__pagination--inline os-article__pagination--top') !== false, 'Top pagination supports both Joomla placement modes');
+$assert(strpos($layout, 'os-article__pagination--inline os-article__pagination--bottom') !== false && strpos($layout, 'os-article__pagination--relative os-article__pagination--bottom') !== false, 'Bottom pagination supports both Joomla placement modes');
+$assert(strpos($articleCss, '.os-article__pagination a,.os-article__pagination span') !== false && strpos($articleCss, 'min-height:42px') !== false, 'Article page-break controls have touch-sized responsive styling');
+echo "Article override contract: {$checks} assertions passed.\\n";
