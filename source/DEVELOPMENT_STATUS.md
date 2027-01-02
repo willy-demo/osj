@@ -484,3 +484,10 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - Updated `source/tests/test_content_presentation_contract.php` to assert the current wrapper, native table, mobile overflow behavior and child-card breakpoint instead of obsolete list-grid selectors.
 - Joomla core source baseline: `default_articles.php` blob `2088fc2e2c84c65fed759a2a5b76240ef34619c8`; `default_children.php` blob `cd39ed88c60793b04696291d1a4bb706f5091c9e`; `default.php` blob `d2d44df12463c51ce5adc3722c0108fe6056b922`, all from `joomla/joomla-cms` tag `6.1.2`.
 - Static contract updated. PHP test/aggregate validator and GitHub Actions must still be run and read back; no live Joomla 6.1.2 browser verification or deployment is claimed.
+
+
+## 2027-01-02 — 当前同步轮次
+
+- A站：上一轮 Joomla 6.1.2 分类列表 DOM 修正已提交；本轮进入关联范围回归审查，尚未声称完成线上验收。
+- B站：已纠正 Purity III 首页映射策略文档，正式采用“原生位置优先 → T3 Layout 调整 → 实际验证 → 仅对缺口增量新增”。此前默认新增六个 `os-home-*` 的方案已撤销。
+- 两站源码、模板、运行环境和进度严格隔离。
