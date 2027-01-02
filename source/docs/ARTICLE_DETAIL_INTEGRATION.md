@@ -65,3 +65,8 @@ Related article lookup accepts the current article's Joomla tag IDs. When tags e
 Hero and related-card image paths now pass through `OurSpaceArticlePresentation::safeMediaPath()` before being prefixed with the Joomla site root. The helper accepts only site-relative media paths and rejects external schemes, protocol-relative paths, control characters, backslashes, and literal or percent-encoded traversal segments. This also removes the duplicated inline regular expressions that previously handled the two image contexts differently.
 
 Local regression coverage includes accepted Joomla image paths and rejected external, protocol-relative, traversal, encoded traversal, backslash, and script-scheme inputs. This is path validation at the template layer; it does not replace filesystem/media-manager permissions.
+
+
+## Native article page-break pagination preservation
+
+The custom article override now preserves Joomla's prepared `item->pagination` markup and its four native placement combinations: top/bottom relative to the article, and top/bottom inline with the article body. It does not generate page URLs or replace Joomla's pagination model. The template integration contract asserts that all four placement branches remain present; CSS supplies wrapping, touch target sizing and visible keyboard focus. Static checks do not prove plugin-generated pagination behavior in the live Joomla runtime, so multi-page articles must still be exercised on the target site.
