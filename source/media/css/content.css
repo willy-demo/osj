@@ -498,3 +498,37 @@
     min-width: 560px;
   }
 }
+
+
+/* Finder pagination: preserve native Joomla links and improve keyboard/touch access. */
+.com-finder-search .com-finder__pagination .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+  margin-block: 1.5rem;
+}
+
+.com-finder-search .com-finder__pagination .page-link {
+  display: inline-flex;
+  min-width: 42px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+}
+
+.com-finder-search .com-finder__pagination .page-link:focus-visible {
+  outline: 3px solid var(--os-accent);
+  outline-offset: 2px;
+}
+
+.com-finder-search .com-finder__pagination .page-item.active .page-link {
+  color: #fff;
+  border-color: var(--os-ink);
+  background: var(--os-ink);
+}
+
+.com-finder-search .com-finder__pagination .page-item.disabled .page-link {
+  color: #7b858c;
+  opacity: .65;
+}
