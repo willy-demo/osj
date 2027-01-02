@@ -5,6 +5,7 @@ $doc = file_get_contents($root . '/docs/CONTENT_DISCOVERY_INTEGRATION.md');
 $articleCss = file_get_contents($root . '/media/css/article-enhancements.css');
 $checks = [
     'article adjacent and related-card titles wrap long unbroken strings' => str_contains($articleCss, '.os-article__adjacent-link strong') && str_contains($articleCss, '.os-article__related-card h3') && substr_count($articleCss, 'overflow-wrap:anywhere') >= 2,
+    'article title wrapping declarations stay inside valid CSS rule blocks' => str_contains($articleCss, 'line-height:1.4;overflow-wrap:anywhere}') && !str_contains($articleCss, '};overflow-wrap:anywhere.'),
     'mobile category blog and leading items collapse to one column' => str_contains($css, '@media(max-width:700px){.com-content-category-blog .blog-items,.com-content-category-blog .items-leading{display:grid;grid-template-columns:minmax(0,1fr)}'),
     'mobile category child cards collapse to one column' => str_contains($css, '.os-main .com-content-category.category-list .cat-children {') && str_contains($css, 'grid-template-columns: minmax(0, 1fr);'),
     'Joomla 6.1.2 category article table remains scrollable on mobile' => str_contains($css, '.com-content-category__table') && str_contains($css, 'min-width: 560px') && str_contains($css, '.com-content-category__articles'),
