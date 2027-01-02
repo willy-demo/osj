@@ -1361,3 +1361,10 @@ The local validator can establish source integrity and syntax only. It cannot pr
 - Updated `source/tests/test_content_presentation_contract.php` to assert the current wrapper, native table, mobile overflow behavior and child-card breakpoint instead of obsolete list-grid selectors.
 - Joomla core source baseline: `default_articles.php` blob `2088fc2e2c84c65fed759a2a5b76240ef34619c8`; `default_children.php` blob `cd39ed88c60793b04696291d1a4bb706f5091c9e`; `default.php` blob `d2d44df12463c51ce5adc3722c0108fe6056b922`, all from `joomla/joomla-cms` tag `6.1.2`.
 - Static contract updated. PHP test/aggregate validator and GitHub Actions must still be run and read back; no live Joomla 6.1.2 browser verification or deployment is claimed.
+
+
+## 2027-01-02 — 同步开发轮次：分类呈现契约复核
+- A站（`space.xo.je` / Joomla 6.1.2 / Cassiopeia）继续独立推进；本轮不触碰 B 站 Purity III 文件、位置或配置。
+- 复核上一轮分类列表 DOM 修正：文章列表使用 Joomla 原生语义表格，子分类使用卡片容器；CSS 与静态契约的修正边界保持一致。
+- 当前提交已进入 GitHub Actions；需以该提交对应的实际运行结果作为 CI 证据。CI 通过不代表线上 Joomla 浏览器验收或安装包验收。
+- 下一项 A 站工作为完整关联范围复核：分类 CSS、文章详情 CSS、模块 chrome、分页/路由、移动端表格滚动和模板资源加载；发现具体失败后再修复，不做无证据改动。
