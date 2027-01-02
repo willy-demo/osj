@@ -491,3 +491,13 @@ Completed the attribute-boundary correction by aligning the `id` presence check 
 - A站：上一轮 Joomla 6.1.2 分类列表 DOM 修正已提交；本轮进入关联范围回归审查，尚未声称完成线上验收。
 - B站：已纠正 Purity III 首页映射策略文档，正式采用“原生位置优先 → T3 Layout 调整 → 实际验证 → 仅对缺口增量新增”。此前默认新增六个 `os-home-*` 的方案已撤销。
 - 两站源码、模板、运行环境和进度严格隔离。
+
+
+## 2027-01-03 — Joomla-native article page-break pagination restoration
+- Cross-checked the custom article override against the Joomla 6.1.2 core `com_content/article/default.php` placement contract.
+- Found that the custom override did not output the prepared `$item->pagination` markup at any of Joomla's four supported placement combinations. This would suppress page navigation for articles split with the Joomla page-break content plugin.
+- Restored the already-prepared Joomla pagination markup without rebuilding URLs or replacing the core pagination model. The override now preserves top/bottom placement and relative/inline placement independently.
+- Added responsive, wrapping controls with touch-sized links and visible keyboard focus, plus four integration-contract assertions and an integration note.
+- Source commits: template `27ba3e83e2543883060abcff77c442690001a981`; stylesheet `dd9ef3a6183180bbdf3d063c84576224fb325972`; test `cdc14f9a3a50aaff8a20583c83a8d8380b0294c7`; documentation `cdd660fc7e4ddee022ba26816e44e1c0d66a8c9a`.
+- Verification boundary: GitHub writes succeeded, but the connected environment did not provide a local checkout/runtime to execute PHP lint, the focused test, aggregate validator, installer rebuild, or clean-extraction validation. These checks remain pending and must not be marked passed.
+- No Joomla 6.1.2 server, database, browser or assistive-technology test was performed.
